@@ -1,0 +1,84 @@
+/* REVOGUE | Base commune et charte graphique */
+/* Identité visuelle : crème, forêt, terre cuite. */
+:root{--ink:#24382e;--paper:#f8f5ee;--green:#365a45;--sage:#dce5d6;--clay:#ad654b;--line:#deded2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button,.button{display:inline-block;background:var(--green);color:white;border:0;border-radius:4px;padding:13px 22px;cursor:pointer;transition:transform .2s,background .2s}
+button:hover,.button:hover{background:#243d30;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.secondary{background:#79513e}
+.top{text-align:center;background:var(--ink);color:white;font-size:10px;letter-spacing:2px;padding:9px}
+header.revogue-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:#f8f5eef5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.logo{font:bold 42px/1 "Playfair Display",Georgia,serif;letter-spacing:-3px}
+.logo span{color:var(--clay)}
+nav{display:flex;gap:25px;font-size:14px}
+#menu{display:none}
+main{max-width:1280px;margin:auto;padding:45px 5%;min-height:75vh}
+h1,h2,h3{line-height:1.15}
+h1{font:normal clamp(40px,6vw,82px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-2px;margin:20px 0 30px}
+h2{font:normal 30px "Playfair Display",Georgia,serif}
+h3{font-size:18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:var(--sage);padding:clamp(25px,5vw,70px);border-radius:8px;overflow:hidden}
+.hero img{width:100%;max-height:420px;object-fit:contain;animation:float 6s ease-in-out infinite}
+.eyebrow,.tag{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.tag{background:var(--sage);padding:5px 10px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px}
+.product,.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:22px;margin-bottom:18px}
+.product{transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #24382e15}
+.product img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1eee5;border-radius:4px}
+.product h3{margin:12px 0}
+.narrow{max-width:520px;margin:auto}
+form{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600}
+input,select{display:block;width:100%;border:1px solid #b9c3b9;background:#fff;border-radius:4px;padding:11px;color:var(--ink)}
+input[type=checkbox]{display:inline;width:auto}
+.filters,.line{display:flex;align-items:center;gap:16px}
+.filters>*{flex:1}
+.line{flex-wrap:wrap}
+.line img{width:100px;height:100px;object-fit:contain}
+.line form{margin-left:auto}
+.checkout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.summary{position:sticky;top:100px}
+.notice,.alert{padding:16px;margin-bottom:20px;border-radius:4px;background:var(--sage)}
+.alert{background:#f7d9d2;color:#772b20}
+.stats strong{font:40px "Playfair Display",Georgia,serif}
+footer{background:var(--ink);color:white;padding:45px 5%}
+details summary{cursor:pointer;font-weight:bold}
+.reveal{animation:appear .5s both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{50%{transform:translateY(-8px)}
+}
+[hidden]{display:none!important}
+@media(max-width:720px){header{flex-wrap:wrap}
+#menu{display:block}
+nav{display:none;width:100%;flex-direction:column;gap:12px}
+nav.open{display:flex}
+.hero,.checkout{grid-template-columns:1fr}
+.filters{flex-direction:column;align-items:stretch}
+.summary{position:static}
+main{padding:25px 4%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+
+:root { --vert-fonce:var(--ink); --vert-clair:var(--sage); --creme:var(--paper); --terracotta:var(--clay); --blanc:#fff; --texte:#252525; --gris:#666; --bordure:var(--line); --radius:12px; --ombre:0 12px 30px #24382e15; --transition:.25s ease; --police-titre:"Playfair Display",Georgia,serif; --police-texte:"DM Sans",Arial,sans-serif; }
+img { max-width:100%; display:block; }
+textarea { font:inherit; width:100%; min-height:110px; resize:vertical; padding:12px; border:1px solid #b9c3b9; border-radius:6px; }
+input[type=radio], input[type=checkbox] { width:auto; display:inline-block; }
+button:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+.panel { border-radius:12px; box-shadow:0 4px 18px #24382e09; min-width:0; }
+.panel h2 { margin-top:0; }
+.panel form { min-width:0; }
+.panel p { overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; }
+th,td { text-align:left; padding:12px; border-bottom:1px solid var(--line); }
+th { background:var(--ink); color:white; }
+.table-wrap { overflow-x:auto; }

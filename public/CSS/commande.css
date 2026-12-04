@@ -1,0 +1,7 @@
+/* Validation et suivi des commandes */
+.checkout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; align-items:start; }
+.summary { position:sticky; top:155px; border-top:4px solid var(--green); }
+.summary .line { padding:8px 0; border-bottom:1px solid var(--line); }
+.checkout h2 { font-size:25px; }
+.checkout label { display:grid; gap:6px; }
+@media(max-width:800px){.checkout{grid-template-columns:1fr}.summary{position:static}}

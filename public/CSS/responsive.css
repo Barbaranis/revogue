@@ -1,0 +1,6 @@
+/* Ajustements globaux : à charger en dernier */
+[hidden] { display:none !important; }
+@media(max-width:800px){main{padding:28px 4%}.hero{gap:20px}.grid{gap:14px}.panel{padding:18px}.summary{position:static}}
+@media(max-width:720px){.hero,.checkout{grid-template-columns:1fr}.revogue-header #menu{display:inline-flex}.revogue-header nav{display:none}.revogue-header nav.open{display:flex;flex-direction:column;align-items:center}.header-actions button,.header-actions a{padding:7px}.header-container .logo{font-size:34px}.filters{flex-direction:column;align-items:stretch}#header-search{flex-wrap:wrap}.home-impact{grid-template-columns:1fr}.line{gap:12px}h1{font-size:clamp(30px,8vw,48px);letter-spacing:-1px}}
+@media(max-width:480px){.header-container .logo{font-size:30px}.header-actions{gap:2px}.panel{padding:14px}.footer-container{grid-template-columns:1fr}th,td{padding:8px;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

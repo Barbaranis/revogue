@@ -1,0 +1,4 @@
+/* Formulaire et suivi des dons */
+.don-form,.don-card { background:white; padding:24px; border:1px solid var(--line); border-radius:12px; }
+.don-form label { display:grid; gap:6px; }
+.don-card .tag { margin-bottom:10px; }

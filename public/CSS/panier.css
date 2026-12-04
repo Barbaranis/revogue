@@ -1,0 +1,7 @@
+/* Panier : articles et total */
+.panel.line:has(> img) { display:flex; align-items:center; gap:20px; }
+.panel.line > img { width:110px; height:130px; object-fit:contain; background:var(--paper); border-radius:8px; }
+.panel.line h3 { margin:0 0 8px; }
+.panel.line form { margin:0 0 0 auto; }
+.panel.line input[type=number] { max-width:110px; }
+@media(max-width:600px){.panel.line:has(> img){gap:12px}.panel.line > img{width:76px;height:95px}.panel.line form{margin:0;width:100%}}

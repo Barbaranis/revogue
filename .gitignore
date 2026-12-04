@@ -1,0 +1,15 @@
+/BDD/connexion.local.php
+*.log
+# Configuration confidentielle
+.env
+BDD/connexion.php
+BDD/premier_admin.php
+
+# Fichiers de sauvegarde
+*.backup.php
+*.bak
+
+# Fichiers temporaires
+*.log
+.DS_Store
+Thumbs.db

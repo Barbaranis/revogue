@@ -1,0 +1,6 @@
+/* Fiche article : image, détails et achat */
+.product-detail,.product-page { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+.product-detail img,.product-page img,main > .hero:not(.home-hero) img { width:100%; max-height:520px; object-fit:contain; animation:none; border-radius:12px; }
+.product-detail h1,.product-page h1,main > .hero:not(.home-hero) h1 { font-size:clamp(28px,4vw,48px); }
+.product-detail .button,.product-page .button { margin-top:16px; }
+@media(max-width:720px){.product-detail,.product-page{grid-template-columns:1fr;gap:20px}}

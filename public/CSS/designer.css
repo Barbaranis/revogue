@@ -1,0 +1,5 @@
+/* Atelier de transformation */
+.designer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:20px; }
+.creation-card { background:white; padding:22px; border:1px solid var(--line); border-radius:12px; }
+.creation-card img { width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--sage); }
+.creation-card h3 { margin:12px 0; }

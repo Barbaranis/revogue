@@ -1,0 +1,16 @@
+/* REVOGUE | footer */
+footer.revogue-footer{background:var(--ink);color:var(--paper);padding:55px 6% 20px}
+.footer-container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;max-width:1440px;margin:auto}
+.footer-container h3{margin:0 0 18px}
+.footer-container p,.footer-container a:not(.logo){font-size:14px;color:var(--sage)}
+.footer-container a:not(.logo){display:block;margin:10px 0;transition:transform .2s}
+.footer-container a:hover{transform:translateX(3px)}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ffffff30;padding-top:20px;margin-top:35px;font-size:13px}
+@media(max-width:800px){.footer-container{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.footer-container{grid-template-columns:1fr}
+.footer-bottom{flex-direction:column}
+}
+
+
+.footer-container h3{color:var(--paper)}.footer-container .logo{color:var(--paper)}
