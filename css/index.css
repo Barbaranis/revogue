@@ -1,0 +1,709 @@
+/* =========================================================
+   REVOGUE — ÉDITION FORÊT
+   Feuille de style de la page « Nos magasins »
+   ========================================================= */
+
+:root {
+    --rv-bg: #f5f2eb;
+    --rv-green: #315e4d;
+    --rv-green-dark: #23372d;
+    --rv-sage: #e7f0eb;
+    --rv-terracotta: #ad654b;
+    --rv-text: #28372f;
+    --rv-muted: #627168;
+    --rv-white: #fff;
+    --rv-border: #e4e6df;
+    --rv-shadow: 0 14px 36px rgba(35, 55, 45, .08);
+    --rv-radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--rv-bg);
+    color: var(--rv-text);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.65;
+}
+
+img { max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+
+h1, h2, h3 {
+    color: var(--rv-green-dark);
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    line-height: 1.18;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--rv-terracotta);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* En-tête partagé : conserver les mêmes dimensions sur les pages
+   connexion, panier, boutique et magasins. */
+.rv-announcement {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 16px;
+    background: var(--rv-green-dark);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-align: center;
+}
+
+.rv-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    background: rgba(245, 242, 235, .97);
+    border-bottom: 1px solid rgba(49, 94, 77, .12);
+}
+
+.rv-header-inner {
+    width: min(1200px, calc(100% - 64px));
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 34px;
+}
+
+.rv-logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    text-decoration: none;
+}
+
+.rv-logo img {
+    display: block;
+    width: 142px;
+    max-height: 62px;
+    object-fit: contain;
+}
+
+.rv-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 2.4vw, 34px);
+    margin-left: auto;
+}
+
+.rv-nav a {
+    position: relative;
+    padding: 9px 0;
+    color: var(--rv-green-dark);
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.rv-nav a:not(.rv-donation)::after {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background: var(--rv-terracotta);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+
+.rv-nav a:hover { color: var(--rv-terracotta); }
+.rv-nav a:hover::after { transform: scaleX(1); }
+
+.rv-nav a.rv-donation {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.rv-nav a.rv-donation:hover {
+    background: var(--rv-green-dark);
+    transform: translateY(-2px);
+}
+
+.rv-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.rv-actions a,
+.rv-actions button,
+.rv-menu {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--rv-green-dark);
+    cursor: pointer;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.rv-actions a:hover,
+.rv-actions button:hover,
+.rv-menu:hover {
+    background: var(--rv-sage);
+    color: var(--rv-terracotta);
+}
+
+.rv-menu { display: none; }
+
+.rv-search {
+    width: min(760px, calc(100% - 48px));
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rv-search[hidden] { display: none; }
+
+.rv-search input {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--rv-border);
+    border-radius: 999px;
+    background: #fff;
+    outline: none;
+}
+
+.rv-search input:focus {
+    border-color: var(--rv-green);
+    box-shadow: 0 0 0 3px rgba(49, 94, 77, .1);
+}
+
+.rv-search button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.rv-search button:last-child {
+    width: 42px;
+    padding: 0;
+    background: var(--rv-sage);
+    color: var(--rv-green-dark);
+}
+
+/* Contenu général */
+#contenu-principal {
+    width: min(1200px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+.magasins-introduction {
+    position: relative;
+    overflow: hidden;
+    margin: 54px 0 70px;
+    padding: clamp(42px, 7vw, 82px);
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(173, 101, 75, .12), transparent 28%),
+        linear-gradient(135deg, #e7f0eb 0%, #f8f6f0 75%);
+}
+
+.magasins-introduction h1 {
+    max-width: 760px;
+    margin: 17px 0 22px;
+    font-size: clamp(2.4rem, 5vw, 4.3rem);
+    letter-spacing: -.035em;
+}
+
+.magasins-introduction > p {
+    max-width: 760px;
+    color: var(--rv-muted);
+    font-size: 1rem;
+}
+
+.button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--rv-green);
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    border-color: var(--rv-green-dark);
+    background: var(--rv-green-dark);
+    box-shadow: 0 8px 18px rgba(35, 55, 45, .14);
+}
+
+.magasins-introduction .button { margin-top: 16px; }
+
+/* Recherche et liste des boutiques */
+.magasins-section { padding: 0 0 76px; }
+
+.magasins-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 26px;
+}
+
+.magasins-heading h2,
+.magasins-services h2,
+.magasins-localisation h2 {
+    margin: 10px 0 12px;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.magasins-heading p,
+.magasins-services > p,
+.magasins-localisation p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--rv-muted);
+}
+
+.magasins-filters {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.5fr) minmax(190px, 1fr) auto auto;
+    align-items: end;
+    gap: 18px;
+    margin: 30px 0 38px;
+    padding: 25px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+}
+
+.magasins-filter-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.magasins-filter-group label {
+    color: var(--rv-green-dark);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.magasins-search { position: relative; }
+
+.magasins-search i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: var(--rv-muted);
+    transform: translateY(-50%);
+}
+
+.magasins-search input,
+.magasins-filter-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid var(--rv-border);
+    border-radius: 12px;
+    background: #fbfcfa;
+    color: var(--rv-text);
+    outline: none;
+}
+
+.magasins-search input { padding-left: 43px; }
+
+.magasins-search input:focus,
+.magasins-filter-group select:focus {
+    border-color: var(--rv-green);
+    box-shadow: 0 0 0 3px rgba(49, 94, 77, .1);
+}
+
+.magasins-search-button { white-space: nowrap; }
+
+.magasins-reset {
+    color: var(--rv-terracotta);
+    font-size: .84rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.magasins-reset:hover { text-decoration: underline; }
+
+.magasins-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 22px;
+}
+
+.magasins-results-heading h3 {
+    margin: 0 0 4px;
+    font-size: 1.55rem;
+}
+
+.magasins-count {
+    margin: 0;
+    color: var(--rv-muted);
+    font-size: .88rem;
+}
+
+.magasins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.magasin-card {
+    overflow: hidden;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.magasin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 42px rgba(35, 55, 45, .13);
+}
+
+.magasin-card-visual {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(173, 101, 75, .18), transparent 28%),
+        linear-gradient(135deg, #dce9e1, #eff1e9);
+}
+
+.magasin-icon {
+    width: 84px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(49, 94, 77, .14);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .7);
+    color: var(--rv-green);
+    font-size: 2rem;
+}
+
+.magasin-ville {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .9);
+    color: var(--rv-green-dark);
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.magasin-brand {
+    position: absolute;
+    right: 17px;
+    bottom: 14px;
+    color: rgba(35, 55, 45, .55);
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.magasin-card-content { padding: 25px; }
+
+.magasin-card-content > .eyebrow { font-size: .65rem; }
+
+.magasin-card-content > h2 {
+    margin: 7px 0 22px;
+    font-size: 1.65rem;
+}
+
+.magasin-info {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    margin: 17px 0;
+}
+
+.magasin-info-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--rv-sage);
+    color: var(--rv-green);
+}
+
+.magasin-info h3 {
+    margin: 0 0 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.magasin-info p,
+.magasin-info a {
+    margin: 0;
+    color: var(--rv-muted);
+    font-size: .86rem;
+    overflow-wrap: anywhere;
+}
+
+.magasin-info a {
+    color: var(--rv-green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.magasin-info a:hover { text-decoration: underline; }
+
+.magasin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 19px;
+    border-top: 1px solid var(--rv-border);
+}
+
+.magasin-actions .button {
+    min-height: 43px;
+    flex: 1 1 auto;
+    padding: 9px 15px;
+    font-size: .82rem;
+}
+
+.magasin-actions .button.secondary {
+    border-color: #dce6df;
+    background: var(--rv-sage);
+    color: var(--rv-green-dark);
+}
+
+.magasin-actions .button.secondary:hover {
+    border-color: var(--rv-green);
+    background: #d9e8df;
+}
+
+.magasins-empty {
+    padding: 58px 24px;
+    border: 1px dashed rgba(49, 94, 77, .25);
+    border-radius: var(--rv-radius);
+    background: rgba(255, 255, 255, .65);
+    text-align: center;
+}
+
+.magasins-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--rv-sage);
+    color: var(--rv-green);
+    font-size: 1.5rem;
+}
+
+.magasins-empty h3 { margin: 0 0 8px; font-size: 1.7rem; }
+.magasins-empty p { margin: 0 0 22px; color: var(--rv-muted); }
+
+/* Engagements et localisation */
+.magasins-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 10px 0 64px;
+    padding: clamp(28px, 5vw, 52px);
+    border-radius: 28px;
+    background: var(--rv-sage);
+}
+
+.magasins-services > h2,
+.magasins-services > p {
+    grid-column: 1 / -1;
+}
+
+.magasins-services > h2 { margin-bottom: 0; }
+
+.magasins-services article {
+    padding: 25px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .85);
+}
+
+.magasins-services article > i {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 17px;
+    border-radius: 14px;
+    background: var(--rv-green);
+    color: #fff;
+    font-size: 1.15rem;
+}
+
+.magasins-services article h3 {
+    margin: 0 0 9px;
+    font-size: 1.3rem;
+}
+
+.magasins-services article p {
+    margin: 0;
+    color: var(--rv-muted);
+    font-size: .9rem;
+}
+
+.magasins-localisation {
+    margin: 0 0 76px;
+    padding: 48px 30px;
+    border-radius: 26px;
+    background: #fff;
+    text-align: center;
+    box-shadow: var(--rv-shadow);
+}
+
+.magasins-localisation p { margin: 0 auto; }
+
+/* Accessibilité et petits mouvements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(173, 101, 75, .55);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+    .rv-header-inner { gap: 20px; }
+    .rv-nav { gap: 16px; }
+    .rv-nav a { font-size: .82rem; }
+    .magasins-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+    .magasins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+    .rv-header-inner {
+        width: calc(100% - 36px);
+        min-height: 76px;
+        gap: 12px;
+    }
+
+    .rv-menu { display: inline-flex; order: 0; }
+    .rv-logo { margin-right: auto; }
+    .rv-logo img { width: 122px; max-height: 54px; }
+
+    .rv-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 16px 22px 22px;
+        border-top: 1px solid var(--rv-border);
+        background: var(--rv-bg);
+        box-shadow: 0 14px 24px rgba(35, 55, 45, .1);
+    }
+
+    .rv-nav.is-open,
+    .rv-nav.active,
+    .rv-nav.open { display: flex; }
+
+    .rv-nav a { padding: 11px 8px; }
+    .rv-nav a.rv-donation { align-self: flex-start; padding: 10px 18px; }
+    .rv-actions { gap: 4px; }
+    .rv-actions a, .rv-actions button { width: 34px; height: 34px; }
+
+    #contenu-principal { width: calc(100% - 36px); }
+    .magasins-introduction { margin: 30px 0 48px; padding: 36px 25px; border-radius: 23px; }
+    .magasins-introduction h1 { font-size: clamp(2.25rem, 10vw, 3.2rem); }
+    .magasins-heading { margin-bottom: 20px; }
+    .magasins-filters { grid-template-columns: 1fr; padding: 20px; }
+    .magasins-results-heading { align-items: flex-start; }
+    .magasins-grid { grid-template-columns: 1fr; }
+    .magasins-services { grid-template-columns: 1fr; margin-bottom: 42px; }
+    .magasins-localisation { margin-bottom: 48px; padding: 35px 22px; }
+}
+
+@media (max-width: 420px) {
+    .rv-announcement { font-size: .65rem; }
+    .rv-header-inner { width: calc(100% - 24px); }
+    .rv-logo img { width: 105px; }
+    .rv-actions { gap: 0; }
+    .rv-actions a, .rv-actions button { width: 31px; height: 34px; font-size: .95rem; }
+    #contenu-principal { width: calc(100% - 28px); }
+    .magasins-introduction { padding: 30px 20px; }
+    .magasin-card-content { padding: 21px; }
+    .magasin-actions { flex-direction: column; }
+    .magasin-actions .button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

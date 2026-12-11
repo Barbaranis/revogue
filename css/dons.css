@@ -1,0 +1,959 @@
+
+/* =========================================================
+   REVOGUE — PAGE DONS
+   Même identité visuelle que la page de référence
+   ========================================================= */
+
+:root {
+    --rv-bg: #f5f2eb;
+    --rv-green: #315e4d;
+    --rv-green-dark: #23372d;
+    --rv-sage: #e7f0eb;
+    --rv-terracotta: #ad654b;
+    --rv-text: #28372f;
+    --rv-muted: #627168;
+    --rv-white: #fff;
+    --rv-border: #e4e6df;
+    --rv-shadow: 0 14px 36px rgba(35, 55, 45, .08);
+    --rv-radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--rv-bg);
+    color: var(--rv-text);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.65;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--rv-green-dark);
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    line-height: 1.18;
+}
+
+a {
+    color: inherit;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--rv-terracotta);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   CONTENEUR PRINCIPAL
+   ========================================================= */
+
+.dons-section {
+    width: min(1200px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 65px 0;
+}
+
+.dons-section-intro {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.dons-section-intro h2 {
+    margin: 12px 0 16px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.dons-section-intro p {
+    margin: 0;
+    color: var(--rv-muted);
+}
+
+/* =========================================================
+   BOUTONS
+   ========================================================= */
+
+.button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--rv-green);
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease,
+                border-color .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    border-color: var(--rv-green-dark);
+    background: var(--rv-green-dark);
+    box-shadow: 0 8px 18px rgba(35, 55, 45, .14);
+}
+
+.button.secondary {
+    border-color: #dce6df;
+    background: var(--rv-sage);
+    color: var(--rv-green-dark);
+}
+
+.button.secondary:hover {
+    border-color: var(--rv-green);
+    background: #d9e8df;
+}
+
+/* =========================================================
+   HERO — FAIRE UN DON
+   ========================================================= */
+
+.dons-hero {
+    position: relative;
+    width: min(1200px, calc(100% - 64px));
+    min-height: 410px;
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    gap: 45px;
+    overflow: hidden;
+    margin: 54px auto 70px;
+    padding: clamp(38px, 6vw, 75px);
+    border-radius: 30px;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(173, 101, 75, .15),
+            transparent 28%
+        ),
+        linear-gradient(135deg, #e7f0eb 0%, #f8f6f0 75%);
+}
+
+.dons-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.dons-hero-content h1 {
+    max-width: 650px;
+    margin: 16px 0 22px;
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    letter-spacing: -.035em;
+}
+
+.dons-hero-content p {
+    max-width: 620px;
+    margin: 0 0 25px;
+    color: var(--rv-muted);
+    font-size: 1rem;
+}
+
+.dons-hero-visual {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(49, 94, 77, .1);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .55);
+}
+
+.dons-hero-icon {
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--rv-green);
+    color: #fff;
+    font-size: 4rem;
+    box-shadow: 0 15px 35px rgba(35, 55, 45, .15);
+}
+
+/* =========================================================
+   CHOIX DU DON
+   ========================================================= */
+
+.dons-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.don-choice {
+    position: relative;
+    padding: 30px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.don-choice:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 42px rgba(35, 55, 45, .13);
+}
+
+.don-choice-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    background: var(--rv-sage);
+    color: var(--rv-green);
+    font-size: 1.5rem;
+}
+
+.don-choice h3 {
+    margin: 0 0 12px;
+    font-size: 1.6rem;
+}
+
+.don-choice p {
+    color: var(--rv-muted);
+}
+
+.don-choice-tag {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f7eee9;
+    color: var(--rv-terracotta);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.don-choice-list {
+    margin: 20px 0;
+    padding-left: 20px;
+    color: var(--rv-muted);
+}
+
+.don-choice-list li {
+    margin: 8px 0;
+}
+
+/* =========================================================
+   CONNEXION ET MESSAGES
+   ========================================================= */
+
+.don-login,
+.don-access-message {
+    margin: 28px 0;
+    padding: 25px;
+    border: 1px solid rgba(49, 94, 77, .1);
+    border-radius: var(--rv-radius);
+    background: var(--rv-sage);
+    text-align: center;
+}
+
+.don-login p,
+.don-access-message p {
+    margin: 0 0 16px;
+    color: var(--rv-muted);
+}
+
+.don-login h3,
+.don-access-message h3 {
+    margin: 0 0 10px;
+    font-size: 1.45rem;
+}
+
+/* =========================================================
+   DONS ACCEPTÉS
+   ========================================================= */
+
+.dons-accepted {
+    margin: 55px 0;
+    padding: clamp(28px, 5vw, 50px);
+    border-radius: 28px;
+    background: var(--rv-sage);
+}
+
+.dons-accepted h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.dons-accepted > p {
+    max-width: 700px;
+    color: var(--rv-muted);
+}
+
+.dons-items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.don-item {
+    padding: 22px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .88);
+}
+
+.don-item i {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 13px;
+    border-radius: 13px;
+    background: var(--rv-green);
+    color: #fff;
+}
+
+.don-item h3 {
+    margin: 0 0 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.don-item p {
+    margin: 0;
+    color: var(--rv-muted);
+    font-size: .88rem;
+}
+
+/* =========================================================
+   INFORMATIONS ET MAGASINS
+   ========================================================= */
+
+.dons-information {
+    margin: 65px 0;
+}
+
+.dons-information h2 {
+    margin-bottom: 15px;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.dons-information > p {
+    max-width: 760px;
+    color: var(--rv-muted);
+}
+
+.dons-magasins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.don-magasin {
+    overflow: hidden;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.don-magasin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 42px rgba(35, 55, 45, .13);
+}
+
+.don-magasin-visual {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(173, 101, 75, .18), transparent 28%),
+        linear-gradient(135deg, #dce9e1, #eff1e9);
+}
+
+.don-magasin-visual i {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .75);
+    color: var(--rv-green);
+    font-size: 1.8rem;
+}
+
+.don-magasin-ville {
+    display: inline-block;
+    margin: 18px 22px 0;
+    color: var(--rv-terracotta);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.don-magasin-content {
+    padding: 12px 22px 24px;
+}
+
+.don-magasin-content h3 {
+    margin: 5px 0 15px;
+    font-size: 1.45rem;
+}
+
+.don-magasin-info {
+    margin: 12px 0;
+    color: var(--rv-muted);
+    font-size: .88rem;
+}
+
+.don-magasin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rv-border);
+}
+
+.don-magasin-actions .button {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 9px 14px;
+    font-size: .82rem;
+}
+
+/* =========================================================
+   APPEL À L'ACTION
+   ========================================================= */
+
+.dons-section-action {
+    margin: 60px 0;
+    padding: 45px 30px;
+    border-radius: 28px;
+    background: var(--rv-green-dark);
+    color: #fff;
+    text-align: center;
+}
+
+.dons-section-action h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.dons-section-action p {
+    max-width: 650px;
+    margin: 0 auto 22px;
+    color: rgba(255, 255, 255, .78);
+}
+
+.dons-section-action .button {
+    border-color: #fff;
+    background: #fff;
+    color: var(--rv-green-dark);
+}
+
+.dons-section-action .button:hover {
+    background: var(--rv-sage);
+}
+
+/* =========================================================
+   ÉTAPES DU DON
+   ========================================================= */
+
+.dons-process {
+    margin: 65px 0;
+}
+
+.dons-process h2 {
+    margin-bottom: 30px;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.dons-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dons-process-card {
+    padding: 28px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+}
+
+.don-step-number {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: var(--rv-green);
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+}
+
+.dons-process-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.dons-process-card p {
+    margin: 0;
+    color: var(--rv-muted);
+    font-size: .9rem;
+}
+
+/* =========================================================
+   FORMULAIRE DE DON
+   ========================================================= */
+
+.dons-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, .8fr);
+    align-items: start;
+    gap: 28px;
+    margin: 65px 0;
+}
+
+.don-form {
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+}
+
+.don-form h2 {
+    margin: 0 0 25px;
+    font-size: 2rem;
+}
+
+.don-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.don-form-group label {
+    color: var(--rv-green-dark);
+    font-size: .86rem;
+    font-weight: 700;
+}
+
+.don-required {
+    color: var(--rv-terracotta);
+}
+
+.don-form-group input,
+.don-form-group select,
+.don-form-group textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--rv-border);
+    border-radius: 12px;
+    background: #fbfcfa;
+    color: var(--rv-text);
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.don-form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.don-form-group input:focus,
+.don-form-group select:focus,
+.don-form-group textarea:focus {
+    border-color: var(--rv-green);
+    box-shadow: 0 0 0 3px rgba(49, 94, 77, .1);
+}
+
+.don-form .button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.don-form-aside {
+    padding: 28px;
+    border-radius: var(--rv-radius);
+    background: var(--rv-sage);
+}
+
+.don-form-aside h3 {
+    margin: 0 0 14px;
+    font-size: 1.45rem;
+}
+
+.don-form-aside p,
+.don-form-aside li {
+    color: var(--rv-muted);
+    font-size: .9rem;
+}
+
+.don-form-aside ul {
+    padding-left: 20px;
+}
+
+/* =========================================================
+   HISTORIQUE DES DONS
+   ========================================================= */
+
+.mes-dons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.don-history {
+    padding: 25px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: var(--rv-radius);
+    background: #fff;
+    box-shadow: var(--rv-shadow);
+}
+
+.don-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.don-history-header h3 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.don-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.don-status.declare {
+    background: #f7eee9;
+    color: var(--rv-terracotta);
+}
+
+.don-status.accepte {
+    background: #e7f0eb;
+    color: var(--rv-green);
+}
+
+.don-status.refuse {
+    background: #f8e9e7;
+    color: #a23d36;
+}
+
+.don-status.inconnu {
+    background: #f0f0ed;
+    color: var(--rv-muted);
+}
+
+.don-history-description {
+    color: var(--rv-muted);
+}
+
+.don-history-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--rv-border);
+    color: var(--rv-muted);
+    font-size: .84rem;
+}
+
+/* =========================================================
+   ÉTAT VIDE
+   ========================================================= */
+
+.dons-empty {
+    padding: 55px 25px;
+    border: 1px dashed rgba(49, 94, 77, .25);
+    border-radius: var(--rv-radius);
+    background: rgba(255, 255, 255, .65);
+    text-align: center;
+}
+
+.dons-empty i {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--rv-sage);
+    color: var(--rv-green);
+    font-size: 1.5rem;
+}
+
+.dons-empty h3 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+}
+
+.dons-empty p {
+    margin: 0 0 22px;
+    color: var(--rv-muted);
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+.dons-faq-list {
+    display: grid;
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.dons-faq-list details {
+    padding: 20px 24px;
+    border: 1px solid rgba(49, 94, 77, .08);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(35, 55, 45, .04);
+}
+
+.dons-faq-list summary {
+    color: var(--rv-green-dark);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.dons-faq-list details p {
+    margin: 15px 0 0;
+    color: var(--rv-muted);
+}
+
+/* =========================================================
+   BAS DE PAGE
+   ========================================================= */
+
+.dons-bottom {
+    margin: 65px 0 40px;
+    padding: 45px 30px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(173, 101, 75, .15), transparent 30%),
+        var(--rv-sage);
+    text-align: center;
+}
+
+.dons-bottom h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+}
+
+.dons-bottom p {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    color: var(--rv-muted);
+}
+
+.don-bottom-link {
+    color: var(--rv-green);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.don-bottom-link:hover {
+    color: var(--rv-terracotta);
+    text-decoration: underline;
+}
+
+/* =========================================================
+   ACCESSIBILITÉ
+   ========================================================= */
+
+.dons-section a:focus-visible,
+.dons-section button:focus-visible,
+.dons-section input:focus-visible,
+.dons-section select:focus-visible,
+.dons-section textarea:focus-visible {
+    outline: 3px solid rgba(173, 101, 75, .55);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETTES
+   ========================================================= */
+
+@media (max-width: 1050px) {
+    .dons-hero {
+        grid-template-columns: 1fr .7fr;
+        gap: 25px;
+    }
+
+    .dons-magasins-grid,
+    .dons-items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dons-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILES
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .dons-section {
+        width: calc(100% - 36px);
+        padding: 45px 0;
+    }
+
+    .dons-hero {
+        width: calc(100% - 36px);
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 30px auto 48px;
+        padding: 36px 25px;
+        border-radius: 23px;
+    }
+
+    .dons-hero-content h1 {
+        font-size: clamp(2.25rem, 10vw, 3.2rem);
+    }
+
+    .dons-hero-visual {
+        min-height: 190px;
+    }
+
+    .dons-hero-icon {
+        width: 105px;
+        height: 105px;
+        font-size: 3rem;
+    }
+
+    .dons-choices,
+    .dons-magasins-grid,
+    .dons-items-grid,
+    .dons-process-grid,
+    .mes-dons-grid,
+    .dons-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .don-choice,
+    .dons-process-card {
+        padding: 24px;
+    }
+
+    .dons-accepted,
+    .dons-section-action,
+    .dons-bottom {
+        padding: 32px 22px;
+    }
+
+    .don-magasin-actions {
+        flex-direction: column;
+    }
+
+    .don-magasin-actions .button {
+        width: 100%;
+    }
+
+    .dons-section-intro {
+        margin-bottom: 30px;
+    }
+}
+
+/* =========================================================
+   PETITS ÉCRANS
+   ========================================================= */
+
+@media (max-width: 420px) {
+    .dons-section {
+        width: calc(100% - 28px);
+    }
+
+    .dons-hero {
+        width: calc(100% - 28px);
+        padding: 30px 20px;
+    }
+
+    .don-form,
+    .don-form-aside,
+    .don-history {
+        padding: 21px;
+    }
+
+    .don-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dons-section-action,
+    .dons-bottom {
+        padding: 30px 20px;
+    }
+}
+
+/* =========================================================
+   MOUVEMENTS RÉDUITS
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

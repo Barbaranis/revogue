@@ -1,0 +1,23 @@
+# Configuration confidentielle
+.env
+.env.local
+/config/local.php
+
+# Fichiers temporaires
+*.log
+Thumbs.db
+.DS_Store
+
+# Fichiers de conception temporaires
+Sans-titre-*.excalidraw
+
+
+.env
+.env.local
+/config/local.php
+/bdd/bdd.php
+/bdd/premier_admin.php
+*.log
+Sans-titre-*.excalidraw
+
+

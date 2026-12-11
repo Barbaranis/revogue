@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <!-- Fond vert ReVogue -->
+    <rect width="64" height="64"
+          rx="12" fill="#24382e"/>
+
+    <!-- Lettre r du logo -->
+    <text x="12" y="46"
+          font-family="Georgia, serif"
+          font-weight="bold"
+          font-size="48"
+          fill="#f7f4ee">r</text>
+
+    <!-- Point signature ReVogue -->
+    <circle cx="47" cy="45"
+            r="5" fill="#ad654b"/>
+
+</svg>
+
+
