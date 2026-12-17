@@ -1,0 +1,23 @@
+REVOGUE — Faire un don / Forêt V2
+
+1. Sauvegarder app/vues/dons.php et public/CSS/dons.css, puis remplacer ces deux fichiers.
+2. Dans public/index.php, remplacer la route 'dons' => [1] par 'dons' => []. Ne pas remplacer le routeur entier.
+3. Dans le bloc POST, immédiatement après $a = post('action'); et avant la distribution des actions, ajouter :
+
+if (in_array($a, ['declarer', 'annuler_don'], true)) {
+    if (!$u) {
+        go('connexion');
+        exit;
+    }
+    if ((int) ($u['role_id'] ?? 0) !== 1) {
+        http_response_code(403);
+        exit('Accès interdit.');
+    }
+}
+
+Conserver le contrôle CSRF existant. Les modules métier doivent toujours vérifier les rôles, la propriété du don et les données de chaque opération ; cette modification ne remplace pas ces vérifications.
+
+4. Facultatif mais conseillé : dans l'accueil, remplacer la définition de $lienDon par $lienDon = 'dons'; et dans le footer, pointer le lien Faire un don vers ?p=dons. Faire de même pour les liens Faire un don de la page histoire et magasins s'ils redirigent encore vers connexion. Ne modifier aucun autre lien.
+5. Actualiser Ctrl+F5, tester en navigation privée (visiteur), puis avec un compte client. Les visiteurs et professionnels ne doivent voir aucun formulaire de déclaration ni historique personnel.
+
+Aucune modification SQL. Les promotions sont présentées comme des offres applicables, et non comme un crédit automatiquement attribué aux donateurs. Les adresses de boutiques sont des données de démonstration. La déclaration reste suivie d'un dépôt physique.

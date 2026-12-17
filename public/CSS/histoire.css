@@ -1,0 +1,102 @@
+/* REVOGUE | Notre histoire – histoire-foret-v1
+   Tous les sélecteurs sont limités à la page .rv-story.
+   La charte et le cadre général restent gérés par style.css. */
+.rv-story {
+    --rh-ink:#24382e; --rh-green:#34644d; --rh-sage:#dce5d6;
+    --rh-paper:#f5f2eb; --rh-white:#fff; --rh-clay:#ad654b;
+    --rh-muted:#5b6b61; --rh-line:#dce3d8;
+    --rh-title:"Playfair Display",Georgia,serif;
+    --rh-text:"DM Sans",Arial,sans-serif;
+    color:var(--rh-ink); font-family:var(--rh-text); min-width:0;
+}
+.rv-story *, .rv-story *::before, .rv-story *::after {box-sizing:border-box}
+.rv-story :is(h1,h2,h3,p) {margin:0; overflow-wrap:break-word}
+.rv-story :is(h1,h2,h3) {font-family:var(--rh-title);font-weight:400;line-height:1.13;letter-spacing:-.035em}
+.rv-story p {font-size:15px;line-height:1.8;color:var(--rh-muted)}
+.rv-story .rvh-kicker {display:block;font:700 11px/1.5 var(--rh-text);letter-spacing:.15em;color:var(--rh-green);text-transform:uppercase}
+.rv-story .rvh-crumb {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 26px;font-size:13px;color:var(--rh-muted);width:auto}
+.rv-story .rvh-crumb a {color:var(--rh-green)}
+/* 1. Grande bannière en deux parties, comme les maquettes d'authentification. */
+.rv-story .rvh-hero {display:grid;grid-template-columns:1fr .95fr;overflow:hidden;border:1px solid var(--rh-line);border-radius:18px;background:var(--rh-white);box-shadow:0 18px 48px #24382e0b}
+.rv-story .rvh-hero-copy {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(30px,5vw,70px);background:linear-gradient(145deg,#24382e,#34644d);color:white}
+.rv-story .rvh-hero-copy .rvh-kicker,.rv-story .rvh-community .rvh-kicker {color:#dce5d6}
+.rv-story .rvh-hero h1 {font-size:clamp(43px,5.1vw,76px);margin:24px 0;color:#fff;letter-spacing:-.045em;line-height:1.05}
+.rv-story .rvh-hero h1 em {font-weight:400;color:#dce5d6}
+.rv-story .rvh-hero-copy p {color:#e2ebe2;max-width:40ch;margin-bottom:29px;font-size:16px}
+.rv-story .rvh-btn {display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;max-width:100%;padding:13px 20px;border:1px solid transparent;border-radius:8px;background:var(--rh-green);color:#fff;text-decoration:none;font-size:13px;font-weight:700;line-height:1.45;text-align:center;transition:background .22s,color .22s,transform .22s}
+.rv-story .rvh-btn.rvh-light {background:var(--rh-paper);color:var(--rh-ink)}
+.rv-story .rvh-btn.rvh-outline {border-color:#a6b9aa;background:transparent;color:white}
+.rv-story .rvh-btn span,.rv-story .rvh-textlink span {transition:transform .25s ease;flex-shrink:0}
+.rv-story .rvh-hero-note {display:flex;align-items:center;gap:10px;width:100%;margin-top:42px;padding-top:20px;border-top:1px solid #ffffff30;color:#dce5d6;font-size:12px;line-height:1.6}
+.rv-story .rvh-hero-note span {flex:none;width:7px;height:7px;border-radius:50%;background:#c78d6a}
+.rv-story .rvh-hero-art {display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(24px,3.8vw,52px);background:#fff}
+.rv-story .rvh-art-top,.rv-story .rvh-art-caption {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--rh-green)}
+.rv-story .rvh-hero-art svg {width:100%;height:auto;max-height:395px;margin:16px 0 14px;display:block}
+.rv-story .rvh-hero-art p {font-family:var(--rh-title);font-size:clamp(20px,2.2vw,29px);line-height:1.3;color:var(--rh-ink);margin-top:23px}
+/* 2. La mission : une composition asymétrique et des textes confortables. */
+.rv-story .rvh-mission {display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(25px,6vw,90px);padding:clamp(44px,6vw,82px) 2%;align-items:start;scroll-margin-top:24px}
+.rv-story h2 {font-size:clamp(29px,3.4vw,47px);color:var(--rh-ink)}
+.rv-story .rvh-mission h2,.rv-story .rvh-heading h2,.rv-story .rvh-project h2 {margin-top:12px}
+.rv-story .rvh-mission p+p {margin-top:14px}
+.rv-story .rvh-mission .rvh-lead {font-size:19px;color:var(--rh-ink);line-height:1.6}
+.rv-story .rvh-textlink {display:inline-flex;align-items:center;gap:10px;color:var(--rh-green);font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #9db5a3;padding-bottom:5px;margin-top:22px}
+/* 3. Valeurs et étapes : mêmes proportions, traitements distincts. */
+.rv-story .rvh-values,.rv-story .rvh-cycle {margin-bottom:clamp(42px,6vw,82px)}
+.rv-story .rvh-values {padding:clamp(25px,4vw,48px);background:#e8eee4;border:1px solid var(--rh-line);border-radius:16px}
+.rv-story .rvh-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.rv-story .rvh-heading>div {min-width:0}
+.rv-story .rvh-heading>p {max-width:32ch}
+.rv-story .rvh-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rv-story .rvh-value,.rv-story .rvh-step {min-width:0;background:#fff;border:1px solid var(--rh-line);border-radius:12px;padding:clamp(20px,2.5vw,32px);transition:transform .25s ease,box-shadow .25s ease}
+.rv-story .rvh-index {font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--rh-green)}
+.rv-story .rvh-value h3,.rv-story .rvh-step h3 {font-size:clamp(24px,2.5vw,33px);margin:16px 0 12px;color:var(--rh-ink)}
+.rv-story .rvh-steps {list-style:none;padding:0;margin:0}
+.rv-story .rvh-step-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.rv-story .rvh-step-number {font:400 42px/1 var(--rh-title);color:var(--rh-green)}
+.rv-story .rvh-step-icon {display:grid;place-items:center;background:#e8f0ea;color:var(--rh-green);height:48px;width:48px;border-radius:12px;flex:none}
+.rv-story .rvh-step-icon svg {width:24px;height:24px;display:block}
+/* 4. Encadré projet et invitation finale. */
+.rv-story .rvh-project {display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(24px,4vw,48px);background:white;border:1px solid var(--rh-line);border-radius:14px;margin-bottom:clamp(42px,6vw,70px)}
+.rv-story .rvh-project-mark {display:grid;place-content:center;position:relative;width:100px;aspect-ratio:1;border-radius:50%;background:var(--rh-sage);font:400 62px/1 var(--rh-title);color:var(--rh-ink)}
+.rv-story .rvh-project-mark span {position:absolute;bottom:15px;right:20px;color:var(--rh-clay);font-size:48px;line-height:1}
+.rv-story .rvh-project h2 {font-size:clamp(27px,3vw,39px);margin-bottom:12px}
+.rv-story .rvh-project p {max-width:78ch}
+.rv-story .rvh-community {text-align:center;padding:clamp(36px,6vw,78px) clamp(20px,5vw,64px);background:#24382e;color:white;border-radius:16px}
+.rv-story .rvh-community h2 {color:white;margin:18px 0;font-size:clamp(34px,4.2vw,56px)}
+.rv-story .rvh-community p {max-width:56ch;margin:0 auto 26px;color:#dce5d6}
+.rv-story .rvh-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+/* 5. Interactions : pas d'animation infinie, respect du clavier et du mouvement réduit. */
+.rv-story a:focus-visible {outline:3px solid #ad654b;outline-offset:4px}
+@media (hover:hover) and (pointer:fine) {
+    .rv-story .rvh-btn:hover {transform:translateY(-2px);background:#dce5d6;color:#24382e;text-decoration:none}
+    .rv-story .rvh-btn:hover span,.rv-story .rvh-textlink:hover span {transform:translateX(3px)}
+    .rv-story .rvh-value:hover,.rv-story .rvh-step:hover {transform:translateY(-4px);box-shadow:0 12px 30px #24382e0e}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .rv-story .rvh-hero-copy {animation:rvh-enter .55s ease-out both}
+    .rv-story .rvh-hero-art {animation:rvh-enter .65s .08s ease-out both}
+    @keyframes rvh-enter {from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+/* 6. Responsive : tablette puis téléphone. */
+@media(max-width:900px){
+    .rv-story .rvh-hero {grid-template-columns:1fr 1fr}
+    .rv-story .rvh-heading {align-items:flex-start;flex-direction:column;gap:10px}
+    .rv-story .rvh-heading>p {max-width:58ch}
+    .rv-story .rvh-grid {gap:12px}
+}
+@media(max-width:700px){
+    .rv-story .rvh-hero,.rv-story .rvh-mission,.rv-story .rvh-grid {grid-template-columns:1fr}
+    .rv-story .rvh-hero-copy {padding:34px 25px}
+    .rv-story .rvh-hero h1 {font-size:clamp(39px,10vw,54px);margin:18px 0}
+    .rv-story .rvh-hero-note {margin-top:26px}
+    .rv-story .rvh-hero-art {padding:22px}
+    .rv-story .rvh-art-top,.rv-story .rvh-art-caption {font-size:9px;letter-spacing:.025em}
+    .rv-story .rvh-mission {padding:38px 0;gap:20px}
+    .rv-story .rvh-values {padding:22px 16px}
+    .rv-story .rvh-project {grid-template-columns:1fr;gap:18px}
+    .rv-story .rvh-project-mark {width:76px;font-size:49px}
+    .rv-story .rvh-project-mark span {font-size:38px;right:15px;bottom:10px}
+    .rv-story .rvh-actions {flex-direction:column;align-items:stretch}
+    .rv-story .rvh-btn {width:100%}
+}
+@media(prefers-reduced-motion:reduce){.rv-story *, .rv-story *::before,.rv-story *::after {animation:none!important;transition:none!important}}

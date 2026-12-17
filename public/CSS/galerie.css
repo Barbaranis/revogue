@@ -1,0 +1,142 @@
+/* =========================================================
+   REVOGUE — Galerie Forêt V1 | galerie-foret-v1
+   1. Charte  2. Bannière  3. Démarche  4. Cartes
+   5. États vides  6. Responsive et accessibilité
+   Tous les sélecteurs sont isolés dans .rv-gallery.
+   ========================================================= */
+
+/* 1. Variables locales : même identité que le catalogue et l'accueil. */
+.rv-gallery {
+    --gal-ink:#24382e; --gal-green:#34644d; --gal-paper:#f5f2eb;
+    --gal-sage:#dce5d6; --gal-soft:#eaf2ed; --gal-line:#dce2d8;
+    --gal-muted:#627168; --gal-clay:#ad654b;
+    --gal-serif:'Playfair Display',Georgia,serif;
+    --gal-sans:'DM Sans',Arial,sans-serif;
+    width:100%; max-width:1330px; min-width:0; margin:0 auto;
+    color:var(--gal-ink); font:16px/1.65 var(--gal-sans);
+}
+.rv-gallery *, .rv-gallery *::before, .rv-gallery *::after {box-sizing:border-box;}
+.rv-gallery :is(h1,h2,h3,p) {margin:0; overflow-wrap:anywhere;}
+.rv-gallery :is(h1,h2,h3) {font-family:var(--gal-serif);font-weight:400;line-height:1.15;letter-spacing:-.025em;color:inherit;}
+.rv-gallery a {color:inherit;text-decoration:none;}
+.rv-gallery img {display:block;max-width:100%;}
+.rv-gallery .rvg-crumb {display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;width:auto;margin:0 0 25px;color:var(--gal-muted);font-size:13px;}
+.rv-gallery .rvg-crumb a {color:var(--gal-green);}
+.rv-gallery .rvg-crumb a:hover {text-decoration:underline;}
+.rv-gallery .rvg-kicker {display:block;color:var(--gal-green);font:700 11px/1.5 var(--gal-sans);letter-spacing:.16em;}
+.rv-gallery .rvg-button {display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:46px;padding:12px 19px;background:var(--gal-green);color:#fff;border:1px solid transparent;border-radius:8px;font:700 13px/1.5 var(--gal-sans);text-align:left;transition:background .25s,transform .25s,box-shadow .25s;}
+.rv-gallery .rvg-button:hover {background:var(--gal-ink);color:#fff;transform:translateY(-2px);}
+.rv-gallery .rvg-light {background:var(--gal-paper);color:var(--gal-ink);}
+.rv-gallery .rvg-light:hover {background:#fff;color:var(--gal-ink);}
+
+/* 2. Bannière éditoriale. Les SVG sont des illustrations, pas de fausses créations. */
+.rv-gallery .rvg-hero {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);background:#fff;border:1px solid var(--gal-line);border-radius:16px;overflow:hidden;box-shadow:0 14px 35px #24382e0b;}
+.rv-gallery .rvg-hero-copy {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(28px,4.7vw,65px);background:linear-gradient(145deg,#24382e,#34644d);color:#fff;}
+.rv-gallery .rvg-hero-copy .rvg-kicker {color:#dce5d6;}
+.rv-gallery .rvg-hero h1 {font-size:clamp(40px,5.1vw,76px);letter-spacing:-.04em;margin:19px 0 18px;}
+.rv-gallery .rvg-hero h1 span {color:#e2c2a8;}
+.rv-gallery .rvg-hero-copy p {max-width:48ch;color:#e0e9e2;font-size:15px;line-height:1.8;}
+.rv-gallery .rvg-hero-copy .rvg-button {margin-top:27px;}
+.rv-gallery .rvg-hero-art {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-width:0;padding:30px 25px;background:linear-gradient(135deg,#e4eadf,#f4f1e9);text-align:center;}
+.rv-gallery .rvg-art-pair {display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:8px;width:100%;max-width:420px;}
+.rv-gallery .rvg-art-pair>div {min-width:0;border:1px solid #fff;background:#fff9;border-radius:10px;overflow:hidden;box-shadow:0 8px 18px #24382e12;}
+.rv-gallery .rvg-art-pair img {width:100%;aspect-ratio:4/4.5;object-fit:contain;transition:transform .35s ease;}
+.rv-gallery .rvg-art-pair>div>span {display:block;padding:9px 5px;background:#fff;color:var(--gal-green);font-size:9px;font-weight:700;letter-spacing:.09em;}
+.rv-gallery .rvg-art-arrow {font-size:23px;color:var(--gal-green);}
+.rv-gallery .rvg-hero-art p {font:italic 20px/1.4 var(--gal-serif);color:var(--gal-green);}
+.rv-gallery .rvg-hero-art small {font-size:11px;color:var(--gal-muted);}
+
+/* 3. Les trois étapes du processus créatif. */
+.rv-gallery .rvg-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:25px 0 62px;background:#fff;border:1px solid var(--gal-line);border-radius:12px;padding:22px 10px;}
+.rv-gallery .rvg-values article {display:flex;align-items:center;gap:15px;padding:8px 22px;min-width:0;border-right:1px solid var(--gal-line);}
+.rv-gallery .rvg-values article:last-child {border-right:0;}
+.rv-gallery .rvg-values article>span {display:grid;place-items:center;flex:0 0 48px;height:48px;background:var(--gal-soft);border-radius:50%;font:400 22px var(--gal-serif);color:var(--gal-green);}
+.rv-gallery .rvg-values h2 {font:700 15px/1.4 var(--gal-sans);letter-spacing:0;}
+.rv-gallery .rvg-values p {font-size:12px;color:var(--gal-muted);margin-top:5px;}
+
+/* 4. Exposition : deux créations par rangée, chaque carte contient les vraies photos. */
+.rv-gallery .rvg-exposition {scroll-margin-top:30px;}
+.rv-gallery .rvg-heading {display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:24px;}
+.rv-gallery .rvg-heading h2 {font-size:clamp(29px,3.8vw,48px);margin:9px 0;}
+.rv-gallery .rvg-heading p {color:var(--gal-muted);font-size:14px;}
+.rv-gallery .rvg-counts {display:flex;flex-wrap:wrap;gap:7px;}
+.rv-gallery .rvg-counts span {font-size:12px;font-weight:700;background:var(--gal-soft);color:var(--gal-green);padding:7px 12px;border-radius:30px;}
+.rv-gallery .rvg-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.rv-gallery .rvg-card {display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--gal-line);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #24382e09;transition:box-shadow .3s,transform .3s;}
+.rv-gallery .rvg-photo-head {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:15px 19px;font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--gal-muted);}
+.rv-gallery .rvg-validated {padding:5px 9px;background:var(--gal-soft);border-radius:20px;color:var(--gal-green);letter-spacing:0;font-size:11px;}
+/* photos_creation() reste responsable du HTML interne. Ces sélecteurs
+   couvrent les figures, images et plusieurs structures avant/après usuelles. */
+.rv-gallery .rvg-photos {padding:0 15px;min-width:0;overflow:hidden;}
+.rv-gallery .rvg-photos :is(.photos,.comparaison,.photos-creation,.avant-apres,.rv-photos,.rv-comparaison,.grille,.deux) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;min-width:0;}
+.rv-gallery .rvg-photos:has(>figure+figure),.rv-gallery .rvg-photos:has(>img+img) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.rv-gallery .rvg-photos > div:has(>figure+figure),.rv-gallery .rvg-photos > div:has(>img+img) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.rv-gallery .rvg-photos figure {margin:0;min-width:0;background:var(--gal-paper);border-radius:8px;overflow:hidden;}
+.rv-gallery .rvg-photos img {display:block;width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:contain;background:var(--gal-paper);border-radius:8px;}
+.rv-gallery .rvg-photos figcaption {padding:9px 7px;text-align:center;color:var(--gal-green);font-size:12px;font-weight:700;}
+.rv-gallery .rvg-no-photo {background:var(--gal-soft);padding:35px 15px;text-align:center;color:var(--gal-muted);border-radius:8px;}
+.rv-gallery .rvg-card-body {display:flex;flex-direction:column;flex:1;padding:24px;min-width:0;}
+.rv-gallery .rvg-meta {display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;color:var(--gal-green);font-size:12px;font-weight:600;}
+.rv-gallery .rvg-meta span+span {padding:3px 9px;border-radius:20px;background:var(--gal-paper);}
+.rv-gallery .rvg-card h3 {font-size:clamp(25px,2.4vw,36px);margin:13px 0;}
+.rv-gallery .rvg-description {font-size:14px;color:var(--gal-muted);line-height:1.8;margin-bottom:23px;}
+.rv-gallery .rvg-card-bottom {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--gal-line);padding-top:18px;margin-top:auto;}
+.rv-gallery .rvg-stock {font-size:12px;color:var(--gal-green);font-weight:700;display:inline-flex;gap:7px;align-items:center;}
+.rv-gallery .rvg-stock>span {width:8px;height:8px;border-radius:50%;background:var(--gal-green);}
+.rv-gallery .rvg-exhibited {font-size:12px;font-weight:600;color:#59655a;background:var(--gal-paper);border-radius:6px;padding:8px 12px;}
+
+/* 5. Aucun résultat, erreur et dernier bandeau de navigation. */
+.rv-gallery .rvg-empty {display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px;padding:clamp(30px,5vw,65px) 20px;background:#fff;border:1px dashed #c0cec1;border-radius:14px;}
+.rv-gallery .rvg-empty-icon {display:grid;place-items:center;width:58px;height:58px;background:var(--gal-soft);border-radius:50%;color:var(--gal-green);font-size:28px;}
+.rv-gallery .rvg-empty h3 {font-size:clamp(26px,3vw,37px);}
+.rv-gallery .rvg-empty p {color:var(--gal-muted);font-size:14px;}
+.rv-gallery .rvg-community {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;margin:65px 0 10px;padding:clamp(27px,4vw,50px);border-radius:14px;background:var(--gal-ink);color:#fff;}
+.rv-gallery .rvg-community .rvg-kicker {color:var(--gal-sage);}
+.rv-gallery .rvg-community h2 {font-size:clamp(29px,3.3vw,43px);max-width:25ch;margin:12px 0;}
+.rv-gallery .rvg-community p {max-width:61ch;color:#dce5d6;font-size:14px;}
+.rv-gallery .rvg-community-actions {display:flex;flex-direction:column;align-items:stretch;gap:12px;}
+.rv-gallery .rvg-outline {display:block;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:10px 12px;border:1px solid #ffffff50;border-radius:8px;}
+.rv-gallery .rvg-outline:hover {background:#ffffff18;}
+
+/* 6. Responsive : aucune largeur minimale imposée aux contenus dynamiques. */
+.rv-gallery :is(a,button):focus-visible {outline:3px solid var(--gal-clay);outline-offset:3px;}
+@media (hover:hover) and (pointer:fine) {
+    .rv-gallery .rvg-card:hover {transform:translateY(-3px);box-shadow:0 16px 35px #24382e15;}
+    .rv-gallery .rvg-art-pair>div:hover img {transform:scale(1.035);}
+}
+@keyframes rvg-enter {from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:no-preference) {
+    .rv-gallery .rvg-hero-copy,.rv-gallery .rvg-hero-art {animation:rvg-enter .55s ease both;}
+    .rv-gallery .rvg-hero-art {animation-delay:.1s;}
+}
+@media(max-width:850px) {
+    .rv-gallery .rvg-hero {grid-template-columns:1fr;}
+    .rv-gallery .rvg-hero-copy {padding:36px 28px;}
+    .rv-gallery .rvg-hero h1 br {display:none;}
+    .rv-gallery .rvg-hero-art {padding:25px 20px;}
+    .rv-gallery .rvg-values article {padding:8px 12px;gap:10px;align-items:flex-start;}
+    .rv-gallery .rvg-values article>span {flex-basis:36px;height:36px;font-size:17px;}
+    .rv-gallery .rvg-grid {gap:16px;}
+    .rv-gallery .rvg-card-body {padding:17px;}
+    .rv-gallery .rvg-community {grid-template-columns:1fr;}
+    .rv-gallery .rvg-community-actions {align-items:flex-start;}
+}
+@media(max-width:600px) {
+    .rv-gallery .rvg-crumb {margin-bottom:18px;}
+    .rv-gallery .rvg-hero {border-radius:12px;}
+    .rv-gallery .rvg-hero-copy {padding:28px 20px;}
+    .rv-gallery .rvg-hero h1 {font-size:clamp(34px,9vw,44px);}
+    .rv-gallery .rvg-values {grid-template-columns:1fr;padding:5px 15px;margin:18px 0 40px;}
+    .rv-gallery .rvg-values article {padding:14px 0;border-right:0;border-bottom:1px solid var(--gal-line);}
+    .rv-gallery .rvg-values article:last-child {border:0;}
+    .rv-gallery .rvg-grid {grid-template-columns:1fr;}
+    .rv-gallery .rvg-card-bottom .rvg-button {width:100%;}
+    .rv-gallery .rvg-community {margin-top:40px;padding:25px 20px;}
+    .rv-gallery .rvg-community-actions {align-items:stretch;}
+    .rv-gallery .rvg-photo-head {padding:12px 14px;}
+    .rv-gallery .rvg-photos {padding:0 10px;}
+}
+@media(prefers-reduced-motion:reduce) {
+    .rv-gallery *, .rv-gallery *::before,.rv-gallery *::after {animation:none!important;transition:none!important;}
+    .rv-gallery .rvg-card:hover,.rv-gallery .rvg-button:hover {transform:none;}
+}

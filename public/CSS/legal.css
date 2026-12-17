@@ -1,0 +1,62 @@
+/* REVOGUE | Pages juridiques
+   01. Variables et structure */
+   .legal-page {
+    --legal-ink: #23372d;
+    --legal-green: #315e4d;
+    --legal-paper: #f5f2eb;
+    --legal-sage: #e7f0eb;
+    --legal-gold: #d5bc8b;
+    --legal-line: #e1e5dd;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px clamp(16px, 4vw, 56px) 64px;
+    color: var(--legal-ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.75;
+}
+.legal-page *, .legal-page *::before, .legal-page *::after { box-sizing: border-box; }
+.legal-page h1, .legal-page h2 { font-family: 'Playfair Display', Georgia, serif; color: inherit; line-height: 1.2; }
+.legal-page a { color: var(--legal-green); text-decoration: none; }
+.legal-page a:focus-visible { outline: 2px solid #ad654b; outline-offset: 4px; }
+/* 02. Fil d’Ariane et bannière */
+.legal-breadcrumb { display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-size:13px; margin-bottom:24px; color:#65766c; }
+.legal-hero { position:relative; isolation:isolate; overflow:hidden; padding:64px 24px; border-radius:24px; text-align:center; background:radial-gradient(ellipse at top right,#456655,transparent 65%), #23372d; color:#fff; }
+.legal-hero::before, .legal-hero::after { content:''; position:absolute; z-index:-1; width:340px; height:340px; border:1px solid #ffffff20; border-radius:50%; pointer-events:none; }
+.legal-hero::before { top:-180px; left:-100px; }
+.legal-hero::after { bottom:-200px; right:-80px; }
+.legal-eyebrow { display:block; font-size:11px; font-weight:700; letter-spacing:.19em; }
+.legal-hero .legal-eyebrow { color:var(--legal-gold); }
+.legal-emblem { display:block; width:48px; height:48px; margin:24px auto 16px; color:var(--legal-gold); }
+.legal-hero h1 { font-size:clamp(34px,5vw,68px); font-weight:500; margin:0 0 20px; }
+.legal-hero p { color:#e0e8df; margin:0 auto 24px; max-width:600px; }
+.legal-date { display:inline-block; padding:7px 18px; border:1px solid #ffffff40; border-radius:100px; font-size:12px; color:#fff; }
+/* 03. Navigation latérale */
+.legal-layout { display:grid; grid-template-columns:minmax(210px,270px) minmax(0,1fr); gap:28px; align-items:start; margin:36px 0; }
+.legal-sidebar { position:sticky; top:24px; display:grid; gap:20px; }
+.legal-sidebar nav { background:#fff; border:1px solid var(--legal-line); border-radius:18px; padding:20px; }
+.legal-sidebar h2 { font-family:inherit; font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 15px; }
+.legal-sidebar a { display:block; padding:9px 12px; border-radius:8px; font-size:13px; line-height:1.5; transition:background .2s; }
+.legal-sidebar a:hover, .legal-sidebar a[aria-current='page'] { background:var(--legal-sage); }
+.legal-sidebar a[aria-current='page'] { font-weight:700; }
+.legal-toc a span { color:#65766c; font-variant-numeric:tabular-nums; margin-right:4px; }
+/* 04. Document et articles */
+.legal-document { min-width:0; background:#fff; border:1px solid var(--legal-line); border-radius:22px; padding:clamp(20px,4vw,48px); box-shadow:0 12px 40px #23372d08; }
+.legal-notice { padding:20px 24px; border-left:3px solid var(--legal-green); background:var(--legal-paper); border-radius:10px; }
+.legal-notice strong { color:var(--legal-green); }
+.legal-notice p { margin:6px 0 0; font-size:14px; color:#526459; }
+.legal-section { padding:32px 0; border-bottom:1px solid var(--legal-line); scroll-margin-top:130px; }
+.legal-section:last-child { border-bottom:0; padding-bottom:0; }
+.legal-section h2 { display:flex; align-items:center; gap:14px; font-size:clamp(21px,2.4vw,29px); font-weight:500; margin:0 0 16px; }
+.legal-section h2 span { display:grid; place-items:center; flex:0 0 40px; height:40px; border-radius:50%; background:var(--legal-sage); color:var(--legal-green); font:700 13px 'DM Sans',Arial,sans-serif; }
+.legal-section p { color:#526459; font-size:15px; margin:0; overflow-wrap:anywhere; }
+.legal-section a { display:inline-block; margin-top:12px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+/* 05. Conclusion et bouton */
+.legal-end { text-align:center; padding:44px 20px; border-radius:22px; background:#e1e9dc; }
+.legal-end h2 { font-size:clamp(26px,4vw,42px); font-weight:500; margin:14px 0; }
+.legal-end p { color:#526459; margin:0 0 22px; }
+.legal-page .legal-button { display:inline-block; background:var(--legal-green); color:#fff; border-radius:100px; padding:13px 25px; font-weight:600; transition:background .2s,transform .2s; }
+.legal-page .legal-button:hover { background:var(--legal-ink); transform:translateY(-2px); }
+/* 06. Adaptation mobile et accessibilité */
+@media(max-width:850px) { .legal-layout { grid-template-columns:1fr; gap:20px; } .legal-sidebar { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:540px) { .legal-sidebar { grid-template-columns:1fr; } .legal-hero { padding:40px 16px; border-radius:16px; } .legal-document { border-radius:16px; } .legal-section h2 { align-items:flex-start; } }
+@media(prefers-reduced-motion:reduce) { .legal-page * { transition:none !important; } }

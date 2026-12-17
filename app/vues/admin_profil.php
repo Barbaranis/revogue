@@ -1,0 +1,6 @@
+<article class="ru-panel"><a href="<?=e($makeLink(['page_utilisateurs'=>$page]))?>">← Retour aux utilisateurs</a><h2><?=e($cible['nom'])?></h2><p><?=e($cible['email'])?> · <?=e($cible['role_nom'])?> · <?=$cible['actif']?'Actif':'Désactivé'?></p><p>Identifiant : #<?=(int)$cible['id']?></p>
+<?php $cid=(int)$cible['id']; $cr=(int)$cible['role_id'];
+$hist=$cr===1?['Commandes'=>['SELECT id,statut FROM commandes WHERE utilisateur_id=? ORDER BY id DESC LIMIT 20','statut'],'Dons'=>['SELECT id,titre FROM dons WHERE client_id=? ORDER BY id DESC LIMIT 20','titre']]:($cr===2?['Dons attribués'=>['SELECT id,titre FROM dons WHERE designer_id=? ORDER BY id DESC LIMIT 20','titre'],'Créations'=>['SELECT id,nom FROM creations WHERE designer_id=? ORDER BY id DESC LIMIT 20','nom']]:['Journal'=>['SELECT id,action FROM journal WHERE utilisateur_id=? ORDER BY id DESC LIMIT 20','action']]);
+foreach($hist as $titre=>[$sql,$champ]): $items=q($sql,[$cid])->fetchAll(); ?>
+<h3><?=e($titre)?> (20 derniers maximum)</h3><?php foreach($items as $item): ?><p>#<?=(int)$item['id']?> · <?=e($item[$champ])?></p><?php endforeach; if(!$items):?><p>Aucun élément.</p><?php endif; endforeach; ?>
+<a href="<?=e($makeLink(['modifier'=>$cid,'page_utilisateurs'=>$page]))?>">Modifier le profil →</a></article>

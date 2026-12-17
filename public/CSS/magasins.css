@@ -1,5 +1,96 @@
-/* Boutiques physiques */
-.store-card,.magasin-card { background:white; padding:24px; border:1px solid var(--line); border-radius:12px; }
-.store-card h2,.magasin-card h2 { font-size:25px; }
-.store-card i,.magasin-card i { color:var(--green); }
-.store-card address,.magasin-card address { font-style:normal; line-height:1.7; }
+/* REVOGUE — Nos magasins | magasins-foret-v1
+   Tous les sélecteurs sont isolés dans .rv-stores pour ne pas modifier
+   l'en-tête, le footer, le catalogue ni les autres vues. */
+/* 1. Charte et typographie */
+.rv-stores{--m-ink:#24382e;--m-green:#34644d;--m-paper:#f5f2eb;--m-sage:#dce5d6;--m-soft:#eaf2ed;--m-line:#dce2d8;--m-muted:#627168;--m-clay:#ad654b;--m-serif:'Playfair Display',Georgia,serif;--m-sans:'DM Sans',Arial,sans-serif;max-width:1330px;width:100%;min-width:0;margin:auto;color:var(--m-ink);font:16px/1.65 var(--m-sans)}
+.rv-stores *, .rv-stores *::before,.rv-stores *::after{box-sizing:border-box;min-width:0}
+.rv-stores :is(h1,h2,h3,p){margin:0;overflow-wrap:anywhere}
+.rv-stores :is(h1,h2,h3){font-family:var(--m-serif);font-weight:400;line-height:1.16;color:inherit}
+.rv-stores a{text-decoration:none;color:inherit}
+.rv-stores :is(a,button,input,select):focus-visible{outline:3px solid var(--m-clay);outline-offset:3px}
+.rv-stores .rvm-kicker{display:block;color:var(--m-green);font:700 11px/1.5 var(--m-sans);letter-spacing:.16em}
+.rv-stores .rvm-crumb{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--m-muted);margin:0 0 25px}
+.rv-stores .rvm-crumb a{color:var(--m-green)}
+.rv-stores .rvm-crumb a:hover{text-decoration:underline}
+/* 2. Bannière inspirée de la page connexion */
+.rv-stores .rvm-hero{display:grid;grid-template-columns:1.12fr .88fr;border:1px solid var(--m-line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 35px #24382e0b}
+.rv-stores .rvm-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,68px);background:linear-gradient(145deg,#24382e,#34644d);color:white}
+.rv-stores .rvm-hero-copy .rvm-kicker,.rv-stores .rvm-cta .rvm-kicker{color:#dce5d6}
+.rv-stores .rvm-hero h1{font-size:clamp(42px,5.1vw,76px);letter-spacing:-.045em;color:white;margin:20px 0}
+.rv-stores .rvm-hero h1 span{color:#e2c2a8}
+.rv-stores .rvm-hero-copy p{color:#e0e9e2;max-width:48ch;font-size:15px;line-height:1.85}
+.rv-stores .rvm-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:46px;padding:12px 20px;background:var(--m-green);color:white;border:1px solid transparent;border-radius:8px;font:700 13px/1.45 var(--m-sans);cursor:pointer;transition:background .22s,transform .22s;text-align:left;max-width:100%}
+.rv-stores .rvm-btn:hover{background:var(--m-ink);color:white;transform:translateY(-2px)}
+.rv-stores .rvm-btn.rvm-light{background:var(--m-paper);color:var(--m-ink)}
+.rv-stores .rvm-btn.rvm-light:hover{background:white;color:var(--m-ink)}
+.rv-stores .rvm-hero-copy .rvm-btn{margin-top:27px}
+.rv-stores .rvm-hero-art{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:clamp(20px,3vw,40px)}
+.rv-stores .rvm-hero-art svg{display:block;width:100%;max-width:400px;height:auto}
+.rv-stores .rvm-hero-art p{font:italic 22px/1.4 var(--m-serif);color:var(--m-green)}
+.rv-stores .rvm-hero-art small{color:var(--m-muted);font-size:11px}
+/* 3. Bandeau de services */
+.rv-stores .rvm-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 55px;background:#fff;border:1px solid var(--m-line);border-radius:12px;padding:20px 10px}
+.rv-stores .rvm-benefits article{display:flex;align-items:center;gap:14px;padding:10px 20px;border-right:1px solid var(--m-line)}
+.rv-stores .rvm-benefits article:last-child{border-right:0}
+.rv-stores .rvm-icon{flex:0 0 46px;display:grid;place-items:center;height:46px;border-radius:10px;background:var(--m-soft);color:var(--m-green);font-weight:700;font-size:14px}
+.rv-stores .rvm-icon i{display:none}
+.rv-stores .rvm-benefits h2{font:700 14px/1.4 var(--m-sans);margin-bottom:4px}
+.rv-stores .rvm-benefits p{font-size:12px;color:var(--m-muted)}
+/* 4. Recherche et états */
+.rv-stores .rvm-network{scroll-margin-top:24px}
+.rv-stores .rvm-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.rv-stores .rvm-heading h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.03em;margin:8px 0}
+.rv-stores .rvm-heading p{color:var(--m-muted);font-size:14px}
+.rv-stores .rvm-count{border-radius:30px;background:var(--m-soft);color:var(--m-green);font-size:13px;padding:9px 16px}
+.rv-stores .rvm-demo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:13px 18px;background:#eee8dd;border-radius:8px;color:#625341;font-size:12px;margin:0 0 18px}
+.rv-stores .rvm-demo strong{color:#514432}
+.rv-stores .rvm-filters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:14px;align-items:end;background:#fff;border:1px solid var(--m-line);padding:22px;border-radius:12px;margin:0 0 27px}
+.rv-stores .rvm-field label{display:block;font:700 13px/1.5 var(--m-sans);margin:0 0 7px}
+.rv-stores .rvm-field :is(input,select){display:block;width:100%;max-width:100%;min-height:46px;background:var(--m-paper);border:1px solid var(--m-line);border-radius:8px;padding:10px 12px;color:var(--m-ink);font:14px/1.5 var(--m-sans)}
+.rv-stores .rvm-field :is(input,select):focus{border-color:var(--m-green);box-shadow:0 0 0 3px #34644d15}
+.rv-stores .rvm-reset{font-size:13px;font-weight:600;color:var(--m-green);padding:12px 5px;text-align:center}
+.rv-stores .rvm-reset:hover{text-decoration:underline}
+.rv-stores .rvm-result-label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.rv-stores .rvm-result-label h3{font:700 14px/1.5 var(--m-sans)}
+.rv-stores .rvm-result-label>span{font-size:12px;color:var(--m-muted)}
+/* 5. Cartes de boutiques */
+.rv-stores .rvm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rv-stores .rvm-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--m-line);border-radius:13px;padding:25px;box-shadow:0 4px 16px #24382e06;transition:transform .28s,box-shadow .28s,border-color .28s}
+.rv-stores .rvm-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
+.rv-stores .rvm-pin{width:46px;height:46px;display:grid;place-items:center;background:var(--m-soft);color:var(--m-green);border-radius:10px;flex-shrink:0}
+.rv-stores .rvm-pin svg{width:24px;height:24px}
+.rv-stores .rvm-city{background:var(--m-paper);border-radius:20px;color:var(--m-green);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;overflow-wrap:anywhere}
+.rv-stores .rvm-card h3{font-size:25px;margin-bottom:17px}
+.rv-stores .rvm-detail{padding:13px 0;border-top:1px solid #e8ece6}
+.rv-stores .rvm-detail>span{font:700 10px/1.5 var(--m-sans);letter-spacing:.12em;color:var(--m-muted);display:block;margin-bottom:5px}
+.rv-stores .rvm-detail p{font-size:14px;line-height:1.65}
+.rv-stores .rvm-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--m-soft);color:var(--m-green);font-size:11px;font-weight:600;padding:10px 12px;border-radius:7px;margin-top:auto}
+.rv-stores .rvm-empty{padding:45px 20px;text-align:center;background:#fff;border:1px dashed #b6c8b7;border-radius:12px}
+.rv-stores .rvm-empty-symbol{font-size:38px;color:var(--m-green)}
+.rv-stores .rvm-empty h3{font-size:26px;margin:8px 0}
+.rv-stores .rvm-empty p{font-size:14px;color:var(--m-muted);margin-bottom:20px}
+/* 6. Conclusion et transitions */
+.rv-stores .rvm-cta{margin-top:55px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--m-ink);color:white;border-radius:15px;padding:clamp(25px,4vw,48px)}
+.rv-stores .rvm-cta h2{font-size:clamp(28px,3.5vw,43px);margin:12px 0}
+.rv-stores .rvm-cta p{color:#dce5d6;font-size:14px}
+.rv-stores .rvm-cta-actions{display:flex;flex-direction:column;gap:15px;flex:0 0 auto;align-items:center}
+.rv-stores .rvm-cta-link{font-size:13px;color:#e0e9e2}
+.rv-stores .rvm-cta-link:hover{text-decoration:underline}
+@media(hover:hover) and (pointer:fine){.rv-stores .rvm-card:hover{transform:translateY(-4px);border-color:#a9bfab;box-shadow:0 14px 28px #24382e13}}
+@keyframes rvm-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.rv-stores .rvm-hero{animation:rvm-enter .45s ease both}.rv-stores .rvm-benefits{animation:rvm-enter .5s .08s backwards}}
+@media(prefers-reduced-motion:reduce){.rv-stores *{animation:none!important;transition:none!important}}
+/* 7. Responsive : grilles adaptatives, aucune largeur fixe imposée */
+@media(max-width:1000px){.rv-stores .rvm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-stores .rvm-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-stores .rvm-benefits article{padding:10px;gap:10px}}
+@media(max-width:720px){.rv-stores .rvm-hero{grid-template-columns:1fr}.rv-stores .rvm-hero-copy{padding:32px 24px}.rv-stores .rvm-hero-art{padding:24px}.rv-stores .rvm-hero-art svg{max-width:300px}.rv-stores .rvm-benefits{grid-template-columns:1fr;padding:8px 16px;margin-bottom:40px}.rv-stores .rvm-benefits article{border-right:0;border-bottom:1px solid var(--m-line);padding:14px 0}.rv-stores .rvm-benefits article:last-child{border-bottom:0}.rv-stores .rvm-cta{flex-direction:column;align-items:flex-start}.rv-stores .rvm-cta-actions{width:100%;align-items:stretch;text-align:center}}
+@media(max-width:500px){.rv-stores .rvm-grid,.rv-stores .rvm-filters{grid-template-columns:1fr}.rv-stores .rvm-filters{padding:16px;gap:12px}.rv-stores .rvm-card{padding:20px}.rv-stores .rvm-hero h1{font-size:clamp(34px,10vw,46px)}.rv-stores .rvm-hero-copy .rvm-btn{width:100%}.rv-stores .rvm-cta{margin-top:35px}.rv-stores .rvm-count{font-size:12px}}
+ 
+/* REVOGUE | Navigation Google Maps, complément Forêt V2 */
+.rv-stores .rvm-map-actions { display:grid; gap:10px; margin:18px 0; }
+.rv-stores .rvm-map-link { display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:12px; border:1px solid #34644d; border-radius:12px; font-size:14px; font-weight:600; text-align:center; text-decoration:none; transition:transform .25s,box-shadow .25s,background .25s; }
+.rv-stores .rvm-map-outline { background:#eaf2ed; color:#24382e; }
+.rv-stores .rvm-map-primary { background:linear-gradient(135deg,#24382e,#34644d); color:#fff; }
+.rv-stores .rvm-address-link { text-decoration:underline; text-underline-offset:3px; }
+@media (hover:hover) { .rv-stores .rvm-map-link:hover { transform:translateY(-3px); box-shadow:0 8px 20px #24382e22; } .rv-stores .rvm-map-primary:hover { color:#fff; background:#192e24; } }
+@media (max-width:600px) { .rv-stores .rvm-map-link { font-size:13px; padding:12px 8px; } }
+@media (prefers-reduced-motion:reduce) { .rv-stores .rvm-map-link { transition:none; transform:none; } }

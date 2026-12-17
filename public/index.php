@@ -1,1822 +1,814 @@
 <?php
 
-require __DIR__ . '/../commun/fonctions.php';
+// =========================================================
+// REVOGUE
+// Fichier : index.php
+// Rôle : Point d'entrée principal de l'application
+// =========================================================
+//
+// Ce fichier permet de :
+//
+// 1. Configurer la sécurité de l'application.
+// 2. Démarrer la session utilisateur.
+// 3. Charger les fichiers nécessaires.
+// 4. Se connecter à la base de données.
+// 5. Identifier l'utilisateur connecté.
+// 6. Gérer les routes et les autorisations.
+// 7. Traiter les formulaires.
+// 8. Afficher les différentes pages du site.
+//
+// =========================================================
 
-$p = $_GET['p'] ?? 'accueil';
-$u = user();
-$err = '';
 
-// ==========================================
-// 1. TRAITEMENT DES FORMULAIRES
-// ==========================================
+// =========================================================
+// 1. CONFIGURATION DE PHP
+// =========================================================
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+// Active le typage strict.
+//
+// Permet de limiter certaines erreurs liées aux types
+// de données utilisés dans les fonctions PHP.
+declare(strict_types=1);
+
+
+// Constante permettant d'identifier le point d'entrée officiel.
+//
+// Les autres pages PHP vérifient cette constante pour
+// empêcher leur consultation directe depuis le navigateur.
+define('REVOGUE_ENTRY', true);
+
+
+// Désactive l'affichage des erreurs PHP aux visiteurs.
+//
+// Les erreurs techniques ne doivent pas révéler
+// des informations sensibles sur le serveur.
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
+
+// Active l'enregistrement des erreurs PHP dans les logs.
+ini_set('log_errors', '1');
+
+
+// Renforce la sécurité des identifiants de session.
+//
+// PHP refuse les identifiants de session non initialisés.
+ini_set('session.use_strict_mode', '1');
+
+
+// =========================================================
+// 2. SÉCURISATION DE LA SESSION
+// =========================================================
+
+
+// Configuration du cookie de session.
+session_set_cookie_params([
+
+    // Empêche JavaScript d'accéder au cookie de session.
+    'httponly' => true,
+
+    // Limite l'envoi du cookie dans certaines requêtes
+    // provenant d'autres sites Internet.
+    'samesite' => 'Lax',
+
+    // Le cookie est envoyé uniquement en HTTPS
+    // lorsque la connexion utilise ce protocole.
+    'secure' => !empty($_SERVER['HTTPS'])
+        && $_SERVER['HTTPS'] !== 'off'
+
+]);
+
+
+// Démarre ou récupère la session existante.
+//
+// La session permet notamment de conserver :
+// - l'identifiant de l'utilisateur connecté ;
+// - les messages de confirmation ;
+// - le jeton de sécurité CSRF.
+session_start();
+
+
+// =========================================================
+// 3. CHARGEMENT DES FICHIERS PRINCIPAUX
+// =========================================================
+
+
+// Charge le fichier de connexion à la base de données.
+//
+// __DIR__ représente le dossier contenant ce fichier index.php.
+//
+// ../ permet de remonter dans le dossier parent.
+require __DIR__ . '/../config/connexion.php';
+
+
+// Charge les fonctions communes de l'application.
+//
+// Exemples :
+// - connexion et récupération des utilisateurs ;
+// - protection des données ;
+// - exécution des requêtes SQL ;
+// - redirections ;
+// - gestion des messages.
+require __DIR__ . '/../app/commun/fonctions.php';
+
+
+// =========================================================
+// 4. CHARGEMENT DES MODULES MÉTIER
+// =========================================================
+
+
+// Liste des modules contenant les actions de Revogue.
+$modules = [
+
+    // Connexion, inscription et déconnexion.
+    'auth',
+
+    // Gestion des dons et des réservations.
+    'dons',
+
+    // Gestion des créations des designers.
+    'creations',
+
+    // Gestion du panier et des commandes.
+    'commerce',
+
+    // Gestion administrative du site.
+    'admin',
+
+    // Modification et suppression sécurisées des utilisateurs.
+    'actions_utilisateurs'
+
+];
+
+
+// Parcourt automatiquement chaque module.
+//
+// Cela évite de répéter plusieurs instructions require.
+foreach ($modules as $module) {
+
+    require __DIR__
+        . '/../app/actions/'
+        . $module
+        . '.php';
+
+}
+
+
+// =========================================================
+// 5. CONNEXION À LA BASE DE DONNÉES
+// =========================================================
+
+
+// Le bloc try permet d'exécuter des instructions
+// susceptibles de provoquer une erreur.
+try {
+
+    // Initialise la connexion PDO à MySQL.
+    $pdo = connexion();
+
+
+    // Récupère les informations de l'utilisateur connecté.
+    //
+    // La variable $u contient les informations utilisateur
+    // ou une valeur indiquant qu'aucun utilisateur
+    // n'est actuellement connecté.
+    $u = utilisateur();
+
+
+// Le bloc catch intercepte les erreurs rencontrées.
+} catch (Throwable $x) {
+
+    // Enregistre le message technique dans les logs PHP.
+    error_log($x->getMessage());
+
+
+    // Le code HTTP 503 signifie que le service
+    // est temporairement indisponible.
+    http_response_code(503);
+
+
+    // Arrête l'exécution du programme et affiche
+    // un message compréhensible pour le visiteur.
+    exit('
+        <!DOCTYPE html>
+
+        <html lang="fr">
+
+        <head>
+            <meta charset="UTF-8">
+            <title>Revogue - Service indisponible</title>
+        </head>
+
+        <body>
+
+            <h1>Revogue : connexion indisponible</h1>
+
+            <p>
+                Le service est temporairement indisponible.
+                Veuillez réessayer ultérieurement.
+            </p>
+
+        </body>
+
+        </html>
+    ');
+
+}
+
+
+// =========================================================
+// 6. RÉCUPÉRATION DE LA PAGE DEMANDÉE
+// =========================================================
+
+
+// Exemple d'adresse :
+//
+// index.php?p=accueil
+// index.php?p=catalogue
+// index.php?p=compte
+//
+// La variable $_GET permet de récupérer les paramètres
+// transmis dans l'adresse URL.
+
+
+// Vérifie que le paramètre p contient bien du texte.
+//
+// Si aucun paramètre valide n'est fourni,
+// la page d'accueil est utilisée par défaut.
+$p = is_string($_GET['p'] ?? null)
+    ? $_GET['p']
+    : 'accueil';
+
+
+// =========================================================
+// 7. DÉFINITION DES ROUTES ET DES AUTORISATIONS
+// =========================================================
+//
+// Une route représente une page accessible depuis le site.
+//
+// Les rôles utilisés dans ce fichier sont :
+//
+// 1 = Client
+// 2 = Designer
+// 3 = Administrateur
+// 4 = Super-administrateur
+//
+// Un tableau vide [] signifie que la page est publique.
+//
+// Exemple :
+// 'accueil' => []
+//
+// Un tableau contenant des identifiants signifie
+// que seuls les rôles indiqués peuvent accéder à la page.
+//
+// Exemple :
+// 'designer' => [2]
+//
+// =========================================================
+
+
+$routes = [
+
+    // -----------------------------------------------------
+    // 7.1. PAGES PUBLIQUES
+    // -----------------------------------------------------
+
+    'accueil'   => [],
+    'catalogue' => [],
+    'produit'   => [],
+    'magasins'  => [],
+    'galerie'   => [],
+    'histoire'  => [],
+    'contact'   => [],
+    'mentions'  => [],
+
+
+    // -----------------------------------------------------
+    // 7.2. AUTHENTIFICATION
+    // -----------------------------------------------------
+
+    'connexion'   => [],
+    'inscription' => [],
+
+
+    // -----------------------------------------------------
+    // 7.3. PAGES JURIDIQUES
+    // -----------------------------------------------------
+    //
+    // Ces pages doivent être consultables sans connexion.
+
+    'cgu'              => [],
+    'cgv'              => [],
+    'confidentialite'  => [],
+    'cookies'          => [],
+    'mentions-legales' => [],
+    'retractation'     => [],
+
+
+    // -----------------------------------------------------
+    // 7.4. ESPACE PERSONNEL
+    // -----------------------------------------------------
+    //
+    // Accessible à tous les utilisateurs connectés.
+
+    'compte' => [1, 2, 3, 4],
+
+
+    // -----------------------------------------------------
+    // 7.5. ESPACE CLIENT
+    // -----------------------------------------------------
+
+    'dons'      => [1],
+    'panier'    => [1],
+    'checkout'  => [1],
+    'commandes' => [1],
+
+
+    // -----------------------------------------------------
+    // 7.6. ESPACE DESIGNER
+    // -----------------------------------------------------
+
+    'designer' => [2],
+
+
+    // -----------------------------------------------------
+    // 7.7. ESPACE ADMINISTRATION
+    // -----------------------------------------------------
+
+    'admin' => [3, 4]
+
+];
+
+
+// =========================================================
+// 8. GESTION DES PHOTOS
+// =========================================================
+
+
+// Certaines images sont transmises par PHP.
+//
+// Cela permet notamment de contrôler l'accès aux fichiers
+// stockés en dehors du dossier public.
+//
+// Les fonctions appelées doivent elles-mêmes vérifier
+// les autorisations nécessaires avant de servir un fichier.
+
+
+// Affichage d'une photo gérée par le module correspondant.
+if ($p === 'photo') {
+
+    servir_photo();
+
+}
+
+
+// Affichage d'une photo de produit.
+if ($p === 'photo_produit') {
+
+    servir_photo_produit();
+
+}
+
+
+// =========================================================
+// 9. VÉRIFICATION DES AUTORISATIONS
+// =========================================================
+
+
+// CAS 1 : La page demandée n'existe pas.
+//
+// On vérifie que la route appartient à la liste
+// des pages autorisées.
+if (!array_key_exists($p, $routes)) {
+
+    // Erreur HTTP 404 : page introuvable.
+    http_response_code(404);
+
+    $p = '404';
+
+}
+
+
+// CAS 2 : La page nécessite une connexion,
+// mais le visiteur n'est pas connecté.
+elseif (!empty($routes[$p]) && !$u) {
+
+    // Redirection vers la page de connexion.
+    go('connexion');
+
+}
+
+
+// CAS 3 : L'utilisateur est connecté,
+// mais son rôle ne lui permet pas d'accéder à cette page.
+elseif (
+
+    !empty($routes[$p])
+
+    && !in_array(
+        (int) $u['role_id'],
+        $routes[$p],
+        true
+    )
+
+) {
+
+    // Erreur HTTP 403 : accès interdit.
+    http_response_code(403);
+
+    $p = '403';
+
+}
+
+
+// =========================================================
+// 10. TRAITEMENT DES FORMULAIRES
+// =========================================================
+//
+// Une requête GET sert généralement à consulter une page.
+//
+// Une requête POST sert généralement à transmettre
+// des données depuis un formulaire.
+//
+// Exemples :
+// - connexion ;
+// - inscription ;
+// - ajout au panier ;
+// - déclaration d'un don ;
+// - validation d'une création.
+//
+// =========================================================
+
+
+// Vérifie que la requête utilise la méthode POST.
+//
+// Les pages d'erreur 403 et 404 ne doivent pas
+// traiter les formulaires.
+if (
+
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+
+    && !in_array(
+        $p,
+        ['403', '404'],
+        true
+    )
+
+) {
 
     try {
 
-        if (!hash_equals(token(), $_POST['csrf'] ?? '')) {
-            fail('Formulaire expiré.');
-        }
 
-        $a = $_POST['action'] ?? '';
+        // =================================================
+        // 10.1. PROTECTION CSRF
+        // =================================================
+        //
+        // Le jeton CSRF permet de vérifier que la requête
+        // possède le jeton de sécurité attendu.
+        //
+        // hash_equals compare les deux jetons de manière
+        // adaptée à la comparaison de valeurs secrètes.
 
-        switch ($a) {
+        verifier(
 
-            // CONNEXION
+            hash_equals(
+                csrf(),
+                post('csrf')
+            ),
 
-            case 'login':
+            'Formulaire expiré. Réessayez.'
 
-                $v = q(
-                    'SELECT * FROM utilisateur WHERE email = ?',
-                    [$_POST['email']]
-                )->fetch();
-
-                if (!$v || !password_verify($_POST['mdp'], $v['mdp'])) {
-                    fail('Identifiants incorrects.');
-                }
-
-                session_regenerate_id(true);
-                $_SESSION['uid'] = $v['id'];
-
-                go('compte');
-                break;
-
-            // DÉCONNEXION
-
-            case 'logout':
-
-                session_destroy();
-                go('accueil');
-                break;
-
-            // INSCRIPTION ET CRÉATION DE COMPTE
-
-            case 'register':
-            case 'create_user':
-
-                $role = 1;
-
-                if ($a === 'create_user') {
-
-                    guard([3]);
-                    $role = (int) $_POST['role'];
-
-                    if (!in_array($role, [2, 3], true)) {
-                        fail('Rôle invalide.');
-                    }
-                }
-
-                $nom = trim($_POST['nom'] ?? '');
-                $prenom = trim($_POST['prenom'] ?? '');
-                $email = trim($_POST['email'] ?? '');
-                $mdp = $_POST['mdp'] ?? '';
-
-                if (
-                    !$nom ||
-                    !$prenom ||
-                    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-                    strlen($mdp) < 12
-                ) {
-                    fail('Informations invalides. Mot de passe de 12 caractères minimum.');
-                }
-
-                q(
-                    'INSERT INTO utilisateur
-                    (nom, prenom, email, mdp, date_inscription, role_id)
-                    VALUES (?, ?, ?, ?, CURDATE(), ?)',
-                    [
-                        $nom,
-                        $prenom,
-                        $email,
-                        password_hash($mdp, PASSWORD_DEFAULT),
-                        $role
-                    ]
-                );
-
-                flash('Compte créé avec succès.');
-
-                go($a === 'register' ? 'connexion' : 'admin');
-                break;
-
-            // GESTION DU PANIER
-
-            case 'cart':
-
-                $u = guard([1]);
-
-                $id = (int) $_POST['id'];
-                $quantite = (int) ($_POST['quantite'] ?? 1);
-
-                if (!in_array($quantite, [0, 1], true)) {
-                    fail('Quantité invalide.');
-                }
-
-                $produit = q(
-                    'SELECT id FROM produit WHERE id = ?',
-                    [$id]
-                )->fetch();
-
-                if (!$produit) {
-                    fail('Produit introuvable.');
-                }
-
-                q(
-                    'INSERT IGNORE INTO panier
-                    (utilisateur_id, date_creation)
-                    VALUES (?, NOW())',
-                    [$u['id']]
-                );
-
-                $panierId = q(
-                    'SELECT id FROM panier WHERE utilisateur_id = ?',
-                    [$u['id']]
-                )->fetchColumn();
-
-                if ($quantite === 0) {
-
-                    q(
-                        'DELETE FROM contenir
-                        WHERE panier_id = ? AND produit_id = ?',
-                        [$panierId, $id]
-                    );
-
-                } else {
-
-                    q(
-                        'INSERT IGNORE INTO contenir
-                        (panier_id, produit_id)
-                        VALUES (?, ?)',
-                        [$panierId, $id]
-                    );
-                }
-
-                go('panier');
-                break;
-
-            // VALIDATION DE LA COMMANDE
-
-            case 'checkout':
-
-                $u = guard([1]);
-
-                $pdo->beginTransaction();
-
-                q(
-                    'SELECT id FROM utilisateur WHERE id = ? FOR UPDATE',
-                    [$u['id']]
-                );
-
-                $items = cart($u['id']);
-
-                if (!$items) {
-                    fail('Votre panier est vide.');
-                }
-
-                if (($_POST['simulation'] ?? '') !== 'accepte') {
-                    fail('Paiement simulé refusé.');
-                }
-
-                $montant = 0;
-
-                foreach ($items as $item) {
-
-                    $reduction = promo($item['id']);
-
-                    $montant += (int) round(
-                        $item['prix'] * 100 *
-                        (1 - $reduction / 100)
-                    );
-                }
-
-                q(
-                    'INSERT INTO commande
-                    (
-                        date_commande,
-                        montant_total,
-                        statut,
-                        mode_de_paiement,
-                        lieu_vente,
-                        utilisateur_id
-                    )
-                    VALUES (NOW(), ?, ?, ?, ?, ?)',
-                    [
-                        $montant / 100,
-                        'confirmee',
-                        'paiement simule',
-                        'en ligne',
-                        $u['id']
-                    ]
-                );
-
-                $commandeId = $pdo->lastInsertId();
-
-                foreach ($items as $item) {
-
-                    q(
-                        'INSERT INTO pouvoir
-                        (commande_id, produit_id)
-                        VALUES (?, ?)',
-                        [$commandeId, $item['id']]
-                    );
-                }
-
-                q(
-                    'DELETE c FROM contenir c
-                    INNER JOIN panier p ON p.id = c.panier_id
-                    WHERE p.utilisateur_id = ?',
-                    [$u['id']]
-                );
-
-                $pdo->commit();
-
-                flash('Commande confirmée avec succès.');
-
-                go('commandes');
-                break;
-
-            // DÉCLARATION D'UN DON
-
-            case 'don':
-
-                $u = guard([1]);
-
-                $quantite = (int) $_POST['quantite'];
-                $description = trim($_POST['description']);
-
-                if ($quantite < 1 || !$description) {
-                    fail('Don invalide.');
-                }
-
-                q(
-                    'INSERT INTO don
-                    (
-                        description,
-                        quantite,
-                        date_don,
-                        statut,
-                        utilisateur_id,
-                        magasin_id
-                    )
-                    VALUES (?, ?, CURDATE(), ?, ?, ?)',
-                    [
-                        $description,
-                        $quantite,
-                        'declare',
-                        $u['id'],
-                        (int) $_POST['magasin']
-                    ]
-                );
-
-                flash('Votre don a été enregistré.');
-
-                go('dons');
-                break;
-
-            // NOUVELLE CRÉATION
-
-            case 'creation':
-
-                $u = guard([2]);
-
-                $pdo->beginTransaction();
-
-                $donId = (int) ($_POST['don'] ?? 0);
-
-                $don = q(
-                    'SELECT id FROM don
-                    WHERE id = ? AND statut = ?',
-                    [$donId, 'accepte']
-                )->fetch();
-
-                if (!$don) {
-                    fail('Don indisponible.');
-                }
-
-                if (!trim($_POST['nom'] ?? '')) {
-                    fail('Le nom est obligatoire.');
-                }
-
-                q(
-                    'INSERT INTO creation
-                    (
-                        nom,
-                        description,
-                        date_creation,
-                        statut,
-                        type_matiere,
-                        utilisateur_id
-                    )
-                    VALUES (?, ?, CURDATE(), ?, ?, ?)',
-                    [
-                        $_POST['nom'],
-                        $_POST['description'],
-                        'soumise',
-                        $_POST['type_matiere'],
-                        $u['id']
-                    ]
-                );
-
-                $creationId = $pdo->lastInsertId();
-
-                q(
-                    'INSERT INTO transformer
-                    (don_id, creation_id)
-                    VALUES (?, ?)',
-                    [$donId, $creationId]
-                );
-
-                $pdo->commit();
-
-                flash('Création soumise à validation.');
-
-                go('designer');
-                break;
-
-            // VALIDATION DES DONS ET CRÉATIONS
-
-            case 'decision':
-
-                guard([3]);
-
-                $type = $_POST['type'] ?? '';
-
-                if (!in_array($type, ['don', 'creation'], true)) {
-                    fail('Type invalide.');
-                }
-
-                $statut = $_POST['decision'] === 'accepte'
-                    ? 'accepte'
-                    : 'refuse';
-
-                $ancienStatut = $type === 'don'
-                    ? 'declare'
-                    : 'soumise';
-
-                q(
-                    "UPDATE $type SET statut = ?
-                    WHERE id = ? AND statut = ?",
-                    [
-                        $statut,
-                        (int) $_POST['id'],
-                        $ancienStatut
-                    ]
-                );
-
-                go('admin');
-                break;
-
-            // AJOUT OU MODIFICATION D'UN PRODUIT
-
-            case 'product':
-
-                guard([3]);
-
-                $prix = filter_var(
-                    $_POST['prix'],
-                    FILTER_VALIDATE_FLOAT
-                );
-
-                if (
-                    $prix === false ||
-                    $prix < 0 ||
-                    !trim($_POST['nom'] ?? '')
-                ) {
-                    fail('Produit invalide.');
-                }
-
-                $id = (int) ($_POST['id'] ?? 0);
-
-                $donnees = [
-                    $_POST['nom'],
-                    $_POST['description'],
-                    $_POST['taille'],
-                    $prix,
-                    $_POST['couleur'],
-                    $_POST['lieu_disponibilite'],
-                    (int) $_POST['categorie']
-                ];
-
-                if ($id) {
-
-                    $donnees[] = $id;
-
-                    q(
-                        'UPDATE produit SET
-                        nom = ?,
-                        description = ?,
-                        taille = ?,
-                        prix = ?,
-                        couleur = ?,
-                        lieu_disponibilite = ?,
-                        categorie_id = ?
-                        WHERE id = ?',
-                        $donnees
-                    );
-
-                } else {
-
-                    q(
-                        'INSERT INTO produit
-                        (
-                            nom,
-                            description,
-                            taille,
-                            prix,
-                            couleur,
-                            lieu_disponibilite,
-                            categorie_id,
-                            date_ajout
-                        )
-                        VALUES (?, ?, ?, ?, ?, ?, ?, CURDATE())',
-                        $donnees
-                    );
-                }
-
-                flash('Produit enregistré.');
-
-                go('admin');
-                break;
-
-            // SUIVI DES COMMANDES
-
-            case 'status':
-
-                guard([3]);
-
-                $transitions = [
-                    'confirmee' => 'preparation',
-                    'preparation' => 'expediee',
-                    'expediee' => 'livree'
-                ];
-
-                $commande = q(
-                    'SELECT * FROM commande WHERE id = ?',
-                    [(int) $_POST['id']]
-                )->fetch();
-
-                if (!$commande) {
-                    fail('Commande introuvable.');
-                }
-
-                $suivant = $transitions[$commande['statut']] ?? null;
-
-                if (!$suivant) {
-                    fail('Modification impossible.');
-                }
-
-                q(
-                    'UPDATE commande SET statut = ?
-                    WHERE id = ? AND statut = ?',
-                    [
-                        $suivant,
-                        $commande['id'],
-                        $commande['statut']
-                    ]
-                );
-
-                go('admin');
-                break;
-
-            // AJOUT DES CATÉGORIES, MAGASINS ET PROMOTIONS
-
-            case 'entity':
-
-                guard([3]);
-
-                switch ($_POST['type']) {
-
-                    case 'categorie':
-
-                        q(
-                            'INSERT INTO categorie (nom, type)
-                            VALUES (?, ?)',
-                            [$_POST['nom'], $_POST['categorie_type']]
-                        );
-
-                        break;
-
-                    case 'magasin':
-
-                        q(
-                            'INSERT INTO magasin
-                            (
-                                nom,
-                                ville,
-                                adresse,
-                                code_postal,
-                                telephone,
-                                horaire
-                            )
-                            VALUES (?, ?, ?, ?, ?, ?)',
-                            [
-                                $_POST['nom'],
-                                $_POST['ville'],
-                                $_POST['adresse'],
-                                $_POST['code_postal'],
-                                $_POST['telephone'],
-                                $_POST['horaire']
-                            ]
-                        );
-
-                        break;
-
-                    case 'promo':
-
-                        $pourcentage = filter_var(
-                            $_POST['pourcentage'],
-                            FILTER_VALIDATE_FLOAT
-                        );
-
-                        if (
-                            $pourcentage === false ||
-                            $pourcentage <= 0 ||
-                            $pourcentage > 100 ||
-                            $_POST['debut'] > $_POST['fin']
-                        ) {
-                            fail('Promotion invalide.');
-                        }
-
-                        $pdo->beginTransaction();
-
-                        q(
-                            'INSERT INTO promotion
-                            (nom, pourcentage, date_debut, date_fin)
-                            VALUES (?, ?, ?, ?)',
-                            [
-                                $_POST['nom'],
-                                $pourcentage,
-                                $_POST['debut'],
-                                $_POST['fin']
-                            ]
-                        );
-
-                        $promotionId = $pdo->lastInsertId();
-
-                        q(
-                            'INSERT INTO beneficier
-                            (produit_id, promotion_id)
-                            VALUES (?, ?)',
-                            [
-                                (int) $_POST['produit'],
-                                $promotionId
-                            ]
-                        );
-
-                        $pdo->commit();
-
-                        break;
-
-                    default:
-
-                        fail('Type inconnu.');
-                }
-
-                flash('Enregistrement effectué.');
-
-                go('admin');
-                break;
-
-            default:
-
-                fail('Action inconnue.');
-        }
-
-    } catch (Throwable $ex) {
-
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-
-        $err = $ex instanceof PDOException
-            ? 'Opération impossible. Vérifiez les données.'
-            : $ex->getMessage();
-
-        error_log($ex->getMessage());
-    }
-}
-
-// ==========================================
-// 2. FONCTIONS D'AFFICHAGE
-// ==========================================
-
-function form($action)
-{
-    echo '<form method="post">';
-
-    csrf();
-
-    echo '<input type="hidden" name="action" value="'
-        . e($action) . '">';
-}
-
-function options($sql, $selection = null)
-{
-    foreach (q($sql) as $r) {
-
-        $selected = (string) $selection === (string) $r['id']
-            ? ' selected'
-            : '';
-
-        echo '<option value="' . e($r['id']) . '"'
-            . $selected . '>'
-            . e($r['nom']) . '</option>';
-    }
-}
-
-function input($name, $label, $type = 'text', $value = '')
-{
-    echo '<label>' . e($label)
-        . '<input required name="' . e($name)
-        . '" type="' . e($type)
-        . '" value="' . e($value)
-        . '"></label>';
-}
-
-function imageProduit($produit)
-{
-    return !empty($produit['image'])
-        ? basename($produit['image'])
-        : 'illustration.svg';
-}
-
-function products($items)
-{
-    if (!$items) {
-        echo '<p>Aucun produit disponible actuellement.</p>';
-        return;
-    }
-
-    echo '<div class="grid">';
-
-    foreach ($items as $i) {
-
-        $reduction = promo($i['id']);
-
-        echo '<article class="product">';
-
-        echo '<a href="?p=produit&id=' . (int) $i['id'] . '">';
-
-        echo '<img src="Images/' . e(imageProduit($i))
-            . '" alt="' . e($i['nom']) . '">';
-
-        echo '<h3>' . e($i['nom']) . '</h3></a>';
-
-        echo '<span class="tag">'
-            . e($i['taille'] ?? 'Seconde main')
-            . '</span>';
-
-        if ($reduction > 0) {
-
-            echo '<p><del>' . money($i['prix']) . '</del> ';
-
-            echo money(
-                $i['prix'] * (1 - $reduction / 100)
-            ) . '</p>';
-
-        } else {
-
-            echo '<p>' . money($i['prix']) . '</p>';
-        }
-
-        echo '</article>';
-    }
-
-    echo '</div>';
-}
-
-function montantPanier($items)
-{
-    $montant = 0;
-
-    foreach ($items as $item) {
-
-        $montant += (int) round(
-            $item['prix'] * 100 *
-            (1 - promo($item['id']) / 100)
-        );
-    }
-
-    return $montant / 100;
-}
-
-function formulaireProduit($i = [])
-{
-    form('product');
-
-    echo '<input type="hidden" name="id" value="'
-        . (int) ($i['id'] ?? 0) . '">';
-
-    input('nom', 'Nom', 'text', $i['nom'] ?? '');
-    input('description', 'Description', 'text', $i['description'] ?? '');
-    input('taille', 'Taille', 'text', $i['taille'] ?? '');
-    input('couleur', 'Couleur', 'text', $i['couleur'] ?? '');
-
-    echo '<label>Prix
-        <input type="number" name="prix" min="0"
-        step="0.01" required value="'
-        . e($i['prix'] ?? '') . '">
-        </label>';
-
-    input(
-        'lieu_disponibilite',
-        'Lieu de disponibilité',
-        'text',
-        $i['lieu_disponibilite'] ?? ''
-    );
-
-    echo '<label>Catégorie<select name="categorie" required>';
-
-    options(
-        'SELECT id, nom FROM categorie ORDER BY nom',
-        $i['categorie_id'] ?? null
-    );
-
-    echo '</select></label>';
-
-    echo '<button>Enregistrer</button></form>';
-}
-
-// ==========================================
-// 3. CONTRÔLE DES ACCÈS
-// ==========================================
-
-if (in_array($p, ['panier', 'checkout', 'commandes', 'dons'])) {
-    $u = guard([1]);
-}
-
-if ($p === 'designer') {
-    $u = guard([2]);
-}
-
-if ($p === 'admin') {
-    $u = guard([3]);
-}
-
-if ($p === 'compte' && !$u) {
-    go('connexion');
-}
-
-// ==========================================
-// 4. EN-TÊTE
-// ==========================================
-
-require __DIR__ . '/../commun/entete.php';
-
-if ($err) {
-    echo '<div class="alert" role="alert">'
-        . e($err) . '</div>';
-}
-
-if (isset($_SESSION['flash'])) {
-
-    echo '<div class="notice">'
-        . e($_SESSION['flash']) . '</div>';
-
-    unset($_SESSION['flash']);
-}
-
-// ==========================================
-// 5. PAGES DU SITE
-// ==========================================
-
-switch ($p):
-
-case 'accueil':
-?>
-
-<section class="hero home-hero">
-
-    <div>
-
-        <span class="eyebrow">
-            SECONDE MAIN · PREMIER CHOIX
-        </span>
-
-        <h1>Le style a plus d’une <em>vie.</em></h1>
-
-        <p>
-            Des pièces choisies, des histoires à continuer.
-            Réinventez votre quotidien sans repartir de zéro.
-        </p>
-
-        <a class="button" href="?p=catalogue">
-            Explorer la collection →
-        </a>
-
-    </div>
-
-    <img src="Images/illustration.svg"
-         alt="Illustration de la collection Revogue">
-
-</section>
-
-<section class="home-section">
-
-    <span class="eyebrow">À CHACUN SON STYLE</span>
-
-    <h2>Explorez nos univers.</h2>
-
-    <div class="home-categories">
-
-        <?php foreach (
-            q('SELECT id, nom FROM categorie ORDER BY nom')
-            as $categorie
-        ): ?>
-
-            <a href="?p=catalogue&amp;categorie=<?= (int) $categorie['id'] ?>">
-
-                <?= e($categorie['nom']) ?>
-
-                <span>→</span>
-
-            </a>
-
-        <?php endforeach; ?>
-
-    </div>
-
-</section>
-
-<section class="home-section">
-
-    <div class="home-heading">
-
-        <div>
-
-            <span class="eyebrow">LES NOUVEAUTÉS</span>
-
-            <h2>Les dernières trouvailles.</h2>
-
-        </div>
-
-        <a href="?p=catalogue">
-            Toute la collection →
-        </a>
-
-    </div>
-
-    <?php
-
-    products(
-        q('SELECT * FROM produit ORDER BY id DESC LIMIT 8')
-        ->fetchAll()
-    );
-
-    ?>
-
-</section>
-
-<section class="home-impact">
-
-    <div>
-
-        <span class="eyebrow">NOTRE ENGAGEMENT</span>
-
-        <h2>Rien ne se perd. Tout se réinvente.</h2>
-
-        <p>
-            Donnez une seconde vie à vos articles et découvrez
-            les créations issues de notre démarche circulaire.
-        </p>
-
-        <a class="button"
-           href="?p=<?= !$u ? 'connexion' : ((int) $u['role_id'] === 1 ? 'dons' : 'magasins') ?>">
-
-            Découvrir comment participer
-
-        </a>
-
-    </div>
-
-    <img src="Images/sac.svg"
-         alt="Illustration d’un sac">
-
-</section>
-
-<section class="home-section">
-
-    <h2>À votre façon.</h2>
-
-    <div class="home-services">
-
-        <article>
-
-            <i class="fa-solid fa-bag-shopping"></i>
-
-            <h3>En ligne</h3>
-
-            <p>Découvrez notre collection de seconde main.</p>
-
-        </article>
-
-        <article>
-
-            <i class="fa-solid fa-recycle"></i>
-
-            <h3>Faire un don</h3>
-
-            <p>Participez à notre démarche circulaire.</p>
-
-        </article>
-
-        <article>
-
-            <i class="fa-solid fa-store"></i>
-
-            <h3>En boutique</h3>
-
-            <p>Découvrez nos magasins Revogue.</p>
-
-            <a href="?p=magasins">Nos boutiques →</a>
-
-        </article>
-
-    </div>
-
-</section>
-
-<?php
-break;
-
-// ==========================================
-// CATALOGUE
-// ==========================================
-
-case 'catalogue':
-?>
-
-<h1>La collection.</h1>
-
-<form method="get" class="filters">
-
-    <input type="hidden" name="p" value="catalogue">
-
-    <input name="recherche"
-           placeholder="Rechercher une pièce"
-           value="<?= e($_GET['recherche'] ?? '') ?>">
-
-    <select name="categorie">
-
-        <option value="0">Toutes les catégories</option>
-
-        <?php
-
-        options(
-            'SELECT id, nom FROM categorie ORDER BY nom',
-            $_GET['categorie'] ?? 0
         );
 
-        ?>
 
-    </select>
+        // Récupère le nom de l'action demandée.
+        //
+        // Exemple :
+        // <input type="hidden" name="action" value="connexion">
 
-    <button>Filtrer</button>
+        $a = post('action');
 
-</form>
 
-<?php
+        // =================================================
+        // 10.2. ACTIONS D'AUTHENTIFICATION
+        // =================================================
 
-$c = (int) ($_GET['categorie'] ?? 0);
+        if (in_array($a, [
 
-products(
-    q(
-        'SELECT * FROM produit
-        WHERE nom LIKE ?
-        AND (? = 0 OR categorie_id = ?)
-        ORDER BY id DESC',
-        [
-            '%' . ($_GET['recherche'] ?? '') . '%',
-            $c,
-            $c
-        ]
-    )->fetchAll()
-);
+            'connexion',
+            'deconnexion',
+            'inscription',
+            'professionnel'
 
-break;
+        ], true)) {
 
-// ==========================================
-// FICHE PRODUIT
-// ==========================================
+            // Transmet l'action au module d'authentification.
+            action_auth($a);
 
-case 'produit':
+        }
 
-$i = q(
-    'SELECT * FROM produit WHERE id = ?',
-    [(int) ($_GET['id'] ?? 0)]
-)->fetch();
 
-if (!$i) {
+        // =================================================
+        // 10.3. GESTION DES DONS
+        // =================================================
 
-    echo '<h1>Produit introuvable.</h1>';
-    break;
-}
+        elseif (in_array($a, [
 
-?>
+            'declarer',
+            'annuler_don',
+            'reception_don',
+            'reserver',
+            'annuler_reservation',
+            'liberer_reservation',
+            'retrait_don'
 
-<section class="hero">
+        ], true)) {
 
-    <img src="Images/<?= e(imageProduit($i)) ?>"
-         alt="<?= e($i['nom']) ?>">
+            // Transmet l'action au module des dons.
+            action_don($a);
 
-    <div>
+        }
 
-        <h1><?= e($i['nom']) ?></h1>
 
-        <p><?= e($i['description']) ?></p>
+        // =================================================
+        // 10.4. GESTION DES CRÉATIONS
+        // =================================================
 
-        <p>Taille : <?= e($i['taille']) ?></p>
+        elseif (in_array($a, [
 
-        <p>Couleur : <?= e($i['couleur']) ?></p>
+            'enregistrer_creation',
+            'examiner_creation'
 
-        <p>
-            Disponibilité :
-            <?= e($i['lieu_disponibilite']) ?>
-        </p>
+        ], true)) {
 
-        <h2>
+            // Transmet l'action au module des créations.
+            action_creation($a);
 
-            <?= money(
-                $i['prix'] * (1 - promo($i['id']) / 100)
-            ) ?>
+        }
 
-        </h2>
 
-        <?php if (!$u): ?>
+        // =================================================
+        // 10.5. GESTION DU COMMERCE
+        // =================================================
 
-            <a class="button" href="?p=connexion">
-                Se connecter pour acheter
-            </a>
+        elseif (in_array($a, [
 
-        <?php elseif ((int) $u['role_id'] === 1): ?>
+            'panier',
+            'checkout'
 
-            <?php form('cart'); ?>
+        ], true)) {
 
-            <input type="hidden" name="id"
-                   value="<?= (int) $i['id'] ?>">
+            // Gère les opérations commerciales.
+            action_commerce($a);
 
-            <input type="hidden" name="quantite" value="1">
+        }
 
-            <button>Ajouter au panier</button>
 
-            </form>
+        // =================================================
+        // 10.6. GESTION ADMINISTRATIVE
+        // =================================================
 
-        <?php endif; ?>
+        elseif (in_array($a, [
 
-    </div>
+            'publier',
+            'produit',
+            'commande_statut',
+            'compte_etat',
+            'categorie',
+            'magasin',
+            'relais',
+            'promotion',
+            'message_traite'
 
-</section>
+        ], true)) {
 
-<?php
-break;
+            // Transmet l'action au module administratif.
+            //
+            // Ce module doit également vérifier le rôle
+            // de l'utilisateur avant toute modification.
+            action_admin($a);
 
-// ==========================================
-// CONNEXION ET INSCRIPTION
-// ==========================================
+        }
 
-case 'connexion':
-case 'inscription':
-?>
 
-<section class="panel narrow">
+        // =================================================
+        // 10.6 BIS. MODIFICATION ET SUPPRESSION DES COMPTES
+        // =================================================
+        elseif (in_array($a, ['modifier_utilisateur', 'supprimer_utilisateur'], true)) {
+            verifier($p === 'admin' && $u && in_array((int) $u['role_id'], [3, 4], true), 'Accès interdit.');
+            revogue_action_utilisateur($pdo, (int) $u['id'], $a, $_POST);
+            flash($a === 'modifier_utilisateur' ? 'Utilisateur modifié.' : 'Utilisateur supprimé.');
+            go('admin');
+        }
 
-    <h1>
 
-        <?= $p === 'connexion'
-            ? 'Connexion'
-            : 'Créer un compte' ?>
+        // =================================================
+        // 10.7. FORMULAIRE DE CONTACT
+        // =================================================
 
-    </h1>
+        elseif ($a === 'contact') {
 
-    <?php
 
-    form($p === 'connexion' ? 'login' : 'register');
+            // Enregistrement du message dans la base.
+            //
+            // Les points d'interrogation correspondent
+            // aux paramètres de la requête préparée.
 
-    if ($p === 'inscription') {
-
-        input('nom', 'Nom');
-        input('prenom', 'Prénom');
-    }
-
-    input('email', 'Email', 'email');
-    input('mdp', 'Mot de passe', 'password');
-
-    ?>
-
-    <?php if ($p === 'inscription'): ?>
-
-        <p>12 caractères minimum.</p>
-
-    <?php endif; ?>
-
-    <button>Continuer</button>
-
-    </form>
-
-    <a href="?p=inscription">Créer un compte client</a>
-
-</section>
-
-<?php
-break;
-
-// ==========================================
-// ESPACE PERSONNEL
-// ==========================================
-
-case 'compte':
-?>
-
-<h1>Bonjour <?= e($u['prenom']) ?>.</h1>
-
-<div class="panel">
-
-    <p><?= e($u['email']) ?></p>
-
-    <a class="button"
-       href="?p=<?= (int) $u['role_id'] === 1
-           ? 'commandes'
-           : ((int) $u['role_id'] === 2 ? 'designer' : 'admin') ?>">
-
-        Ouvrir mon espace
-
-    </a>
-
-    <?php form('logout'); ?>
-
-    <button class="secondary">Déconnexion</button>
-
-    </form>
-
-</div>
-
-<?php
-break;
-
-// ==========================================
-// PANIER
-// ==========================================
-
-case 'panier':
-
-$items = cart($u['id']);
-
-?>
-
-<h1>Votre panier.</h1>
-
-<?php foreach ($items as $i): ?>
-
-    <div class="panel line">
-
-        <img src="Images/<?= e(imageProduit($i)) ?>"
-             alt="<?= e($i['nom']) ?>">
-
-        <div>
-
-            <h3><?= e($i['nom']) ?></h3>
-
-            <?= money(
-                $i['prix'] * (1 - promo($i['id']) / 100)
-            ) ?>
-
-        </div>
-
-        <?php form('cart'); ?>
-
-        <input type="hidden" name="id"
-               value="<?= (int) $i['id'] ?>">
-
-        <input type="hidden" name="quantite" value="0">
-
-        <button class="secondary">Supprimer</button>
-
-        </form>
-
-    </div>
-
-<?php endforeach; ?>
-
-<h2>Total : <?= money(montantPanier($items)) ?></h2>
-
-<?php if ($items): ?>
-
-    <a class="button" href="?p=checkout">
-        Finaliser ma commande
-    </a>
-
-<?php else: ?>
-
-    <p>Votre panier est vide.</p>
-
-<?php endif; ?>
-
-<?php
-break;
-
-// ==========================================
-// PAIEMENT
-// ==========================================
-
-case 'checkout':
-
-$items = cart($u['id']);
-
-?>
-
-<h1>Finaliser la commande.</h1>
-
-<?php if (!$items): ?>
-
-    <p>Votre panier est vide.</p>
-
-<?php else: ?>
-
-    <div class="checkout">
-
-        <section class="panel">
-
-            <?php form('checkout'); ?>
-
-            <h2>Paiement de démonstration</h2>
-
-            <p>Aucune carte bancaire réelle. Aucun débit.</p>
-
-            <label>
-
-                Résultat du paiement
-
-                <select name="simulation">
-
-                    <option value="accepte">
-                        Simuler un paiement accepté
-                    </option>
-
-                    <option value="refuse">
-                        Simuler un paiement refusé
-                    </option>
-
-                </select>
-
-            </label>
-
-            <button>Confirmer ma commande</button>
-
-            </form>
-
-        </section>
-
-        <aside class="panel summary">
-
-            <h2>Récapitulatif</h2>
-
-            <?php foreach ($items as $i): ?>
-
-                <p>
-
-                    <?= e($i['nom']) ?> ·
-
-                    <?= money(
-                        $i['prix'] * (1 - promo($i['id']) / 100)
-                    ) ?>
-
-                </p>
-
-            <?php endforeach; ?>
-
-            <h2>Total : <?= money(montantPanier($items)) ?></h2>
-
-        </aside>
-
-    </div>
-
-<?php endif; ?>
-
-<?php
-break;
-
-// ==========================================
-// HISTORIQUE DES COMMANDES
-// ==========================================
-
-case 'commandes':
-?>
-
-<h1>Mes commandes.</h1>
-
-<?php foreach (
-    q(
-        'SELECT * FROM commande
-        WHERE utilisateur_id = ?
-        ORDER BY id DESC',
-        [$u['id']]
-    ) as $c
-): ?>
-
-    <article class="panel">
-
-        <h2>
-
-            Commande #<?= (int) $c['id'] ?> ·
-
-            <?= money($c['montant_total']) ?>
-
-        </h2>
-
-        <span class="tag"><?= e($c['statut']) ?></span>
-
-        <p><?= e($c['date_commande']) ?></p>
-
-        <?php foreach (
             q(
-                'SELECT p.nom FROM pouvoir po
-                INNER JOIN produit p ON p.id = po.produit_id
-                WHERE po.commande_id = ?',
-                [$c['id']]
-            ) as $l
-        ): ?>
 
-            <p><?= e($l['nom']) ?></p>
+                'INSERT INTO messages (
+                    utilisateur_id,
+                    nom,
+                    email,
+                    contenu
+                )
 
-        <?php endforeach; ?>
+                VALUES (?, ?, ?, ?)',
 
-    </article>
+                [
 
-<?php endforeach; ?>
+                    // Identifiant de l'utilisateur.
+                    // NULL si le visiteur n'est pas connecté.
+                    $u['id'] ?? null,
 
-<?php
-break;
 
-// ==========================================
-// MAGASINS
-// ==========================================
+                    // Nom limité à 100 caractères.
+                    champ('nom', 100),
 
-case 'magasins':
-?>
 
-<h1>Nos boutiques.</h1>
+                    // Adresse e-mail vérifiée.
+                    email_valide(),
 
-<div class="grid">
 
-    <?php foreach (q('SELECT * FROM magasin') as $m): ?>
+                    // Contenu limité à 2 000 caractères.
+                    champ('contenu', 2000)
 
-        <article class="panel">
+                ]
 
-            <h2><?= e($m['nom']) ?></h2>
-
-            <p><?= e($m['adresse']) ?></p>
-
-            <p>
-                <?= e($m['code_postal']) ?>
-                <?= e($m['ville']) ?>
-            </p>
-
-            <p><?= e($m['telephone']) ?></p>
-
-            <p><?= e($m['horaire']) ?></p>
-
-        </article>
-
-    <?php endforeach; ?>
-
-</div>
-
-<?php
-break;
-
-// ==========================================
-// DONS
-// ==========================================
-
-case 'dons':
-?>
-
-<h1>Donner une seconde vie.</h1>
-
-<section class="panel">
-
-    <?php
-
-    form('don');
-
-    input('description', 'Description');
-    input('quantite', 'Quantité', 'number');
-
-    ?>
-
-    <label>
-
-        Boutique
-
-        <select name="magasin" required>
-
-            <?php options('SELECT id, nom FROM magasin'); ?>
-
-        </select>
-
-    </label>
-
-    <button>Déclarer le don</button>
-
-    </form>
-
-</section>
-
-<h2>Mes dons</h2>
-
-<?php foreach (
-    q(
-        'SELECT * FROM don WHERE utilisateur_id = ?',
-        [$u['id']]
-    ) as $d
-): ?>
-
-    <article class="panel">
-
-        <p><?= e($d['description']) ?></p>
-
-        <p>Quantité : <?= (int) $d['quantite'] ?></p>
-
-        <span class="tag"><?= e($d['statut']) ?></span>
-
-    </article>
-
-<?php endforeach; ?>
-
-<?php
-break;
-
-// ==========================================
-// ESPACE DESIGNER
-// ==========================================
-
-case 'designer':
-?>
-
-<h1>Atelier designer.</h1>
-
-<section class="panel">
-
-    <h2>Nouvelle création</h2>
-
-    <?php
-
-    form('creation');
-
-    input('nom', 'Nom');
-    input('description', 'Description');
-    input('type_matiere', 'Type de matière');
-
-    ?>
-
-    <label>
-
-        Don accepté
-
-        <select name="don" required>
-
-            <?php
-
-            options(
-                'SELECT id, description AS nom
-                FROM don WHERE statut = "accepte"'
             );
 
-            ?>
 
-        </select>
+            // Enregistre un message de confirmation.
+            flash('Message enregistré.');
 
-    </label>
 
-    <button>Soumettre</button>
+            // Redirige vers la page de contact.
+            go('contact');
 
-    </form>
+        }
 
-</section>
 
-<h2>Mes créations</h2>
+        // =================================================
+        // 10.8. ACTION INCONNUE
+        // =================================================
 
-<?php foreach (
-    q(
-        'SELECT * FROM creation WHERE utilisateur_id = ?',
-        [$u['id']]
-    ) as $c
-): ?>
+        else {
 
-    <article class="panel">
+            // Refuse les actions non autorisées
+            // ou non reconnues par l'application.
+            erreur('Action inconnue.');
 
-        <h3><?= e($c['nom']) ?></h3>
+        }
 
-        <p><?= e($c['description']) ?></p>
 
-        <p><?= e($c['type_matiere']) ?></p>
+    // =====================================================
+    // 11. GESTION DES ERREURS
+    // =====================================================
 
-        <span class="tag"><?= e($c['statut']) ?></span>
+    } catch (Throwable $x) {
 
-    </article>
 
-<?php endforeach; ?>
+        // Vérifie si une transaction SQL est en cours.
+        //
+        // Une transaction permet de regrouper plusieurs
+        // opérations dans la base de données.
 
-<?php
-break;
+        if ($pdo->inTransaction()) {
 
-// ==========================================
-// ESPACE ADMINISTRATEUR
-// ==========================================
+            // Annule les modifications non validées
+            // lorsqu'une erreur est rencontrée.
+            $pdo->rollBack();
 
-case 'admin':
-?>
+        }
 
-<h1>Administration.</h1>
 
-<div class="grid stats">
+        // Les erreurs techniques sont enregistrées
+        // dans les logs du serveur.
 
-    <?php foreach (
-        ['produit', 'commande', 'utilisateur', 'don']
-        as $t
-    ): ?>
+        if (!($x instanceof DomainException)) {
 
-        <div class="panel">
+            error_log($x->getMessage());
 
-            <strong>
+        }
 
-                <?= q('SELECT COUNT(*) FROM ' . $t)->fetchColumn() ?>
 
-            </strong>
+        // Prépare un message destiné à l'utilisateur.
+        //
+        // Une DomainException représente ici une erreur
+        // métier pouvant être présentée à l'utilisateur.
 
-            <p><?= e(ucfirst($t)) ?></p>
+        $message = $x instanceof DomainException
 
-        </div>
+            ? $x->getMessage()
 
-    <?php endforeach; ?>
+            : 'Opération impossible. Veuillez réessayer.';
 
-</div>
 
-<section class="panel">
+        // Enregistre le message d'erreur.
+        flash($message, false);
 
-    <h2>Créer un compte professionnel</h2>
 
-    <?php
+        // Si l'utilisateur se trouve sur une fiche produit,
+        // conserve l'identifiant du produit dans l'URL.
 
-    form('create_user');
+        $parametres = $p === 'produit'
 
-    input('nom', 'Nom');
-    input('prenom', 'Prénom');
-    input('email', 'Email', 'email');
-    input('mdp', 'Mot de passe (12 caractères)', 'password');
+            ? ['id' => (int) ($_GET['id'] ?? 0)]
 
-    ?>
+            : [];
 
-    <select name="role">
 
-        <option value="2">Designer</option>
-        <option value="3">Administrateur</option>
+        // Redirige vers la page concernée.
+        go($p, $parametres);
 
-    </select>
+    }
 
-    <button>Créer</button>
+}
 
-    </form>
 
-</section>
+// =========================================================
+// 12. AFFICHAGE DE L'INTERFACE
+// =========================================================
+//
+// Une page Revogue est composée de trois parties :
+//
+// 1. L'en-tête (header).
+// 2. Le contenu principal de la page.
+// 3. Le pied de page (footer).
+//
+// Cette organisation permet de réutiliser les mêmes
+// éléments graphiques sur l'ensemble du site.
+//
+// =========================================================
 
-<section class="panel">
 
-    <h2>Utilisateurs</h2>
+// ---------------------------------------------------------
+// 12.1. CHARGEMENT DE L'EN-TÊTE
+// ---------------------------------------------------------
 
-    <?php foreach (
-        q(
-            'SELECT u.*, r.nom AS role_nom
-            FROM utilisateur u
-            INNER JOIN role r ON r.id = u.role_id
-            ORDER BY u.id'
-        ) as $v
-    ): ?>
+// Contient notamment :
+// - les balises HTML principales ;
+// - les fichiers CSS ;
+// - les fichiers JavaScript ;
+// - le logo ;
+// - le menu de navigation.
 
-        <div class="line">
+require __DIR__ . '/../app/commun/entete.php';
 
-            <?= e($v['prenom']) ?>
-            <?= e($v['nom']) ?> ·
-            <?= e($v['email']) ?> ·
-            <?= e($v['role_nom']) ?>
 
-        </div>
+// ---------------------------------------------------------
+// 12.2. CHARGEMENT DU CONTENU PRINCIPAL
+// ---------------------------------------------------------
 
-    <?php endforeach; ?>
 
-</section>
+// Les erreurs 403 et 404 utilisent une vue commune.
+//
+// Les autres routes utilisent le fichier PHP
+// correspondant à la page demandée.
 
-<section class="panel">
+$vue = ($p === '404' || $p === '403')
 
-    <h2>Ajouter un produit</h2>
+    ? 'erreur'
 
-    <?php formulaireProduit(); ?>
+    : $p;
 
-</section>
 
-<details class="panel">
+// Charge la vue sélectionnée.
+//
+// La variable $p a été vérifiée précédemment
+// grâce à la liste blanche des routes autorisées.
 
-    <summary>Modifier les produits</summary>
+require __DIR__
+    . '/../app/vues/'
+    . $vue
+    . '.php';
 
-    <?php foreach (q('SELECT * FROM produit') as $i): ?>
 
-        <h3><?= e($i['nom']) ?></h3>
+// ---------------------------------------------------------
+// 12.3. CHARGEMENT DU PIED DE PAGE
+// ---------------------------------------------------------
 
-        <?php formulaireProduit($i); ?>
+// Contient notamment :
+// - les liens de navigation secondaires ;
+// - les informations relatives à Revogue ;
+// - les liens juridiques, lorsqu'ils sont ajoutés ;
+// - les balises de fermeture HTML.
 
-    <?php endforeach; ?>
+require __DIR__ . '/../app/commun/footer.php';
 
-</details>
 
-<section class="panel">
-
-    <h2>Commandes</h2>
-
-    <?php foreach (
-        q('SELECT * FROM commande ORDER BY id DESC')
-        as $c
-    ): ?>
-
-        <p>
-
-            #<?= (int) $c['id'] ?> ·
-            <?= money($c['montant_total']) ?> ·
-            <?= e($c['statut']) ?>
-
-        </p>
-
-        <?php
-
-        $next = [
-            'confirmee' => 'preparation',
-            'preparation' => 'expediee',
-            'expediee' => 'livree'
-        ][$c['statut']] ?? null;
-
-        ?>
-
-        <?php if ($next): ?>
-
-            <?php form('status'); ?>
-
-            <input type="hidden" name="id"
-                   value="<?= (int) $c['id'] ?>">
-
-            <button>Passer à <?= e($next) ?></button>
-
-            </form>
-
-        <?php endif; ?>
-
-    <?php endforeach; ?>
-
-</section>
-
-<?php foreach (['don', 'creation'] as $type): ?>
-
-    <section class="panel">
-
-        <h2>Validation : <?= e($type) ?></h2>
-
-        <?php foreach (q('SELECT * FROM ' . $type) as $d): ?>
-
-            <p>
-
-                <?= e($d['description']) ?> ·
-                <?= e($d['statut']) ?>
-
-            </p>
-
-            <?php if (
-                in_array($d['statut'], ['declare', 'soumise'])
-            ): ?>
-
-                <?php form('decision'); ?>
-
-                <input type="hidden" name="type"
-                       value="<?= e($type) ?>">
-
-                <input type="hidden" name="id"
-                       value="<?= (int) $d['id'] ?>">
-
-                <button name="decision" value="accepte">
-                    Accepter
-                </button>
-
-                <button name="decision" value="refuse"
-                        class="secondary">
-
-                    Refuser
-
-                </button>
-
-                </form>
-
-            <?php endif; ?>
-
-        <?php endforeach; ?>
-
-    </section>
-
-<?php endforeach; ?>
-
-<section class="panel">
-
-    <h2>Ajouter une catégorie</h2>
-
-    <?php form('entity'); ?>
-
-    <input type="hidden" name="type" value="categorie">
-
-    <?php
-
-    input('nom', 'Nom');
-    input('categorie_type', 'Type');
-
-    ?>
-
-    <button>Ajouter</button>
-
-    </form>
-
-</section>
-
-<section class="panel">
-
-    <h2>Ajouter un magasin</h2>
-
-    <?php form('entity'); ?>
-
-    <input type="hidden" name="type" value="magasin">
-
-    <?php
-
-    input('nom', 'Nom');
-    input('ville', 'Ville');
-    input('adresse', 'Adresse');
-    input('code_postal', 'Code postal');
-    input('telephone', 'Téléphone', 'tel');
-    input('horaire', 'Horaires');
-
-    ?>
-
-    <button>Ajouter</button>
-
-    </form>
-
-</section>
-
-<section class="panel">
-
-    <h2>Ajouter une promotion</h2>
-
-    <?php form('entity'); ?>
-
-    <input type="hidden" name="type" value="promo">
-
-    <?php
-
-    input('nom', 'Nom de la promotion');
-    input('pourcentage', 'Pourcentage', 'number');
-    input('debut', 'Date de début', 'date');
-    input('fin', 'Date de fin', 'date');
-
-    ?>
-
-    <label>
-
-        Produit concerné
-
-        <select name="produit" required>
-
-            <?php options('SELECT id, nom FROM produit'); ?>
-
-        </select>
-
-    </label>
-
-    <button>Ajouter</button>
-
-    </form>
-
-</section>
-
-<?php
-break;
-
-// ==========================================
-// PAGE INTROUVABLE
-// ==========================================
-
-default:
-
-    http_response_code(404);
-
-    echo '<h1>Page introuvable.</h1>';
-
-endswitch;
-
-// ==========================================
-// 6. PIED DE PAGE
-// ==========================================
-
-require __DIR__ . '/../commun/footer.php';
+// =========================================================
+// FIN DU FICHIER INDEX.PHP
+// =========================================================

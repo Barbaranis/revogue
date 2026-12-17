@@ -1,16 +1,19 @@
-/* REVOGUE | footer */
-footer.revogue-footer{background:var(--ink);color:var(--paper);padding:55px 6% 20px}
-.footer-container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;max-width:1440px;margin:auto}
-.footer-container h3{margin:0 0 18px}
-.footer-container p,.footer-container a:not(.logo){font-size:14px;color:var(--sage)}
-.footer-container a:not(.logo){display:block;margin:10px 0;transition:transform .2s}
-.footer-container a:hover{transform:translateX(3px)}
-.footer-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ffffff30;padding-top:20px;margin-top:35px;font-size:13px}
-@media(max-width:800px){.footer-container{grid-template-columns:1fr 1fr}
-}
-@media(max-width:480px){.footer-container{grid-template-columns:1fr}
-.footer-bottom{flex-direction:column}
-}
+/* REVOGUE — Pied de page commun, vert forêt et quatre colonnes. */
+body > footer.revogue-footer { width:100%; margin:0; background:#24382e; color:#f5f2eb; padding:clamp(40px,5vw,65px) 6% 23px; }
+.revogue-footer .footer-container { display:grid; grid-template-columns:1.45fr 1fr 1fr 1fr; gap:clamp(25px,4vw,60px); max-width:1320px; margin:auto; }
+.revogue-footer .footer-container > div { min-width:0; }
+.revogue-footer .footer-container h3 { font:700 18px/1.4 "DM Sans",Arial,sans-serif; color:#f5f2eb; margin:0 0 18px; }
+.revogue-footer .footer-container .logo { display:inline-block; font:700 43px/1 "Playfair Display",Georgia,serif; letter-spacing:-.06em; color:#f5f2eb; text-decoration:none; margin-bottom:8px; }
+.revogue-footer .logo span { color:#ad654b; }
+.revogue-footer .footer-container p,.revogue-footer .footer-container a:not(.logo) { color:#dce5d6; font:400 14px/1.65 "DM Sans",Arial,sans-serif; margin:0 0 11px; overflow-wrap:anywhere; }
+.revogue-footer .footer-container a:not(.logo) { display:block; width:fit-content; text-decoration:none; }
+.revogue-footer .footer-container a:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+.revogue-footer .footer-bottom { max-width:1320px; margin:34px auto 0; padding-top:20px; border-top:1px solid #ffffff24; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:#f5f2eb; font-size:12px; }
+.revogue-footer .footer-bottom a { color:inherit; }
+@media(max-width:800px) { .revogue-footer .footer-container { grid-template-columns:1fr 1fr; } }
+@media(max-width:480px) { .revogue-footer .footer-container { grid-template-columns:1fr; gap:30px; } .revogue-footer .footer-bottom { flex-direction:column; } }
 
-
-.footer-container h3{color:var(--paper)}.footer-container .logo{color:var(--paper)}
+/* V4 : liens légaux facultatifs, indépendants du menu principal. */
+.revogue-footer .rv-footer-legal { display:flex; flex-wrap:wrap; gap:10px 24px; max-width:1320px; margin:30px auto 0; padding:18px 0 0; border-top:1px solid #ffffff24; }
+.revogue-footer .rv-footer-legal a { color:#dce5d6; font-size:12px; text-decoration:none; }
+.revogue-footer .rv-footer-legal a:hover { color:white; text-decoration:underline; }

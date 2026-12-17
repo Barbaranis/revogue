@@ -1,23 +1,243 @@
-/* REVOGUE | accueil */
- .home-hero{background:linear-gradient(120deg,#dce5d6,#eee5d6);min-height:440px}
-.home-hero h1 em{color:var(--clay);font-weight:normal}
-.home-section{margin:65px 0}
-.home-section h2,.home-impact h2{font-size:clamp(28px,4vw,48px);margin:12px 0 25px}
-.home-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.home-categories,.home-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
-.home-categories a,.home-services article{background:white;border:1px solid var(--line);border-radius:8px;padding:24px}
-.home-categories a{display:flex;justify-content:space-between;gap:10px;transition:background .2s,transform .2s}
-.home-categories a:hover{background:var(--sage);transform:translateY(-3px)}
-.home-impact{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:30px;padding:clamp(25px,5vw,60px);background:var(--ink);color:var(--paper);border-radius:8px}
-.home-impact img{width:100%;max-height:250px;object-fit:contain}
-.home-impact .button{background:var(--paper);color:var(--ink)}
-.home-services i{font-size:25px;color:var(--green)}
-@media(max-width:720px){.home-impact{grid-template-columns:1fr}
-.home-section{margin:40px 0}
-.home-hero{min-height:0}
+/* REVOGUE — Accueil éditorial V1
+   Tous les sélecteurs sont isolés dans .rv-home pour ne pas modifier les autres pages.
+   01 Charte / 02 Hero / 03 Valeurs / 04 Univers / 05 Produits / 06 Atelier
+   07 Cycle et services / 08 Communauté / 09 Responsive et accessibilité. */
+
+/* 01 — Charte locale : indépendante des variables éventuellement absentes du CSS global. */
+.rv-home {
+    --home-ink: #24382e;
+    --home-green: #34644d;
+    --home-paper: #f5f2eb;
+    --home-sage: #dce5d6;
+    --home-clay: #ad654b;
+    --home-muted: #526358;
+    --home-line: #dce2d8;
+    --home-serif: 'Playfair Display', Georgia, serif;
+    --home-sans: 'DM Sans', Arial, sans-serif;
+    --home-ease: cubic-bezier(.22,.61,.36,1);
+    color: var(--home-ink);
+    font: 16px/1.65 var(--home-sans);
+    width: 100%; max-width: 1330px; min-width: 0; margin: 0 auto;
 }
-@media(prefers-reduced-motion:reduce){.home-categories a{transition:none}
+.rv-home *, .rv-home *::before, .rv-home *::after { box-sizing: border-box; }
+.rv-home :is(h1,h2,h3,p) { margin: 0; }
+.rv-home :is(h1,h2,h3) { color: inherit; font-family: var(--home-serif); font-weight: 400; line-height: 1.12; }
+.rv-home p { overflow-wrap: anywhere; }
+.rv-home a { color: inherit; text-decoration: none; }
+.rv-home img { display: block; max-width: 100%; }
+.rv-home .rvh-kicker { display: inline-flex; gap: 9px; align-items: center; font: 700 11px/1.5 var(--home-sans); letter-spacing: .17em; color: var(--home-green); }
+.rv-home .rvh-dot { width: 7px; height: 7px; border-radius: 50%; background: #e4c5a5; flex: none; }
+.rv-home .rvh-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 50px; padding: 13px 20px; border: 1px solid transparent; border-radius: 7px; font: 700 13px/1.4 var(--home-sans); transition: background .25s, color .25s, transform .25s var(--home-ease), box-shadow .25s; }
+.rv-home .rvh-btn span, .rv-home .rvh-text-link span { transition: transform .25s var(--home-ease); }
+.rv-home .rvh-btn-light { color: var(--home-ink); background: var(--home-paper); }
+.rv-home .rvh-btn-green { background: var(--home-green); color: #fff; }
+.rv-home .rvh-btn-outline { color: #fff; border-color: #ffffff70; background: transparent; }
+.rv-home .rvh-text-link { color: var(--home-green); font: 700 13px/1.5 var(--home-sans); display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid #34644d55; padding-bottom: 5px; width: fit-content; }
+.rv-home .rvh-center { display: flex; justify-content: center; margin-top: 30px; }
+
+/* 02 — Bannière inspirée de la connexion : panneau forêt et panneau blanc. */
+.rv-home .rvh-hero { display:grid; grid-template-columns:minmax(0,45fr) minmax(0,55fr); min-height:650px; border:1px solid #e0e5dc; border-radius:17px; overflow:hidden; background:#fff; box-shadow:0 16px 42px #24382e0b; }
+.rv-home .rvh-brand { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; min-width:0; gap:35px; padding:clamp(28px,4vw,48px); background:linear-gradient(145deg,#24382e,#34644d); color:#f8f5ee; }
+.rv-home .rvh-brand-logo { display:grid; place-items:center; width:176px; height:92px; border-radius:11px; background:#f5f2eb; color:#24382e; }
+.rv-home .rvh-brand-logo img { width:125px; height:76px; object-fit:contain; }
+.rv-home .rvh-brand-logo span { font:700 29px/1 var(--home-serif); letter-spacing:-.07em; }
+.rv-home .rvh-brand-logo b { color:#ad654b; }
+.rv-home .rvh-brand .rvh-kicker { color:#dce5d6; }
+.rv-home .rvh-brand h2 { color:#f8f5ee; font-size:clamp(34px,3.8vw,52px); letter-spacing:-.035em; margin:23px 0 16px; }
+.rv-home .rvh-brand-story > p { font-size:15px; color:#dce5d6; max-width:42ch; }
+.rv-home .rvh-brand-benefits { display:grid; gap:18px; margin-top:32px; }
+.rv-home .rvh-brand-benefits > div { display:flex; align-items:center; gap:14px; }
+.rv-home .rvh-brand-benefits i { display:grid; place-items:center; width:43px; height:43px; flex:none; background:#ffffff20; border-radius:10px; color:#e1eadc; font-size:21px; }
+.rv-home .rvh-brand-benefits strong,.rv-home .rvh-brand-benefits small { display:block; }
+.rv-home .rvh-brand-benefits strong { font-size:14px; color:#fff; }
+.rv-home .rvh-brand-benefits small { font-size:12px; color:#dce5d6; margin-top:3px; }
+.rv-home .rvh-brand-foot { display:flex; align-items:center; gap:10px; border-top:1px solid #ffffff30; padding-top:21px; width:100%; font-size:13px; color:#dce5d6; }
+.rv-home .rvh-hero-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-width:0; gap:0; padding:clamp(28px,4vw,48px); background:#fff; color:#24382e; }
+.rv-home .rvh-hero h1 { font-size:clamp(40px,4.4vw,65px); letter-spacing:-.045em; line-height:1.09; margin:20px 0 15px; color:#24382e; }
+.rv-home .rvh-hero h1 em { font-weight:400; color:#34644d; }
+.rv-home .rvh-hero-copy > p { color:#647269; font-size:15px; max-width:48ch; }
+.rv-home .rvh-actions { display:grid; gap:10px; width:100%; margin:25px 0 24px; }
+.rv-home .rvh-btn-secondary { color:#34644d; background:#f5f2eb; border:1px solid #e4e6dd; }
+.rv-home .rvh-hero-visual { width:100%; min-width:0; background:#e8eee4; border-radius:10px; overflow:hidden; display:grid; place-items:center; }
+.rv-home .rvh-hero-visual img { width:100%; height:clamp(150px,17vw,235px); object-fit:contain; padding:12px; transition:transform .5s var(--home-ease); }
+.rv-home .rvh-discover { display:flex; justify-content:center; gap:12px; margin:18px auto 0; color:#647269; font-size:13px; }
+.rv-home .rvh-discover:hover { color:#24382e; }
+
+/* 03 — Bandeau des engagements : une grille à quatre colonnes sur ordinateur. */
+.rv-home .rvh-values { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 22px 0 0; border: 1px solid var(--home-line); border-radius: 12px; background: #fff; padding: 21px 8px; }
+.rv-home .rvh-values > div { display: flex; align-items: center; gap: 13px; padding: 6px clamp(10px,1.5vw,22px); border-right: 1px solid var(--home-line); min-width: 0; }
+.rv-home .rvh-values > div:last-child { border: 0; }
+.rv-home .rvh-values i, .rv-home .rvh-services i { color: var(--home-green); font-size: 21px; flex: none; }
+.rv-home .rvh-values strong, .rv-home .rvh-values small { display: block; overflow-wrap: anywhere; }
+.rv-home .rvh-values strong { font-size: 13px; line-height: 1.35; }
+.rv-home .rvh-values small { color: var(--home-muted); font-size: 11px; margin-top: 4px; }
+
+/* 04 — Sections et univers : cartes illustrées avec flèche et numérotation. */
+.rv-home .rvh-section { margin: clamp(55px,7vw,98px) 0; scroll-margin-top: 25px; }
+.rv-home .rvh-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 27px; }
+.rv-home .rvh-heading h2, .rv-home .rvh-impact h2, .rv-home .rvh-community h2 { font-size: clamp(30px,3.8vw,52px); letter-spacing: -.035em; margin: 11px 0 13px; }
+.rv-home .rvh-heading p { color: var(--home-muted); font-size: 15px; }
+.rv-home .rvh-categories { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 17px; }
+.rv-home .rvh-category { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--home-line); border-radius: 12px; overflow: hidden; background: #fff; transition: transform .28s var(--home-ease), box-shadow .28s; }
+.rv-home .rvh-category-art { position: relative; display: grid; place-items: center; background: #e4e9dc; aspect-ratio: 1.25; padding: 22%; overflow: hidden; }
+.rv-home .rvh-category:nth-child(4n+2) .rvh-category-art { background: #eee2d5; }
+.rv-home .rvh-category:nth-child(4n+3) .rvh-category-art { background: #e0e7e6; }
+.rv-home .rvh-category:nth-child(4n+4) .rvh-category-art { background: #eae6d9; }
+.rv-home .rvh-category-art > span { position: absolute; top: 12px; left: 13px; font-size: 10px; color: var(--home-green); font-weight: 700; }
+.rv-home .rvh-category-art img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s var(--home-ease); }
+.rv-home .rvh-category-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px; flex: 1; }
+.rv-home .rvh-category-name h3 { font-size: clamp(17px,1.8vw,23px); overflow-wrap: anywhere; }
+.rv-home .rvh-category-name > span { display: grid; place-items: center; width: 33px; height: 33px; flex: none; color: var(--home-green); background: #eaf2ed; border-radius: 50%; transition: background .25s,color .25s; }
+
+/* 05 — Produits : le PHP products() reste utilisé. Règles adaptées aux classes historiques. */
+.rv-home .rvh-product-list :is(.grid,.product-grid,.products-grid,.catalogue-grid) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin: 0; }
+.rv-home .rvh-product-list :is(.product,.product-card) { min-width: 0; margin: 0; padding: 0 0 18px; background: #fff; border: 1px solid var(--home-line); border-radius: 12px; box-shadow: none; overflow: hidden; transition: transform .28s var(--home-ease),box-shadow .28s; }
+.rv-home .rvh-product-list :is(.product,.product-card) img { width: 100%; aspect-ratio: 4/5; height: auto; max-height: none; object-fit: contain; background: #eae8df; border-radius: 0; transition: transform .45s var(--home-ease); }
+.rv-home .rvh-product-list :is(.product,.product-card) h3 { font: 500 18px/1.35 var(--home-serif); margin: 15px 15px 9px; overflow-wrap: anywhere; }
+.rv-home .rvh-product-list :is(.product,.product-card) p { margin: 8px 15px 0; font-size: 14px; color: var(--home-green); }
+.rv-home .rvh-product-list :is(.product,.product-card) .tag { margin: 5px 15px; background: #eaf2ed; color: var(--home-green); font-size: 10px; border-radius: 20px; }
+.rv-home .rvh-product-list :is(.product,.product-card) del { font-size: 12px; color: var(--home-muted); }
+.rv-home .rvh-product-list :is(.product,.product-card) > :is(form,.button,button) { margin: 12px 15px 0; max-width: calc(100% - 30px); }
+.rv-home .rvh-empty { padding: 40px 20px; border: 1px dashed #aab9aa; border-radius: 12px; text-align: center; background: #fff; color: var(--home-muted); }
+.rv-home .rvh-empty i { font-size: 26px; color: var(--home-green); margin-bottom: 10px; }
+.rv-home .rvh-empty h3 { font-size: 24px; color: var(--home-ink); margin-bottom: 10px; }
+
+/* 06 — Atelier : composition asymétrique et fond vert forêt. */
+.rv-home .rvh-impact { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); border-radius: 17px; overflow: hidden; background: var(--home-ink); color: #fff; }
+.rv-home .rvh-impact-art { position: relative; min-height: 330px; background: #dce5d6; display: grid; place-items: center; padding: 65px 22%; }
+.rv-home .rvh-impact-art img { width: 100%; max-height: 250px; object-fit: contain; }
+.rv-home .rvh-impact-art > .rvh-kicker { position: absolute; top: 25px; left: 25px; }
+.rv-home .rvh-art-note { position: absolute; bottom: 20px; left: 25px; color: var(--home-green); font-size: 10px; letter-spacing: .13em; }
+.rv-home .rvh-impact-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(27px,5vw,68px); background: linear-gradient(135deg,#24382e,#34644d); }
+.rv-home .rvh-impact h2 { color: #f5f2eb; }
+.rv-home .rvh-impact h2 em { font-weight: 400; color: #e4c5a5; }
+.rv-home .rvh-impact p { color: #e2e8de; max-width: 50ch; }
+.rv-home .rvh-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 23px 0; }
+.rv-home .rvh-pills span { padding: 6px 12px; border: 1px solid #ffffff50; border-radius: 30px; font-size: 12px; }
+
+/* 07 — Cycle et services : cartes claires, sobres et faciles à parcourir. */
+.rv-home .rvh-steps, .rv-home .rvh-services { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.rv-home .rvh-steps article { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px; background: #fff; border: 1px solid var(--home-line); border-radius: 12px; }
+.rv-home .rvh-step-index { position: absolute; top: 19px; right: 24px; font: italic 35px/1 var(--home-serif); color: #a7b5a7; }
+.rv-home .rvh-steps article > i { display: grid; place-items: center; width: 49px; height: 49px; background: #eaf2ed; color: var(--home-green); border-radius: 12px; font-size: 21px; margin-bottom: 22px; }
+.rv-home .rvh-steps h3, .rv-home .rvh-services h3 { font-size: 23px; margin-bottom: 10px; }
+.rv-home .rvh-steps p, .rv-home .rvh-services p { color: var(--home-muted); font-size: 14px; }
+.rv-home .rvh-steps a { margin-top: auto; }
+.rv-home .rvh-steps p { margin-bottom: 22px; }
+.rv-home .rvh-services > a { display: flex; align-items: center; gap: 14px; min-width: 0; background: #eaf0e7; border: 1px solid var(--home-line); border-radius: 12px; padding: 23px 18px; transition: background .25s,transform .25s; }
+.rv-home .rvh-services h3 { font-size: 19px; margin-bottom: 5px; }
+.rv-home .rvh-services > a > div { min-width: 0; flex: 1; }
+.rv-home .rvh-services > a > span { color: var(--home-green); flex: none; }
+
+/* 08 — Dernier appel à l'action, proche du bandeau de la maquette Mon compte. */
+.rv-home .rvh-community { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(38px,6vw,78px) 24px; background: var(--home-ink); color: #f5f2eb; border-radius: 17px; margin-bottom: 25px; }
+.rv-home .rvh-community > i { color: #dce5d6; font-size: 26px; margin-bottom: 20px; }
+.rv-home .rvh-community p { max-width: 54ch; color: #dce5d6; margin-bottom: 24px; }
+.rv-home .rvh-community-link { margin-top: 15px; color: #dce5d6; font-size: 13px; }
+
+/* 09 — Animations et responsive. Aucune animation n'est nécessaire pour lire la page. */
+@keyframes rvh-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rvh-main-card { from { opacity: 0; transform: translateY(16px) rotate(-8deg); } to { opacity: 1; transform: rotate(-5deg); } }
+@keyframes rvh-small-card { from { opacity: 0; transform: translateY(16px) rotate(10deg); } to { opacity: 1; transform: rotate(7deg); } }
+@media (prefers-reduced-motion:no-preference) {
+    .rv-home .rvh-hero-copy > * { animation: rvh-arrive .6s var(--home-ease) backwards; }
+    .rv-home .rvh-hero-copy h1 { animation-delay: .08s; }
+    .rv-home .rvh-hero-copy p { animation-delay: .15s; }
+    .rv-home .rvh-actions { animation-delay: .22s; }
+}
+@media (hover:hover) and (pointer:fine) {
+    .rv-home .rvh-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 20px #0002; }
+    .rv-home .rvh-btn:hover span, .rv-home .rvh-text-link:hover span { transform: translate(3px,-2px); }
+    .rv-home .rvh-btn-light:hover { background: #dce5d6; }
+    .rv-home .rvh-btn-green:hover { background: #24382e; }
+    .rv-home .rvh-btn-outline:hover { background: #ffffff15; }
+    .rv-home .rvh-category:hover, .rv-home .rvh-product-list :is(.product,.product-card):hover { transform: translateY(-4px); box-shadow: 0 12px 28px #24382e18; }
+    .rv-home .rvh-category:hover img { transform: scale(1.09); }
+    .rv-home .rvh-category:hover .rvh-category-name > span { background: var(--home-green); color: white; }
+    .rv-home .rvh-services > a:hover { background: #dce5d6; transform: translateY(-3px); }
+    .rv-home .rvh-community-link:hover { text-decoration: underline; }
+}
+.rv-home :is(a,button):focus-visible { outline: 3px solid #ad654b; outline-offset: 4px; }
+@media (max-width: 1050px) {
+    .rv-home .rvh-hero-copy { padding: 36px; }
+    .rv-home .rvh-values { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 0; }
+    .rv-home .rvh-values > div:nth-child(even) { border-right: 0; }
+    .rv-home .rvh-product-list :is(.grid,.product-grid,.products-grid,.catalogue-grid) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .rv-home .rvh-services { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .rv-home .rvh-hero, .rv-home .rvh-impact { grid-template-columns: minmax(0,1fr); min-height: 0; }
+    .rv-home .rvh-hero-copy { padding: 34px 25px 25px; }
+    .rv-home .rvh-hero h1 { font-size: clamp(39px,8.5vw,60px); }
+    .rv-home .rvh-desktop-break { display: none; }
+    .rv-home .rvh-impact-art { min-height: 250px; padding: 55px 30%; }
+    .rv-home .rvh-product-list :is(.grid,.product-grid,.products-grid,.catalogue-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .rv-home .rvh-categories { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .rv-home .rvh-steps { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 480px) {
+    .rv-home .rvh-hero, .rv-home .rvh-impact, .rv-home .rvh-community { border-radius: 12px; }
+    .rv-home .rvh-actions { width: 100%; display: grid; grid-template-columns: 1fr; margin: 22px 0 24px; }
+    .rv-home .rvh-values { padding: 15px 5px; }
+    .rv-home .rvh-values > div { flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 10px; }
+    .rv-home .rvh-values strong { font-size: 12px; }
+    .rv-home .rvh-category-name { padding: 11px; gap: 6px; }
+    .rv-home .rvh-category-name h3 { font-size: 17px; }
+    .rv-home .rvh-category-name > span { width: 26px; height: 26px; }
+    .rv-home .rvh-product-list :is(.product,.product-card) h3 { font-size: 16px; margin: 11px 10px 6px; }
+    .rv-home .rvh-product-list :is(.product,.product-card) p { margin: 7px 10px; }
+    .rv-home .rvh-product-list :is(.product,.product-card) .tag { margin: 5px 10px; }
+    .rv-home .rvh-heading { gap: 14px; }
+}
+@media (max-width: 350px) {
+    .rv-home .rvh-categories, .rv-home .rvh-product-list :is(.grid,.product-grid,.products-grid,.catalogue-grid) { grid-template-columns: 1fr; }
+    .rv-home .rvh-hero-copy { padding: 26px 18px; }
+    .rv-home .rvh-hero h1 { font-size: 36px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .rv-home *, .rv-home *::before, .rv-home *::after { animation: none !important; transition: none !important; }
 }
 
+/* Sur téléphone, préserver l'espace réservé à la légende du collage. */
+@media (max-width: 760px) {
+}
 
-.home-impact h2{color:var(--paper)}.home-hero img{object-fit:contain}.home-services article{min-width:0}
+/* 09 — Ajustements finaux : marges et couleurs alignées sur la maquette. */
+body:has(.rv-home) { background:#f5f2eb; }
+body:has(.rv-home) > main { width:100%; max-width:1440px; padding:clamp(24px,4.2vw,60px) 5% clamp(40px,6vw,85px); }
+.rv-home .rvh-kicker { letter-spacing:.15em; }
+.rv-home .rvh-heading h2,.rv-home .rvh-impact h2,.rv-home .rvh-community h2 { font-size:clamp(30px,3.4vw,46px); }
+.rv-home .rvh-category-art { background:#f2f0e9; }
+.rv-home .rvh-category:nth-child(n) .rvh-category-art { background:#f2f0e9; }
+.rv-home .rvh-community { background:#24382e; }
+@media (hover:hover) and (pointer:fine) {
+    .rv-home .rvh-btn-secondary:hover { background:#e8f0ea; }
+    .rv-home .rvh-hero-visual:hover img { transform:scale(1.035); }
+}
+@media (max-width:760px) {
+    body:has(.rv-home) > main { padding:24px 4% 42px; }
+    .rv-home .rvh-hero { grid-template-columns:1fr; min-height:0; }
+    .rv-home .rvh-brand { align-items:center; text-align:center; gap:18px; padding:26px 22px; }
+    .rv-home .rvh-brand-logo { width:124px; height:62px; }
+    .rv-home .rvh-brand-logo img { width:90px; height:52px; }
+    .rv-home .rvh-brand-logo span { font-size:23px; }
+    .rv-home .rvh-brand h2 { font-size:clamp(28px,6.6vw,40px); margin:12px 0 10px; }
+    .rv-home .rvh-brand-story > p { font-size:13px; margin-inline:auto; }
+    .rv-home .rvh-brand-benefits,.rv-home .rvh-brand-foot { display:none; }
+    .rv-home .rvh-hero-copy { padding:26px 20px; }
+    .rv-home .rvh-hero h1 { font-size:clamp(34px,8vw,50px); margin:14px 0 12px; }
+    .rv-home .rvh-hero-copy > p { font-size:14px; }
+    .rv-home .rvh-hero-visual img { height:180px; }
+    .rv-home .rvh-actions { margin:20px 0; }
+}
+
+/* Icônes vectorielles locales, indépendantes du CDN. */
+.rv-home .rvh-icon { display:inline-grid; place-items:center; font-style:normal; }
+.rv-home .rvh-icon svg { width:1em; height:1em; display:block; }
+
+/* V4 : mise en avant éditoriale indépendante du catalogue. */
+.rv-home .rvh-editorial-selection { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr); align-items:center; gap:clamp(20px,4vw,48px); padding:clamp(20px,4vw,44px); border:1px solid #dce5d6; border-radius:14px; background:#fff; }
+.rv-home .rvh-editorial-selection > img { display:block; width:100%; height:230px; object-fit:contain; padding:24px; border-radius:10px; background:#e4e9dc; }
+.rv-home .rvh-editorial-selection h3 { font:400 clamp(25px,3vw,40px)/1.2 var(--home-serif); margin:12px 0; }
+.rv-home .rvh-editorial-selection p { margin:0 0 24px; color:#647269; }
+@media(max-width:680px) { .rv-home .rvh-editorial-selection { grid-template-columns:1fr; } .rv-home .rvh-editorial-selection > img { height:180px; } }

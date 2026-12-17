@@ -1,0 +1,947 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap');
+    
+/* Identité Revogue : styles limités au tableau de bord. */
+.ra-dashboard {
+    --forest:#23372d;
+    --green:#315e4d;
+    --cream:#f5f2eb;
+    --line:#dfe5df;
+    --muted:#65766c;
+    display:grid;
+    grid-template-columns:245px minmax(0,1fr);
+    gap:28px;
+    width:94%;
+    max-width:1600px;
+    margin:40px auto 80px;
+    font-family:'DM Sans',Arial,sans-serif;
+    color:var(--forest);
+    align-items:start
+}
+
+
+.ra-dashboard * {
+    box-sizing:border-box
+}
+
+.ra-dashboard a {
+    text-decoration:none
+}
+
+.ra-sidebar {
+    position:sticky;
+    top:24px;
+    max-height:calc(100vh - 48px);
+    overflow:auto;
+    background:linear-gradient(145deg,#20362b,#315e4d);
+    color:white;
+    border-radius:22px;
+    padding:26px 18px
+}
+
+.ra-brand {
+    font:40px 'Playfair Display',Georgia,serif;
+    color:white!important;
+    display:block;
+    padding:0 12px
+}
+
+.ra-brand span {
+    color:#ad654b
+}
+
+.ra-kicker {
+    font-size:10px;
+    letter-spacing:2px;
+    color:#dce8da;
+    padding:0 12px;
+    margin:12px 0 25px
+}
+
+.ra-sidebar nav {
+    display:grid;
+    gap:5px;
+    border-top:1px solid #ffffff25;
+    padding-top:18px
+}
+
+.ra-sidebar nav a {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#fff;
+    padding:13px 12px;
+    border-radius:9px;
+    font-size:14px
+}
+
+.ra-sidebar nav a:hover,.ra-sidebar nav a:focus-visible {
+    background:#ffffff20
+}
+
+.ra-profile {
+    display:grid;
+    gap:7px;
+    border-top:1px solid #ffffff25;
+    margin-top:24px;
+    padding:20px 12px 0;
+    overflow-wrap:anywhere
+}
+
+.ra-profile small,.ra-profile a {
+    color:#dce8da;
+    font-size:12px
+}
+
+.ra-main {
+    min-width:0
+}
+
+.ra-hero {
+    padding:30px 34px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:22px;
+    margin-bottom:22px
+}
+
+.ra-hero small {
+    letter-spacing:2px;
+    font-weight:700;
+    color:var(--green)
+}
+
+.ra-dashboard h1,.ra-dashboard h2 {
+    font-family:'Playfair Display',Georgia,serif;
+    font-weight:400;
+    color:var(--forest)
+}
+
+.ra-dashboard h1 {
+    font-size:clamp(36px,4vw,56px);
+    margin:12px 0
+}
+
+.ra-dashboard h2 {
+    font-size:30px;
+    margin:0 0 12px
+}
+
+.ra-dashboard p {
+    line-height:1.65;
+    overflow-wrap:anywhere
+}
+
+.ra-hero p,.ra-main section>p {
+    color:var(--muted)
+}
+
+
+/* Indicateurs calculés par PHP. */
+.ra-stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:30px
+}
+
+.ra-stats a {
+    display:grid;
+    gap:12px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px;
+    color:var(--forest);
+    transition:transform .2s,box-shadow .2s
+}
+
+.ra-stats a:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 24px #23372d12
+}
+
+.ra-stats strong {
+    font-size:38px;
+    line-height:1
+}
+
+.ra-stats small {
+    font-weight:600;
+    color:var(--muted)
+}
+
+.ra-stats span {
+    font-size:12px;
+    color:var(--green)
+}
+
+
+/* Sections et cartes existantes. */
+.ra-main>section:not(.ra-hero) {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:28px;
+    margin:0 0 24px;
+    scroll-margin-top:100px;
+    box-shadow:0 8px 30px #23372d08
+}
+
+.ra-dashboard .grille.deux {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    align-items:start
+}
+
+.ra-dashboard .carte {
+    background:#faf9f5;
+    border:1px solid var(--line);
+    border-radius:14px;
+    min-width:0;
+    overflow:hidden;
+    box-shadow:none
+}
+
+.ra-dashboard .interieur {
+    padding:20px
+}
+
+.ra-dashboard h3 {
+    font-size:18px;
+    color:var(--forest);
+    margin:12px 0
+}
+
+.ra-dashboard .ligne,.ra-dashboard .actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.ra-dashboard .ligne {
+    justify-content:space-between
+}
+
+.ra-dashboard details {
+    margin:0 0 12px
+}
+
+.ra-dashboard summary {
+    cursor:pointer;
+    font-weight:700;
+    color:var(--green);
+    padding:4px 0
+}
+
+.ra-dashboard details[open] summary {
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line)
+}
+
+.ra-dashboard article img {
+    max-width:100%;
+    height:auto
+}
+
+.ra-dashboard .vide {
+    padding:20px;
+    background:var(--cream);
+    border-radius:12px;
+    text-align:center
+}
+
+
+/* Formulaires : les helpers PHP restent inchangés. */
+.ra-dashboard form {
+    display:grid;
+    gap:12px;
+    margin:16px 0 0;
+    padding:0;
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    min-width:0
+}
+
+.ra-dashboard label {
+    display:block;
+    font-size:13px;
+    font-weight:600
+}
+
+.ra-dashboard input:not([type=checkbox]):not([type=hidden]),.ra-dashboard textarea,.ra-dashboard select {
+    display:block;
+    width:100%;
+    min-width:0;
+    padding:12px;
+    margin-top:7px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#e7eefb;
+    color:var(--forest);
+    font:inherit
+}
+
+.ra-dashboard textarea {
+    min-height:90px;
+    resize:vertical
+}
+
+.ra-dashboard .check {
+    display:flex;
+    align-items:center;
+    gap:8px
+}
+
+.ra-dashboard input[type=checkbox] {
+    accent-color:var(--green);
+    width:17px;
+    height:17px
+}
+
+.ra-dashboard button,.ra-dashboard .btn {
+    border:1px solid var(--green);
+    border-radius:9px;
+    background:var(--green);
+    color:white;
+    padding:12px 16px;
+    font:600 13px 'DM Sans',Arial,sans-serif;
+    cursor:pointer;
+    white-space:normal
+}
+
+.ra-dashboard button.secondaire,.ra-dashboard .btn.secondaire {
+    background:white;
+    color:var(--green)
+}
+
+.ra-dashboard button:hover {
+    filter:brightness(.93)
+}
+
+.ra-dashboard :focus-visible {
+    outline:2px solid #ad654b;
+    outline-offset:3px
+}
+
+
+/* Tablettes et mobiles. */
+@media(max-width:1150px) {
+    .ra-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.ra-dashboard {
+    grid-template-columns:210px minmax(0,1fr);
+    gap:18px
+}
+
+.ra-dashboard .grille.deux {
+    grid-template-columns:1fr
+}
+
+
+}
+
+
+@media(max-width:760px) {
+    .ra-dashboard {
+    grid-template-columns:1fr;
+    margin:20px auto 50px
+}
+
+.ra-sidebar {
+    position:static;
+    max-height:none
+}
+
+.ra-sidebar nav {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.ra-main>section:not(.ra-hero),.ra-hero {
+    padding:20px
+}
+
+.ra-dashboard h2 {
+    font-size:25px
+}
+
+.ra-stats a {
+    padding:15px
+}
+
+.ra-dashboard input:not([type=checkbox]):not([type=hidden]),.ra-dashboard select,.ra-dashboard textarea {
+    font-size:16px
+}
+
+
+}
+
+
+@media(prefers-reduced-motion:reduce) {
+    .ra-dashboard * {
+    transition:none!important
+}
+
+
+}
+
+
+
+/* Gestion des utilisateurs : filtres et tableau compact */
+.ra-users .ru-tabs {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    margin:24px 0
+}
+
+
+.ra-users .ru-tab {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:20px;
+    background:#f5f2eb;
+    border:1px solid #dfe5df;
+    border-radius:14px;
+    color:#315e4d;
+    text-decoration:none;
+    overflow-wrap:anywhere
+}
+
+
+.ra-users .ru-tab strong {
+    font-size:30px
+}
+
+.ra-users .ru-active {
+    background:#23372d;
+    color:white
+}
+
+
+.ra-users .ru-filters {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:12px;
+    align-items:end;
+    margin:20px 0
+}
+
+
+.ra-users .ru-filters label {
+    min-width:0
+}
+
+.ra-users .ru-filters input,.ra-users .ru-filters select {
+    width:100%;
+    min-width:0
+}
+
+
+.ra-users .ru-table-wrap {
+    overflow-x:auto
+}
+
+.ra-users .ru-table {
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+    font-size:14px
+}
+
+
+.ra-users .ru-table th,.ra-users .ru-table td {
+    padding:14px 10px;
+    border-bottom:1px solid #dfe5df;
+    vertical-align:middle
+}
+
+.ra-users .ru-table th {
+    background:#f5f2eb;
+    color:#315e4d
+}
+
+.ra-users .ru-table small {
+    display:block;
+    color:#65756b;
+    overflow-wrap:anywhere
+}
+
+.ra-users .ru-table form {
+    margin:0;
+    padding:0;
+    background:none;
+    border:0;
+    box-shadow:none
+}
+
+.ra-users .ru-table button {
+    width:auto;
+    white-space:nowrap;
+    font-size:13px;
+    padding:9px 12px
+}
+
+.ra-users .ru-status {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    white-space:nowrap
+}
+
+.ra-users .ru-on {
+    background:#e7f0eb;
+    color:#315e4d
+}
+
+.ra-users .ru-off {
+    background:#f2e7e1;
+    color:#854c38
+}
+
+.ra-users .ru-pages {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin-top:24px;
+    flex-wrap:wrap
+}
+
+.ra-users .ru-count {
+    color:#65756b
+}
+
+
+@media(max-width:700px) {
+    .ra-users .ru-filters {
+    grid-template-columns:1fr
+}
+
+.ra-users .ru-tabs {
+    gap:6px
+}
+
+.ra-users .ru-tab {
+    padding:10px;
+    font-size:12px
+}
+
+.ra-users .ru-table {
+    min-width:560px
+}
+
+
+}
+
+
+
+.ru-actions a,.ru-panel a {
+    display:inline-block;
+    padding:8px 12px;
+    color:#315e4d;
+    border:1px solid #dfe5df;
+    border-radius:8px;
+    margin:4px;
+    text-decoration:none
+}
+
+.ru-actions .ru-danger {
+    color:#a03939
+}
+
+.ru-panel {
+    background:white;
+    border:1px solid #dfe5df;
+    border-radius:18px;
+    padding:clamp(16px,3vw,36px);
+    margin-top:24px
+}
+
+.ru-panel h2 {
+    font-family:Georgia,serif;
+    color:#23372d
+}
+
+.ru-panel input:not([type=checkbox]) {
+    background:#e7eefb;
+    border:1px solid #dfe5df;
+    border-radius:10px;
+    padding:14px;
+    width:100%
+}
+
+.ru-actions form {
+    margin:4px 0
+}
+
+.ru-panel p {
+    overflow-wrap:anywhere
+}
+
+
+/* ==========================================================
+   REVOGUE — FINITIONS PREMIUM
+   01. Structure et identité
+   ========================================================== */
+.ra-dashboard {
+    --forest: #20362b;
+    --green: #315e4d;
+    --cream: #f5f2eb;
+    --line: #e0e6df;
+    --muted: #596c61;
+    --shadow: 0 12px 36px rgba(32,54,43,.07);
+    gap: 24px;
+    line-height: 1.55;
+}
+.ra-dashboard .ra-sidebar { padding: 32px 18px; box-shadow: var(--shadow); }
+.ra-dashboard .ra-sidebar nav a { min-height: 46px; transition: background .2s; }
+.ra-dashboard .ra-hero { background: linear-gradient(120deg,#fff,#f5f2eb); padding: clamp(24px,4vw,48px); }
+.ra-dashboard .ra-stats a { border-radius: 18px; box-shadow: var(--shadow); }
+.ra-dashboard .ra-main > section:not(.ra-hero) { padding: clamp(18px,3vw,34px); }
+.ra-dashboard .carte { background: #fff; }
+/* 02. Catégories et création professionnelle */
+.ra-dashboard .ra-users > details { background: #f5f2eb; padding: 20px; }
+.ra-dashboard .ra-users .ru-tabs { gap: 14px; margin: 28px 0; }
+.ra-dashboard .ra-users .ru-tab {
+    position: relative;
+    min-height: 116px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px #20362b08;
+    transition: transform .2s, background .2s;
+}
+.ra-dashboard .ra-users .ru-tab strong { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ra-dashboard .ra-users .ru-tab:hover { transform: translateY(-2px); border-color: #315e4d; }
+.ra-dashboard .ra-users .ru-active { background: linear-gradient(135deg,#20362b,#315e4d); color: #fff; }
+/* 03. Recherche et filtres */
+.ra-dashboard .ra-users .ru-filters {
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);
+    padding: 20px;
+    background: #f5f2eb;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    gap: 14px;
+}
+.ra-dashboard .ru-filters input[type=search], .ra-dashboard .ru-filters select { background: #fff; min-height: 46px; }
+.ra-dashboard .ru-filters > button { justify-self: start; min-height: 42px; }
+.ra-dashboard .ru-filters > a { align-self: center; color: var(--green); font-size: 13px; font-weight: 600; }
+.ra-dashboard .ru-count { font-size: 13px; font-weight: 600; margin: 22px 0 12px; }
+/* 04. Tableau et actions */
+.ra-dashboard .ru-table-wrap { border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+.ra-dashboard .ru-table { min-width: 650px; margin: 0; background: #fff; }
+.ra-dashboard .ru-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; background: #f0f3ee; }
+.ra-dashboard .ru-table th, .ra-dashboard .ru-table td { padding: 17px 14px; }
+.ra-dashboard .ru-table tbody tr:last-child td { border-bottom: 0; }
+.ra-dashboard .ru-table tbody tr:hover { background: #fafbf8; }
+.ra-dashboard .ru-table td:first-child { min-width: 155px; overflow-wrap: anywhere; }
+.ra-dashboard .ru-table td:first-child strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.ra-dashboard .ru-table .ru-actions { min-width: 210px; }
+.ra-dashboard .ru-actions a, .ra-dashboard .ru-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 11px; margin: 3px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #f5f2eb; color: #315e4d; border: 1px solid #e0e6df; transition: background .2s; }
+.ra-dashboard .ru-actions form { display: inline-block; margin: 0; }
+.ra-dashboard .ru-actions a:first-child { background: #315e4d; color: white; border-color: #315e4d; }
+.ra-dashboard .ru-actions a.ru-danger { background: #fff0ee; color: #9c3434; border-color: #efd6d2; }
+.ra-dashboard .ru-actions a:hover, .ra-dashboard .ru-actions button:hover { filter: brightness(.94); }
+.ra-dashboard .ru-status { font-size: 12px; font-weight: 700; }
+.ra-dashboard .ru-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+/* 05. Pagination */
+.ra-dashboard .ru-pages { padding: 16px 0 0; font-size: 13px; color: var(--muted); }
+.ra-dashboard .ru-pages a { border: 1px solid var(--line); padding: 9px 14px; border-radius: 9px; color: var(--green); background: white; }
+/* 06. Profil, modification et confirmation */
+.ra-dashboard .ru-panel { border-radius: 20px; box-shadow: var(--shadow); border-top: 5px solid var(--green); padding: clamp(20px,4vw,36px); }
+.ra-dashboard .ru-panel h2 { font-family: 'Playfair Display',Georgia,serif; font-size: clamp(25px,3vw,36px); margin: 18px 0; }
+.ra-dashboard .ru-panel h3 { margin-top: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.ra-dashboard .ru-panel p { color: var(--muted); }
+.ra-dashboard .ru-panel form { max-width: 680px; gap: 18px; }
+.ra-dashboard .ru-panel input:not([type=checkbox]):not([type=hidden]) { min-height: 50px; }
+.ra-dashboard .ru-panel a { margin: 10px 0; font-size: 13px; font-weight: 600; }
+.ra-dashboard .ru-panel:has(input[name=confirmation]) { border-top-color: #a03939; }
+.ra-dashboard .ru-panel:has(input[name=confirmation]) button { background: #a03939; border-color: #a03939; }
+.ra-dashboard .ru-panel input[type=checkbox] { vertical-align: middle; margin-right: 8px; }
+/* 07. Responsive et accessibilité */
+@media (max-width: 1050px) {
+    .ra-dashboard .ra-users .ru-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ra-dashboard .ru-filters label:has(input[type=search]) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    .ra-dashboard .ra-users .ru-tabs { gap: 8px; }
+    .ra-dashboard .ra-users .ru-tab { min-height: 88px; padding: 12px 8px; font-size: 11px; }
+    .ra-dashboard .ra-users .ru-tab strong { font-size: 26px; }
+    .ra-dashboard .ra-users .ru-filters { grid-template-columns: 1fr; padding: 14px; }
+    .ra-dashboard .ru-table th, .ra-dashboard .ru-table td { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ra-dashboard *, .ra-dashboard *::before { transition: none !important; }
+    .ra-dashboard .ru-tab:hover, .ra-dashboard .ra-stats a:hover { transform: none; }
+}
+/* ==================================================
+   REVOGUE — MODIFICATION DES UTILISATEURS
+================================================== */
+
+/* 01. Conteneur principal */
+
+.ru-edit-panel {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e1e6df;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(35, 55, 45, 0.06);
+}
+
+.ru-edit-panel h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 500;
+    color: #23372d;
+    margin: 15px 0;
+}
+
+/* 02. Sections du formulaire */
+
+.ru-edit-section {
+    position: relative;
+    margin: 30px 0;
+    padding: 28px;
+    background: #f8f7f3;
+    border: 1px solid #e4e7df;
+    border-radius: 18px;
+}
+
+.ru-section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #e7f0eb;
+    color: #315e4d;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ru-edit-section h3 {
+    margin: 15px 0 8px;
+    color: #23372d;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.ru-edit-section p {
+    color: #69776e;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* 03. Organisation des champs */
+
+.ru-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.ru-edit-panel label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #23372d;
+}
+
+.ru-edit-panel input:not([type="checkbox"]):not([type="hidden"]) {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #dce3db;
+    border-radius: 12px;
+    color: #23372d;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.ru-edit-panel input:focus {
+    outline: none;
+    border-color: #315e4d;
+    box-shadow: 0 0 0 4px rgba(49, 94, 77, 0.08);
+}
+
+.ru-field small {
+    display: block;
+    margin-top: 8px;
+    color: #758078;
+    font-size: 12px;
+}
+
+/* 04. Visibilité du mot de passe */
+
+.ru-password-visibility {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ru-password-visibility input {
+    width: 17px;
+    height: 17px;
+    accent-color: #315e4d;
+    cursor: pointer;
+}
+
+.ru-password-visibility label {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* 05. Message de sécurité */
+
+.ru-security-notice {
+    margin-top: 24px;
+    padding: 20px;
+    background: #e7f0eb;
+    border-left: 4px solid #315e4d;
+    border-radius: 10px;
+}
+
+.ru-security-notice strong {
+    color: #315e4d;
+    font-size: 14px;
+}
+
+.ru-security-notice p {
+    margin: 8px 0 0;
+    color: #456655;
+    font-size: 13px;
+}
+
+/* 06. Boutons */
+
+.ru-edit-panel button[type="submit"] {
+    width: 100%;
+    min-height: 52px;
+    padding: 15px 24px;
+    background: #315e4d;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.ru-edit-panel button[type="submit"]:hover {
+    background: #23372d;
+    transform: translateY(-2px);
+}
+
+.ru-cancel {
+    display: block;
+    padding: 16px;
+    margin-top: 12px;
+    text-align: center;
+    color: #69776e;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.ru-cancel:hover {
+    color: #23372d;
+    text-decoration: underline;
+}
+
+/* 07. Responsive */
+
+@media (max-width: 768px) {
+
+    .ru-edit-panel {
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 16px;
+    }
+
+    .ru-edit-section {
+        padding: 20px;
+    }
+
+    .ru-edit-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ru-edit-panel * {
+        transition: none;
+    }
+}
+/* REVOGUE - Suppression des utilisateurs */
+
+.ra-users .ru-delete-info {
+    padding: 22px;
+    background: #f5f2eb;
+    border: 1px solid #deded2;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.ra-users .ru-delete-warning {
+    background: #fff1f0;
+    border: 1px solid #e8b8b8;
+    border-left: 4px solid #b43b3b;
+    border-radius: 10px;
+    padding: 22px;
+    color: #842626;
+    margin-bottom: 25px;
+}
+
+.ra-users .ru-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    cursor: pointer;
+}
+
+.ra-users .ru-confirmation input {
+    width: 18px;
+    height: 18px;
+    accent-color: #b43b3b;
+}
+
+.ra-users .ru-delete-button {
+    background: #a83232;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.ra-users .ru-delete-button:hover {
+    background: #842626;
+}
+
+.ra-users .ru-cancel {
+    display: inline-block;
+    margin-top: 20px;
+    color: #315e4d;
+    font-weight: 600;
+    text-decoration: none;
+}

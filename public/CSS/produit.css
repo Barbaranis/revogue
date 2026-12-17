@@ -1,6 +1,397 @@
-/* Fiche article : image, détails et achat */
-.product-detail,.product-page { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
-.product-detail img,.product-page img,main > .hero:not(.home-hero) img { width:100%; max-height:520px; object-fit:contain; animation:none; border-radius:12px; }
-.product-detail h1,.product-page h1,main > .hero:not(.home-hero) h1 { font-size:clamp(28px,4vw,48px); }
-.product-detail .button,.product-page .button { margin-top:16px; }
-@media(max-width:720px){.product-detail,.product-page{grid-template-columns:1fr;gap:20px}}
+/* =========================================================
+   REVOGUE — PAGE DETAIL PRODUIT
+   Identite : creme, foret et terre cuite
+   ========================================================= */
+
+   .hero.produit-detail {
+    --rv-ink: #24382e;
+    --rv-paper: #f8f5ee;
+    --rv-green: #365a45;
+    --rv-sage: #dce5d6;
+    --rv-clay: #ad654b;
+    --rv-line: #deded2;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 65px;
+
+    width: calc(100% - 48px);
+    max-width: 1250px;
+    margin: 55px auto;
+    padding: 45px;
+
+    background: var(--rv-paper);
+    border: 1px solid var(--rv-line);
+    border-radius: 22px;
+
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--rv-ink);
+}
+
+
+/* =========================================================
+   1. IMAGE DU PRODUIT
+   ========================================================= */
+
+.produit-detail > img {
+    display: block;
+
+    width: 100%;
+    height: 620px;
+    min-width: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #eae6dc;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px rgba(36, 56, 46, 0.08);
+
+    transition: filter 0.3s ease;
+}
+
+.produit-detail > img:hover {
+    filter: brightness(1.03);
+}
+
+
+/* =========================================================
+   2. INFORMATIONS DU PRODUIT
+   ========================================================= */
+
+.produit-detail > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 25px 0;
+}
+
+
+/* =========================================================
+   3. ETAT DU PRODUIT
+   ========================================================= */
+
+.produit-detail .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 16px;
+    margin-bottom: 22px;
+
+    background: #ede3d9;
+    color: var(--rv-clay);
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.produit-detail .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--rv-clay);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   4. NOM DU PRODUIT
+   ========================================================= */
+
+.produit-detail h1 {
+    margin: 0 0 20px;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 4vw, 58px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+
+    color: var(--rv-ink);
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   5. PRIX
+   ========================================================= */
+
+.produit-detail h2 {
+    width: 100%;
+    margin: 0 0 25px;
+    padding-bottom: 25px;
+
+    color: var(--rv-green);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 31px;
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--rv-line);
+}
+
+
+/* =========================================================
+   6. DESCRIPTION
+   ========================================================= */
+
+.produit-detail > div > p {
+    margin: 0 0 25px;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: #62695f;
+}
+
+
+/* =========================================================
+   7. STOCK DISPONIBLE
+   ========================================================= */
+
+.produit-detail > div > p:last-of-type {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: fit-content;
+    padding: 10px 16px;
+    margin-bottom: 30px;
+
+    background: var(--rv-sage);
+    color: var(--rv-green);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   8. FORMULAIRE D'AJOUT AU PANIER
+   ========================================================= */
+
+.produit-detail form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.produit-detail label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    color: var(--rv-ink);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   9. CHAMP QUANTITE
+   ========================================================= */
+
+.produit-detail input[type="number"] {
+    width: 115px;
+    height: 48px;
+    padding: 10px 15px;
+
+    background: #fffdf8;
+    color: var(--rv-ink);
+
+    border: 1px solid var(--rv-line);
+    border-radius: 7px;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.produit-detail input[type="number"]:focus {
+    border-color: var(--rv-green);
+    box-shadow: 0 0 0 3px rgba(54, 90, 69, 0.12);
+}
+
+
+/* =========================================================
+   10. BOUTONS
+   ========================================================= */
+
+.produit-detail button,
+.produit-detail input[type="submit"],
+.produit-detail a.btn {
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 25px;
+
+    background: var(--rv-green);
+    color: #ffffff;
+
+    border: 1px solid var(--rv-green);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.produit-detail button:hover,
+.produit-detail input[type="submit"]:hover,
+.produit-detail a.btn:hover {
+    background: #24382e;
+    border-color: #24382e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(36, 56, 46, 0.18);
+}
+
+.produit-detail button:active,
+.produit-detail a.btn:active {
+    transform: translateY(0);
+}
+
+.produit-detail button:focus-visible,
+.produit-detail a.btn:focus-visible,
+.produit-detail input[type="submit"]:focus-visible {
+    outline: 3px solid var(--rv-clay);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   11. TABLETTES
+   ========================================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .hero.produit-detail {
+        gap: 35px;
+        padding: 30px;
+        margin: 35px auto;
+    }
+
+    .produit-detail > img {
+        height: 500px;
+    }
+
+    .produit-detail > div {
+        padding: 10px 0;
+    }
+
+    .produit-detail h1 {
+        font-size: 38px;
+    }
+}
+
+
+/* =========================================================
+   12. TELEPHONES
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    .hero.produit-detail {
+        grid-template-columns: 1fr;
+        gap: 25px;
+
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 18px;
+
+        border-radius: 14px;
+    }
+
+    .produit-detail > img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        border-radius: 10px;
+    }
+
+    .produit-detail > div {
+        padding: 5px;
+    }
+
+    .produit-detail h1 {
+        font-size: 36px;
+        letter-spacing: -0.5px;
+    }
+
+    .produit-detail h2 {
+        font-size: 26px;
+    }
+
+    .produit-detail .eyebrow {
+        font-size: 10px;
+        margin-bottom: 15px;
+    }
+
+    .produit-detail > div > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .produit-detail button,
+    .produit-detail a.btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITE DES ANIMATIONS
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .produit-detail *,
+    .produit-detail *::before,
+    .produit-detail *::after {
+        transition: none;
+    }
+}

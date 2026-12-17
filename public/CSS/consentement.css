@@ -1,0 +1,567 @@
+/* =====================================================
+   REVOGUE | BANDEAU DE CONSENTEMENT AUX COOKIES
+   Identité visuelle : vert forêt, crème et blanc
+===================================================== */
+
+
+/* =====================================================
+   01. CONTENEUR PRINCIPAL
+===================================================== */
+
+section#rv-cookie-banner {
+
+    position: fixed !important;
+
+    /* Position du bandeau sur ordinateur */
+    bottom: 35px !important;
+    right: 450px !important;
+    top: auto !important;
+    left: auto !important;
+
+    z-index: 999999 !important;
+
+    /* Dimensions */
+    width: 390px !important;
+    max-width: calc(100vw - 90px);
+    max-height: 85vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 24px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+
+    /* Identité visuelle */
+    background: #ffffff !important;
+    border: 1px solid #dce5d6;
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(35, 55, 45, 0.16),
+        0 4px 12px rgba(35, 55, 45, 0.05);
+
+    font-family: "DM Sans", sans-serif;
+    color: #23372d;
+    text-align: left;
+
+    animation: rvCookieAppear 0.45s ease-out;
+}
+
+
+/* =====================================================
+   02. GESTION DES ÉLÉMENTS MASQUÉS
+===================================================== */
+
+#rv-cookie-banner[hidden],
+#rv-cookie-banner [hidden],
+#rv-cookie-settings[hidden] {
+    display: none !important;
+}
+
+#rv-cookie-banner *,
+#rv-cookie-banner *::before,
+#rv-cookie-banner *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   03. EN-TÊTE DU BANDEAU
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-header {
+
+    display: flex !important;
+    align-items: center;
+
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+#rv-cookie-banner .rv-cookie-header > div:last-child {
+    min-width: 0;
+}
+
+
+/* =====================================================
+   04. ICÔNE COOKIE
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-icon {
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px !important;
+    height: 46px !important;
+
+    min-width: 46px;
+    flex-shrink: 0;
+
+    background: #e7f0eb;
+    color: #315e4d;
+
+    border-radius: 50%;
+}
+
+#rv-cookie-banner .rv-cookie-icon svg {
+
+    display: block !important;
+
+    width: 25px !important;
+    height: 25px !important;
+
+    max-width: 25px !important;
+    max-height: 25px !important;
+}
+
+
+/* =====================================================
+   05. TITRES ET TYPOGRAPHIE
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-eyebrow {
+
+    display: block;
+
+    font-size: 9px !important;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+    line-height: 1.5;
+
+    color: #315e4d;
+}
+
+#rv-cookie-banner h2 {
+
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 22px !important;
+    line-height: 1.3;
+    font-weight: 500;
+
+    margin: 5px 0 0 !important;
+
+    color: #23372d;
+}
+
+
+/* =====================================================
+   06. TEXTE DE PRÉSENTATION
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-description {
+
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+
+    color: #65766c;
+
+    margin: 0 0 19px !important;
+}
+
+
+/* =====================================================
+   07. BOUTONS ACCEPTER ET REFUSER
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-actions {
+
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 10px;
+}
+
+#rv-cookie-banner .rv-cookie-btn {
+
+    display: block;
+
+    width: 100% !important;
+
+    padding: 13px 10px !important;
+    margin: 0 !important;
+
+    background: #315e4d;
+    color: #ffffff;
+
+    border: 1px solid #315e4d;
+    border-radius: 10px;
+
+    font-size: 12px !important;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#rv-cookie-banner .rv-cookie-btn:hover {
+
+    background: #23372d;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(35, 55, 45, 0.15);
+}
+
+#rv-cookie-banner .rv-cookie-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   08. BOUTON PERSONNALISER
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-customize {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    margin: 10px 0 0 !important;
+    padding: 13px !important;
+
+    background: #f5f2eb !important;
+    color: #315e4d !important;
+
+    border: 1px solid #dce5d6;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 12px !important;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#rv-cookie-banner .rv-cookie-customize:hover {
+
+    background: #e7f0eb !important;
+    border-color: #315e4d;
+}
+
+
+/* =====================================================
+   09. PRÉFÉRENCES PERSONNALISÉES
+===================================================== */
+
+#rv-cookie-preferences {
+
+    margin-bottom: 16px;
+
+    animation: rvCookieAppear 0.25s ease;
+}
+
+#rv-cookie-banner .rv-cookie-option {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 13px;
+    margin-bottom: 10px;
+
+    background: #f8f7f3;
+
+    border: 1px solid #dce5d6;
+    border-radius: 11px;
+
+    transition: border-color 0.2s ease;
+}
+
+#rv-cookie-banner .rv-cookie-option:hover {
+    border-color: #9eb5a5;
+}
+
+#rv-cookie-banner .rv-cookie-option strong {
+
+    display: block;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #23372d;
+}
+
+#rv-cookie-banner .rv-cookie-option small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: #65766c;
+}
+
+
+/* =====================================================
+   10. CASES À COCHER
+===================================================== */
+
+#rv-cookie-banner input[type="checkbox"] {
+
+    width: 18px !important;
+    height: 18px !important;
+
+    min-width: 18px;
+
+    flex-shrink: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    accent-color: #315e4d;
+
+    cursor: pointer;
+}
+
+#rv-cookie-banner input[type="checkbox"]:disabled {
+
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   11. LIENS JURIDIQUES
+===================================================== */
+
+#rv-cookie-banner .rv-cookie-links {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+    font-size: 10px !important;
+    line-height: 1.6;
+
+    color: #65766c;
+}
+
+#rv-cookie-banner .rv-cookie-links a {
+
+    color: #315e4d;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    transition: color 0.2s ease;
+}
+
+#rv-cookie-banner .rv-cookie-links a:hover {
+    color: #23372d;
+}
+
+
+/* =====================================================
+   12. BOUTON PERMANENT DE GESTION DES COOKIES
+===================================================== */
+
+#rv-cookie-settings {
+
+    position: fixed;
+
+    bottom: 25px;
+    left: 30px;
+
+    z-index: 99999;
+
+    padding: 11px 18px;
+
+    background: #23372d;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(35, 55, 45, 0.15);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+#rv-cookie-settings:hover {
+
+    background: #315e4d;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   13. ACCESSIBILITÉ CLAVIER
+===================================================== */
+
+#rv-cookie-banner button:focus-visible,
+#rv-cookie-banner a:focus-visible,
+#rv-cookie-banner input:focus-visible,
+#rv-cookie-settings:focus-visible {
+
+    outline: 3px solid #ad654b;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   14. ANIMATION D'APPARITION
+===================================================== */
+
+@keyframes rvCookieAppear {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+}
+
+
+/* =====================================================
+   15. RESPONSIVE TABLETTE
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    section#rv-cookie-banner {
+
+        bottom: 25px !important;
+        right: 30px !important;
+
+        width: 380px !important;
+
+        max-width: calc(100vw - 60px);
+
+    }
+}
+
+
+/* =====================================================
+   16. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    section#rv-cookie-banner {
+
+        bottom: 15px !important;
+
+        right: 15px !important;
+        left: 15px !important;
+
+        width: auto !important;
+        max-width: none;
+
+        max-height: 85vh;
+
+        padding: 20px !important;
+
+        border-radius: 18px;
+
+    }
+
+    #rv-cookie-banner h2 {
+
+        font-size: 20px !important;
+
+    }
+
+    #rv-cookie-banner .rv-cookie-description {
+
+        font-size: 12px !important;
+
+    }
+
+    #rv-cookie-banner .rv-cookie-header {
+
+        gap: 10px;
+
+    }
+
+    #rv-cookie-banner .rv-cookie-icon {
+
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px;
+
+    }
+
+    #rv-cookie-settings {
+
+        bottom: 15px;
+        left: 15px;
+
+        font-size: 10px;
+
+    }
+}
+
+
+/* =====================================================
+   17. TRÈS PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 350px) {
+
+    #rv-cookie-banner .rv-cookie-actions {
+
+        grid-template-columns: 1fr;
+
+    }
+}
+
+
+/* =====================================================
+   18. RÉDUCTION DES ANIMATIONS
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #rv-cookie-banner,
+    #rv-cookie-preferences,
+    #rv-cookie-banner *,
+    #rv-cookie-settings {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+}

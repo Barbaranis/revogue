@@ -1,0 +1,1 @@
+<section class="carte interieur etroit"><h1>Nous contacter.</h1><p>Un problème de commande ou de don ? Votre message sera transmis à l'administration.</p><?php form('contact');input('nom','Nom','text',$u['nom']??'');input('email','Email','email',$u['email']??'');textarea('contenu','Message');bouton('Envoyer');?></section>

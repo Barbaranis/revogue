@@ -4,3 +4,37 @@
 @media(max-width:720px){.hero,.checkout{grid-template-columns:1fr}.revogue-header #menu{display:inline-flex}.revogue-header nav{display:none}.revogue-header nav.open{display:flex;flex-direction:column;align-items:center}.header-actions button,.header-actions a{padding:7px}.header-container .logo{font-size:34px}.filters{flex-direction:column;align-items:stretch}#header-search{flex-wrap:wrap}.home-impact{grid-template-columns:1fr}.line{gap:12px}h1{font-size:clamp(30px,8vw,48px);letter-spacing:-1px}}
 @media(max-width:480px){.header-container .logo{font-size:30px}.header-actions{gap:2px}.panel{padding:14px}.footer-container{grid-template-columns:1fr}th,td{padding:8px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* =========================================================
+   REVOGUE | FINITIONS VISUELLES
+   Les structures et classes existantes restent inchangées.
+========================================================= */
+/* Dernière feuille chargée : sécurise les petites largeurs. */
+:where(.grid,.checkout,.account-layout,.account-grid,.designer-grid,.designer-stats,.catalogue-layout,.dons-form-layout,.magasins-grid) > * { min-width: 0; }
+:where(.table-wrap,.admin-table) { max-width: 100%; overflow-x: auto; }
+@media (max-width:850px) {
+    html { scroll-padding-top: 125px; }
+    main { padding-inline: clamp(14px,4vw,34px); }
+}
+@media (max-width:600px) {
+    main { padding-block: 22px 36px; }
+    :where(.panel,.account-card,.designer-stat,.don-history) { overflow-wrap: anywhere; }
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) { font-size: 16px; max-width: 100%; }
+    .auth-page .auth-input input,.don-form :is(input,select,textarea),.designer-field :is(input,select,textarea),.catalogue-filters :is(input,select),.magasins-filters :is(input,select) { font-size: 16px; }
+    .footer-bottom { align-items: flex-start; }
+}
+@media (hover:none) {
+    .product:hover,.account-card:hover,.designer-don-card:hover,.designer-reserved-card:hover,.designer-creation-card:hover,.magasin-card:hover,.don-choice:hover { transform: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+/* REVOGUE | Ajustements fidèles aux maquettes du 7 décembre */
+/* Les feuilles par page contrôlent leurs propres colonnes et espacements. */
+@media (max-width:600px) {
+    main { padding:28px 4% 25px; }
+    .auth-page .auth-input input { font-size:16px; }
+    .auth-page .auth-breadcrumb { flex-direction:column; }
+}

@@ -1,84 +1,775 @@
-/* REVOGUE | Base commune et charte graphique */
-/* Identité visuelle : crème, forêt, terre cuite. */
-:root{--ink:#24382e;--paper:#f8f5ee;--green:#365a45;--sage:#dce5d6;--clay:#ad654b;--line:#deded2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline}
-button,input,select{font:inherit}
-button,.button{display:inline-block;background:var(--green);color:white;border:0;border-radius:4px;padding:13px 22px;cursor:pointer;transition:transform .2s,background .2s}
-button:hover,.button:hover{background:#243d30;transform:translateY(-2px)}
-:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-.secondary{background:#79513e}
-.top{text-align:center;background:var(--ink);color:white;font-size:10px;letter-spacing:2px;padding:9px}
-header.revogue-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:#f8f5eef5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.logo{font:bold 42px/1 "Playfair Display",Georgia,serif;letter-spacing:-3px}
-.logo span{color:var(--clay)}
-nav{display:flex;gap:25px;font-size:14px}
-#menu{display:none}
-main{max-width:1280px;margin:auto;padding:45px 5%;min-height:75vh}
-h1,h2,h3{line-height:1.15}
-h1{font:normal clamp(40px,6vw,82px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-2px;margin:20px 0 30px}
-h2{font:normal 30px "Playfair Display",Georgia,serif}
-h3{font-size:18px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:var(--sage);padding:clamp(25px,5vw,70px);border-radius:8px;overflow:hidden}
-.hero img{width:100%;max-height:420px;object-fit:contain;animation:float 6s ease-in-out infinite}
-.eyebrow,.tag{font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.tag{background:var(--sage);padding:5px 10px;border-radius:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px}
-.product,.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:22px;margin-bottom:18px}
-.product{transition:transform .25s,box-shadow .25s}
-.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #24382e15}
-.product img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1eee5;border-radius:4px}
-.product h3{margin:12px 0}
-.narrow{max-width:520px;margin:auto}
-form{display:flex;flex-direction:column;gap:12px;margin:12px 0}
-label{display:block;font-size:14px;font-weight:600}
-input,select{display:block;width:100%;border:1px solid #b9c3b9;background:#fff;border-radius:4px;padding:11px;color:var(--ink)}
-input[type=checkbox]{display:inline;width:auto}
-.filters,.line{display:flex;align-items:center;gap:16px}
-.filters>*{flex:1}
-.line{flex-wrap:wrap}
-.line img{width:100px;height:100px;object-fit:contain}
-.line form{margin-left:auto}
-.checkout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
-.summary{position:sticky;top:100px}
-.notice,.alert{padding:16px;margin-bottom:20px;border-radius:4px;background:var(--sage)}
-.alert{background:#f7d9d2;color:#772b20}
-.stats strong{font:40px "Playfair Display",Georgia,serif}
-footer{background:var(--ink);color:white;padding:45px 5%}
-details summary{cursor:pointer;font-weight:bold}
-.reveal{animation:appear .5s both}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}
-to{opacity:1;transform:translateY(0)}
+/* =========================================================
+   REVOGUE — Base commune V3 (base-foret-v3)
+   Ce fichier définit les fondations. Les feuilles par page
+   restent responsables de leurs propres mises en page.
+   ========================================================= */
+:root {
+    /* Couleurs officielles et alias pour les anciens CSS. */
+    --ink:#24382e; --paper:#f5f2eb; --green:#34644d;
+    --sage:#dce5d6; --clay:#ad654b; --line:#dce5d6;
+    --vert-fonce:var(--ink); --vert-clair:var(--sage);
+    --creme:var(--paper); --terracotta:var(--clay); --blanc:#fff;
+    --texte:#252525; --gris:#666; --bordure:var(--line);
+    --color-text:var(--ink); --color-primary:var(--green);
+    --color-background:var(--paper);
+    --police-titre:'Playfair Display',Georgia,serif;
+    --police-texte:'DM Sans',Arial,sans-serif;
+    --radius:12px; --transition:.25s ease;
+    --ombre:0 12px 30px #24382e15;
+    --rv-surface:#fff; --rv-radius:12px;
+    --rv-shadow:0 4px 16px #24382e09,0 14px 36px #24382e08;
+    --rv-shadow-hover:0 10px 24px #24382e10,0 22px 48px #24382e12;
+    --rv-ease:cubic-bezier(.22,.61,.36,1);
+    --rv-soft-gradient:linear-gradient(120deg,#dce5d6,#eaf2ed);
+    --rv-dark-gradient:linear-gradient(145deg,#24382e,#34644d);
 }
-@keyframes float{50%{transform:translateY(-8px)}
+/* 1. Normalisation : :where() garde une spécificité faible,
+   pour que les styles particuliers puissent prendre la main. */
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-padding-top:24px; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:16px/1.65 var(--police-texte); }
+:where(img) { display:block; max-width:100%; height:auto; }
+:where(a) { color:inherit; text-decoration:none; }
+:where(p,li) { overflow-wrap:break-word; }
+::selection { background:var(--sage); color:var(--ink); }
+[hidden] { display:none!important; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+/* Lien clavier : invisible à l'écran sauf lorsqu'il reçoit le focus. */
+.skip-link { position:fixed; z-index:9999; top:8px; left:12px; transform:translateY(-160%); padding:10px 15px; background:var(--ink); color:#fff; border-radius:6px; }
+.skip-link:focus { transform:none; }
+/* 2. Cadre du contenu : une largeur commune, pas de grille imposée. */
+body > main { width:100%; max-width:1440px; min-width:0; margin:0 auto; padding:clamp(28px,4vw,54px) 5% clamp(40px,6vw,80px); flex:1 0 auto; }
+body > footer { flex-shrink:0; }
+:where(h1,h2,h3) { line-height:1.15; }
+:where(h1) { font:400 clamp(36px,4.6vw,64px)/1.08 var(--police-titre); letter-spacing:-.035em; margin:0 0 24px; }
+:where(h2) { font:400 clamp(25px,3vw,40px)/1.2 var(--police-titre); margin:0 0 16px; }
+:where(h3) { font-size:18px; }
+/* 3. Boutons et formulaires : pas de style sur toutes les navigations.
+   Les boutons d'icônes du header possèdent leurs propres règles. */
+:where(button,input,select,textarea) { font:inherit; }
+:where(button,.button) { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:var(--green); color:#fff; border:1px solid transparent; border-radius:8px; padding:12px 20px; cursor:pointer; touch-action:manipulation; transition:background .22s,color .22s,box-shadow .22s,transform .22s var(--rv-ease); }
+:where(button,.button):hover { background:#24382e; text-decoration:none; }
+:where(button:disabled,.button[aria-disabled=true]) { opacity:.55; cursor:not-allowed; transform:none; box-shadow:none; }
+:where(.button.secondary,button.secondary) { background:transparent; color:var(--green); border-color:var(--green); }
+:where(.button.secondary,button.secondary):hover { background:var(--sage); color:var(--ink); }
+:where(form) { display:flex; flex-direction:column; gap:12px; margin:12px 0; min-width:0; }
+:where(label) { display:block; font-size:14px; font-weight:600; }
+:where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { display:block; width:100%; min-width:0; max-width:100%; border:1px solid #c5cdc3; border-radius:8px; padding:11px 12px; background:#fff; color:var(--ink); transition:border-color .2s,box-shadow .2s; }
+:where(input,select,textarea) { accent-color:var(--green); }
+:where(input[type=checkbox],input[type=radio]) { display:inline-block; width:auto; }
+:where(input,select,textarea):focus { border-color:var(--green); box-shadow:0 0 0 3px #34644d15; }
+:where(textarea) { min-height:110px; resize:vertical; }
+:where(input[type=file])::file-selector-button { border:0; border-radius:6px; background:var(--sage); color:var(--ink); padding:8px 12px; margin-inline-end:10px; cursor:pointer; }
+/* 4. Composants communs utilisés par les pages historiques. */
+:where(.hero) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:35px; align-items:center; background:var(--sage); padding:clamp(25px,5vw,70px); border-radius:14px; overflow:hidden; }
+:where(.hero img) { width:100%; max-height:420px; object-fit:contain; }
+:where(.eyebrow,.tag) { font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+:where(.tag) { display:inline-block; background:var(--sage); padding:5px 10px; border-radius:20px; font-weight:600; }
+:where(.grid) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:22px; }
+:where(.grid,.checkout) > * { min-width:0; }
+:where(.product,.panel) { min-width:0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:18px; box-shadow:var(--rv-shadow); }
+:where(.product) { transition:transform .25s,box-shadow .25s; }
+:where(.product img) { width:100%; aspect-ratio:4/5; object-fit:contain; background:#f1eee5; border-radius:6px; }
+:where(.product h3) { margin:12px 0; }
+:where(.panel h2) { margin-top:0; }
+:where(.panel p) { overflow-wrap:anywhere; }
+:where(.narrow) { max-width:520px; margin:auto; }
+:where(.filters,.line) { display:flex; align-items:center; gap:16px; }
+:where(.filters)>* { flex:1; min-width:0; }
+:where(.line) { flex-wrap:wrap; }
+:where(.line img) { width:100px; height:100px; object-fit:contain; }
+:where(.line form) { margin-left:auto; }
+:where(.checkout) { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; align-items:start; }
+:where(.summary) { position:sticky; top:24px; }
+:where(.notice,.alert) { padding:16px; margin-bottom:20px; border-radius:10px; background:var(--sage); border-inline-start:4px solid var(--green); overflow-wrap:anywhere; }
+:where(.alert) { background:#f7d9d2; color:#772b20; border-inline-start-color:#9c4033; }
+:where(.stats strong) { font:40px var(--police-titre); }
+:where(details summary) { cursor:pointer; font-weight:700; }
+:where(table) { width:100%; border-collapse:collapse; }
+:where(th,td) { text-align:left; padding:12px; border-bottom:1px solid var(--line); }
+:where(th) { background:var(--ink); color:#fff; }
+:where(.table-wrap) { max-width:100%; overflow-x:auto; border-radius:12px; }
+/* 5. Compatibilité avec l'ancien en-tête si encore utilisé.
+   Le nouvel en-tête .rv-header est géré par entete.css. */
+:where(.top) { text-align:center; background:var(--ink); color:#fff; font-size:10px; letter-spacing:.16em; padding:10px 14px; text-transform:uppercase; }
+:where(header.revogue-header) { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; min-height:100px; padding:16px 5%; background:var(--paper); border-bottom:1px solid var(--line); }
+:where(header.revogue-header #navigation) { display:flex; align-items:center; flex-wrap:wrap; gap:22px; font-size:14px; }
+:where(header.revogue-header #menu,header.revogue-header .menu-toggle) { display:none; }
+:where(.logo) { font:700 42px/1 var(--police-titre); letter-spacing:-.065em; }
+:where(.logo span) { color:var(--clay); }
+:where(body>footer) { background:var(--ink); color:#fff; padding:45px 5%; }
+/* 6. Animations réutilisables, uniquement lorsque demandées. */
+.reveal { animation:appear .5s both; }
+@keyframes appear { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+@keyframes float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-8px)} }
+@keyframes rv-enter { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+@keyframes rv-soft-glow { 0%,100% {background-position:0% 50%} 50% {background-position:100% 50%} }
+@keyframes rv-breathe { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-5px)} }
+@media (hover:hover) and (pointer:fine) { :where(.product):hover { transform:translateY(-4px); box-shadow:var(--rv-shadow-hover); } }
+/* 7. Responsive commun : jamais de règle nav {display:none} globale. */
+@media(max-width:800px) { body>main {padding:28px 4% 40px;} :where(.summary) {position:static;} }
+@media(max-width:720px) {
+    :where(.hero,.checkout) {grid-template-columns:1fr;}
+    :where(.filters) {flex-direction:column;align-items:stretch;}
+    :where(header.revogue-header #menu,header.revogue-header .menu-toggle) {display:inline-flex;}
+    :where(header.revogue-header #navigation) {display:none;width:100%;flex-direction:column;align-items:stretch;}
+    :where(header.revogue-header #navigation.open,header.revogue-header #navigation.ouvert) {display:flex;}
 }
-[hidden]{display:none!important}
-@media(max-width:720px){header{flex-wrap:wrap}
-#menu{display:block}
-nav{display:none;width:100%;flex-direction:column;gap:12px}
-nav.open{display:flex}
-.hero,.checkout{grid-template-columns:1fr}
-.filters{flex-direction:column;align-items:stretch}
-.summary{position:static}
-main{padding:25px 4%}
+@media(max-width:600px) { :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {font-size:16px;} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;} }
+
+
+/* =====================================================
+   REVOGUE - PAGE DE CONNEXION
+   Identité : crème, vert forêt et élégance naturelle.
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+
+/* =====================================================
+   1. CONTENEUR GÉNÉRAL
+===================================================== */
+
+.connexion-page {
+    --connexion-vert: #315e4d;
+    --connexion-foret: #23372d;
+    --connexion-creme: #f5f2eb;
+    --connexion-texte: #263a30;
+    --connexion-gris: #758078;
+
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 55px 0 110px;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--connexion-texte);
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+
+.connexion-page * {
+    box-sizing: border-box;
 }
 
 
-:root { --vert-fonce:var(--ink); --vert-clair:var(--sage); --creme:var(--paper); --terracotta:var(--clay); --blanc:#fff; --texte:#252525; --gris:#666; --bordure:var(--line); --radius:12px; --ombre:0 12px 30px #24382e15; --transition:.25s ease; --police-titre:"Playfair Display",Georgia,serif; --police-texte:"DM Sans",Arial,sans-serif; }
-img { max-width:100%; display:block; }
-textarea { font:inherit; width:100%; min-height:110px; resize:vertical; padding:12px; border:1px solid #b9c3b9; border-radius:6px; }
-input[type=radio], input[type=checkbox] { width:auto; display:inline-block; }
-button:disabled { opacity:.55; cursor:not-allowed; transform:none; }
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
-.panel { border-radius:12px; box-shadow:0 4px 18px #24382e09; min-width:0; }
-.panel h2 { margin-top:0; }
-.panel form { min-width:0; }
-.panel p { overflow-wrap:anywhere; }
-table { width:100%; border-collapse:collapse; }
-th,td { text-align:left; padding:12px; border-bottom:1px solid var(--line); }
-th { background:var(--ink); color:white; }
-.table-wrap { overflow-x:auto; }
+/* =====================================================
+   2. FIL D'ARIANE
+===================================================== */
+
+.connexion-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: var(--connexion-gris);
+}
+
+.connexion-breadcrumb a {
+    color: var(--connexion-vert);
+    text-decoration: none;
+}
+
+.connexion-breadcrumb i {
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   3. CARTE PRINCIPALE
+===================================================== */
+
+.connexion-container {
+    display: grid;
+    grid-template-columns: 45% 55%;
+
+    background: #ffffff;
+    border: 1px solid #e1e6df;
+    border-radius: 22px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 50px rgba(35, 55, 45, 0.06);
+}
+
+
+/* =====================================================
+   4. PANNEAU VERT DE PRÉSENTATION
+===================================================== */
+
+.connexion-presentation {
+    display: flex;
+    flex-direction: column;
+
+    padding: 52px;
+
+    background: linear-gradient(
+        145deg,
+        #20362b 0%,
+        #315e4b 100%
+    );
+
+    color: #ffffff;
+}
+
+
+/* Logo sur fond crème */
+
+.connexion-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 220px;
+    height: 115px;
+
+    margin-bottom: 60px;
+
+    background: var(--connexion-creme);
+    border-radius: 15px;
+}
+
+.connexion-logo img {
+    width: 135px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+
+/* Petits titres en majuscules */
+
+.connexion-eyebrow {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.6;
+
+    color: var(--connexion-vert);
+}
+
+.connexion-presentation .connexion-eyebrow {
+    color: #dce8da;
+}
+
+
+/* Grand titre du panneau gauche */
+
+.connexion-presentation h2 {
+    margin: 24px 0 20px;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 3.7vw, 58px);
+    font-weight: 400;
+    line-height: 1.18;
+
+    color: #ffffff;
+}
+
+.connexion-description {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.8;
+    color: #d7e4d8;
+}
+
+
+/* =====================================================
+   5. LES TROIS AVANTAGES
+===================================================== */
+
+.connexion-avantages {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+.connexion-avantage {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.connexion-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #e0ebdc;
+    font-size: 23px;
+}
+
+.connexion-avantage h3 {
+    margin: 0 0 5px;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.connexion-avantage p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d7e4d8;
+}
+
+
+/* Message en bas du panneau vert */
+
+.connexion-engagement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 28px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #dce8da;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   6. PANNEAU BLANC
+===================================================== */
+
+.connexion-contenu {
+    min-width: 0;
+    padding: 52px;
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   7. ONGLETS CONNEXION ET INSCRIPTION
+===================================================== */
+
+.connexion-onglets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+
+    padding: 5px;
+    margin-bottom: 40px;
+
+    background: var(--connexion-creme);
+    border-radius: 13px;
+}
+
+.connexion-onglet {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 17px 10px;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    color: var(--connexion-gris);
+
+    transition: background 0.25s, color 0.25s;
+}
+
+.connexion-onglet.actif {
+    background: #ffffff;
+    color: var(--connexion-vert);
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.connexion-onglet:hover {
+    color: var(--connexion-vert);
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   8. TITRE DU FORMULAIRE
+===================================================== */
+
+.connexion-introduction {
+    margin-bottom: 38px;
+}
+
+.connexion-introduction h1 {
+    margin: 18px 0 12px;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    color: var(--connexion-texte);
+}
+
+.connexion-introduction p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--connexion-gris);
+}
+
+
+/* =====================================================
+   9. FORMULAIRE DE CONNEXION
+===================================================== */
+
+.connexion-formulaire form {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.connexion-champ {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.connexion-champ label {
+    display: block;
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--connexion-texte);
+}
+
+.connexion-champ input {
+    display: block;
+
+    width: 100%;
+    height: 60px;
+
+    padding: 15px 20px 15px 51px;
+
+    border: 1px solid #dfe5e0;
+    border-radius: 10px;
+
+    background: #e8effb;
+    color: #202b25;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.connexion-champ input:focus {
+    outline: none;
+    border-color: var(--connexion-vert);
+
+    box-shadow: 0 0 0 4px rgba(49, 94, 77, 0.1);
+}
+
+.connexion-champ input::placeholder {
+    color: #89938e;
+}
+
+.connexion-champ > i {
+    position: absolute;
+    left: 19px;
+    bottom: 30px;
+
+    transform: translateY(50%);
+
+    color: #75867e;
+    font-size: 17px;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   10. BOUTON DE CONNEXION
+===================================================== */
+
+.connexion-validation {
+    position: relative;
+}
+
+.connexion-validation button,
+.connexion-validation input[type="submit"],
+.connexion-validation .button {
+    display: block;
+
+    width: 100%;
+    min-height: 62px;
+
+    padding: 18px 52px 18px 26px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--connexion-vert);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.25s, box-shadow 0.25s;
+}
+
+.connexion-validation button:hover,
+.connexion-validation input[type="submit"]:hover,
+.connexion-validation .button:hover {
+    background: #234637;
+    transform: none;
+
+    box-shadow: 0 5px 15px rgba(35, 70, 55, 0.15);
+}
+
+.connexion-validation > i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+
+    transform: translateY(-50%);
+
+    color: #ffffff;
+    font-size: 17px;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   11. CRÉATION DE COMPTE
+===================================================== */
+
+.connexion-inscription {
+    margin-top: 28px;
+    padding-top: 28px;
+
+    border-top: 1px solid #e8ebe6;
+
+    text-align: center;
+}
+
+.connexion-inscription p {
+    margin: 0;
+
+    font-size: 14px;
+    color: var(--connexion-gris);
+}
+
+.connexion-inscription a {
+    margin-left: 5px;
+
+    color: var(--connexion-vert);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.connexion-inscription a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   12. PROTECTION DES DONNÉES
+===================================================== */
+
+.connexion-confidentialite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 17px 14px;
+
+    background: #e8f0eb;
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+
+    color: #527366;
+}
+
+.connexion-confidentialite i {
+    font-size: 20px;
+    color: var(--connexion-vert);
+}
+
+.connexion-confidentialite:hover {
+    background: #dce9e0;
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   13. RETOUR VERS LA BOUTIQUE
+===================================================== */
+
+.connexion-retour {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 28px;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    color: var(--connexion-gris);
+}
+
+.connexion-retour:hover {
+    color: var(--connexion-vert);
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   14. RESPONSIVE - TABLETTES
+===================================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .connexion-presentation,
+    .connexion-contenu {
+        padding: 35px;
+    }
+
+    .connexion-logo {
+        width: 190px;
+        height: 100px;
+        margin-bottom: 40px;
+    }
+
+    .connexion-avantage {
+        gap: 12px;
+    }
+
+    .connexion-avantage p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================================
+   15. RESPONSIVE - TÉLÉPHONES
+===================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .connexion-page {
+        width: 92%;
+        padding: 25px 0 60px;
+    }
+
+    .connexion-container {
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+    }
+
+    .connexion-presentation {
+        padding: 30px;
+    }
+
+    .connexion-logo {
+        width: 150px;
+        height: 80px;
+        margin-bottom: 25px;
+    }
+
+    .connexion-logo img {
+        width: 105px;
+    }
+
+    .connexion-presentation h2 {
+        font-size: 36px;
+    }
+
+    .connexion-description {
+        font-size: 14px;
+    }
+
+    .connexion-avantages {
+        display: none;
+    }
+
+    .connexion-engagement {
+        margin-top: 25px;
+        padding-top: 20px;
+    }
+
+    .connexion-contenu {
+        padding: 30px 24px;
+    }
+
+    .connexion-onglets {
+        margin-bottom: 30px;
+    }
+
+    .connexion-introduction h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .connexion-introduction p {
+        font-size: 14px;
+    }
+
+    .connexion-inscription a {
+        display: block;
+        margin: 7px 0 0;
+    }
+
+    .connexion-confidentialite {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================================
+   16. ACCESSIBILITÉ
+===================================================== */
+
+.connexion-page a:focus-visible,
+.connexion-page button:focus-visible {
+    outline: 3px solid #ad654b;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .connexion-page * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

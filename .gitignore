@@ -1,15 +1,33 @@
-/BDD/connexion.local.php
-*.log
 # Configuration confidentielle
+/config/local.php
+/config/mail.php
 .env
-BDD/connexion.php
-BDD/premier_admin.php
+.env.*
+!.env.example
 
-# Fichiers de sauvegarde
+# Données privées
+/stockage/*
+!/stockage/.gitkeep
+!/stockage/photos/
+/stockage/photos/*
+!/stockage/photos/.gitkeep
+
+# Sauvegardes
+/sauvegardes/
 *.backup.php
 *.bak
+*.zip
+
+# Dépendances Composer
+/vendor/
+
+# Fichiers de test locaux
+/test_connexion.php
 
 # Fichiers temporaires
 *.log
+*.lnk
+
+# Fichiers système
 .DS_Store
 Thumbs.db

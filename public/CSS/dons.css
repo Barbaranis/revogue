@@ -1,4 +1,128 @@
-/* Formulaire et suivi des dons */
-.don-form,.don-card { background:white; padding:24px; border:1px solid var(--line); border-radius:12px; }
-.don-form label { display:grid; gap:6px; }
-.don-card .tag { margin-bottom:10px; }
+/* REVOGUE — Faire un don / dons-foret-v2
+   Toutes les règles sont limitées à cette page pour éviter les conflits CSS. */
+.rv-dons {
+    --d-ink:#24382e; --d-green:#34644d; --d-paper:#f5f2eb;
+    --d-sage:#e9efe6; --d-line:#dce5d6; --d-clay:#ad654b;
+    --d-muted:#53645a; --d-title:'Playfair Display',Georgia,serif;
+    font-family:'DM Sans',Arial,sans-serif; color:var(--d-ink); min-width:0;
+}
+.rv-dons * { box-sizing:border-box; }
+.rv-dons :where(h1,h2,h3,p) { margin:0; overflow-wrap:break-word; }
+.rv-dons h1,.rv-dons h2,.rv-dons h3 { font-family:var(--d-title); font-weight:400; line-height:1.16; }
+.rv-dons h2 { font-size:clamp(27px,3vw,39px); letter-spacing:-.025em; }
+.rv-dons h3 { font-size:23px; }
+.rv-dons p { line-height:1.7; }
+.rv-dons a { text-decoration:none; }
+.rv-dons .rvd-kicker { display:block; font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--d-green); margin-bottom:12px; }
+.rv-dons .rvd-crumb { display:flex; flex-wrap:wrap; align-items:center; gap:9px; font-size:12px; color:var(--d-muted); margin:0 0 24px; }
+.rv-dons .rvd-crumb a:hover { text-decoration:underline; }
+/* 1. Bannière : composition éditoriale en vert et crème. */
+.rv-dons .rvd-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(22px,4vw,55px); align-items:center; background:linear-gradient(135deg,#24382e,#365e48); color:#fff; border-radius:18px; padding:clamp(25px,4.6vw,65px); overflow:hidden; }
+.rv-dons .rvd-hero-copy { min-width:0; animation:rvd-enter .55s ease both; }
+.rv-dons .rvd-hero .rvd-kicker,.rv-dons .rvd-community .rvd-kicker { color:#dce5d6; }
+.rv-dons .rvd-hero h1 { font-size:clamp(40px,5.1vw,73px); letter-spacing:-.042em; color:#fff; margin:0 0 20px; }
+.rv-dons .rvd-hero h1 em { font-weight:400; color:#e0c3a8; }
+.rv-dons .rvd-hero p { color:#edf1e9; max-width:550px; font-size:15px; }
+.rv-dons .rvd-actions { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 20px; }
+.rv-dons .rvd-btn { display:inline-flex; align-items:center; justify-content:center; gap:14px; padding:13px 18px; min-height:46px; border:1px solid transparent; border-radius:8px; background:var(--d-green); color:#fff; font:600 13px/1.35 'DM Sans',Arial,sans-serif; text-align:center; transition:background .22s,transform .22s; }
+.rv-dons .rvd-btn:hover { background:#24382e; color:#fff; transform:translateY(-2px); }
+.rv-dons .rvd-btn.rvd-light { background:#f8f5ee; color:var(--d-ink); }
+.rv-dons .rvd-btn.rvd-light:hover { background:#dce5d6; }
+.rv-dons .rvd-btn.rvd-outline { background:transparent; color:#fff; border-color:#a6baaa; }
+.rv-dons .rvd-btn.rvd-outline:hover { background:#ffffff19; }
+.rv-dons .rvd-signature { color:#dce5d6; font-size:11px; letter-spacing:.04em; }
+.rv-dons .rvd-art { background:#f5f2eb; border-radius:12px; padding:clamp(14px,2vw,24px); color:var(--d-green); min-width:0; animation:rvd-enter .7s ease both; }
+.rv-dons .rvd-art svg { width:100%; height:auto; display:block; margin:12px auto; }
+.rv-dons .rvd-art-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:9px; font-weight:700; letter-spacing:.075em; }
+/* 2. Statistiques et étapes du parcours. */
+.rv-dons .rvd-stats,.rv-dons .rvd-process { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.rv-dons .rvd-stats article { display:flex; align-items:center; gap:15px; min-width:0; background:#fff; border:1px solid var(--d-line); border-radius:12px; padding:20px; }
+.rv-dons .rvd-stat-icon { flex:0 0 42px; height:42px; display:grid; place-items:center; background:var(--d-sage); border-radius:50%; font-size:12px; font-weight:700; color:var(--d-green); }
+.rv-dons .rvd-stats strong { display:block; font:400 32px/1.1 var(--d-title); color:var(--d-green); }
+.rv-dons .rvd-stats article div span { color:var(--d-muted); font-size:12px; }
+.rv-dons .rvd-process { margin:24px 0 44px; gap:0; border-top:1px solid #d5dfd3; border-bottom:1px solid #d5dfd3; }
+.rv-dons .rvd-process article { padding:22px; min-width:0; border-right:1px solid #d5dfd3; }
+.rv-dons .rvd-process article:first-child { padding-left:0; }
+.rv-dons .rvd-process article:last-child { border-right:0; }
+.rv-dons .rvd-process article>span { font-size:10px; letter-spacing:.12em; font-weight:700; color:var(--d-green); }
+.rv-dons .rvd-process h3 { font-size:22px; margin:7px 0; }
+.rv-dons .rvd-process p { font-size:13px; color:var(--d-muted); }
+/* 3. Formulaire et suivi : deux colonnes sur ordinateur, une sur mobile. */
+.rv-dons .rvd-layout { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:clamp(20px,3vw,38px); align-items:start; }
+.rv-dons .rvd-form-card,.rv-dons .rvd-history { min-width:0; scroll-margin-top:135px; }
+.rv-dons .rvd-form-card { background:#fff; border:1px solid var(--d-line); border-radius:15px; padding:clamp(20px,3vw,36px); box-shadow:0 10px 30px #24382e09; }
+.rv-dons .rvd-muted { color:var(--d-muted); margin:10px 0 22px; font-size:14px; }
+.rv-dons .rvd-note,.rv-dons .rvd-error { background:var(--d-sage); border:1px solid #d6e0d3; border-left:3px solid var(--d-green); border-radius:8px; padding:14px 16px; font-size:13px; color:var(--d-ink); margin:16px 0; }
+.rv-dons .rvd-note p { margin-top:5px; }
+.rv-dons .rvd-error { background:#f8e6e1; border-color:#e4bfb5; border-left-color:#9c4033; color:#792d25; }
+/* Les helpers PHP peuvent produire un label enveloppant le champ ou un label séparé. */
+.rv-dons .rvd-fields form { display:flex; flex-direction:column; gap:15px; margin:22px 0; min-width:0; }
+.rv-dons .rvd-fields label { display:block; font-weight:600; font-size:13px; color:var(--d-ink); }
+.rv-dons .rvd-fields label input,.rv-dons .rvd-fields label textarea,.rv-dons .rvd-fields label select { margin-top:7px; }
+.rv-dons .rvd-fields input:not([type=hidden]),.rv-dons .rvd-fields textarea,.rv-dons .rvd-fields select { width:100%; min-width:0; max-width:100%; background:#fbfaf7; border:1px solid #cbd6cc; color:var(--d-ink); border-radius:8px; padding:12px; font:inherit; font-size:14px; }
+.rv-dons .rvd-fields textarea { min-height:110px; resize:vertical; }
+.rv-dons .rvd-fields :is(input,textarea,select):focus { border-color:var(--d-green); box-shadow:0 0 0 3px #34644d16; }
+.rv-dons .rvd-fields button,.rv-dons .rvd-fields input[type=submit] { background:var(--d-green); color:#fff; width:100%; border:1px solid var(--d-green); border-radius:8px; padding:14px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+.rv-dons .rvd-fields button:hover { background:var(--d-ink); }
+.rv-dons .rvd-textlink { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--d-green); margin-top:12px; }
+.rv-dons .rvd-textlink:hover { text-decoration:underline; }
+/* 4. Historique des dons : chaque carte possède sa référence et son statut. */
+.rv-dons .rvd-heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:5px 0 20px; }
+.rv-dons .rvd-count { background:var(--d-sage); color:var(--d-green); border-radius:30px; padding:6px 12px; font-size:12px; font-weight:600; }
+.rv-dons .rvd-don-list { display:grid; gap:16px; }
+.rv-dons .rvd-don-card,.rv-dons .rvd-empty { min-width:0; background:#fff; border:1px solid var(--d-line); border-radius:14px; padding:clamp(18px,2.4vw,28px); box-shadow:0 5px 18px #24382e07; }
+.rv-dons .rvd-don-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px; margin-bottom:15px; }
+.rv-dons .rvd-don-top small { color:var(--d-muted); font-size:11px; font-weight:700; letter-spacing:.12em; }
+.rv-dons .rvd-status .badge { display:inline-block; padding:6px 11px; border-radius:30px; font-size:12px; line-height:1.4; font-weight:600; }
+.rv-dons .rvd-status .badge:not([class*=' ']) { background:var(--d-sage); color:var(--d-green); }
+.rv-dons .rvd-description { font-size:14px; color:var(--d-muted); margin:10px 0 15px; overflow-wrap:anywhere; }
+.rv-dons .rvd-details { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:17px; }
+.rv-dons .rvd-details span { padding:5px 10px; background:#f4f2eb; border-radius:6px; color:var(--d-ink); font-size:12px; overflow-wrap:anywhere; }
+.rv-dons .rvd-location { display:flex; gap:11px; border-top:1px solid var(--d-line); padding-top:15px; font-size:13px; }
+.rv-dons .rvd-location svg { width:21px; height:21px; flex:none; color:var(--d-green); }
+.rv-dons .rvd-location p { color:var(--d-muted); margin-top:4px; overflow-wrap:anywhere; }
+.rv-dons .rvd-deposit { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:17px; padding:12px 14px; background:var(--d-sage); border-radius:8px; font-size:12px; }
+.rv-dons .rvd-deposit strong { font-size:18px; color:var(--d-green); }
+.rv-dons .rvd-cancel form { margin:12px 0 0; display:flex; align-items:flex-end; }
+.rv-dons .rvd-cancel button { background:transparent; color:#864c39; border:1px solid #d4ae9e; border-radius:7px; font-size:12px; padding:9px 13px; cursor:pointer; }
+.rv-dons .rvd-cancel button:hover { background:#f8e9e3; }
+.rv-dons .rvd-empty { text-align:center; padding:40px 22px; }
+.rv-dons .rvd-empty-icon { display:grid; place-items:center; width:58px; height:58px; background:var(--d-sage); border-radius:50%; margin:0 auto 17px; font-size:31px; color:var(--d-green); }
+.rv-dons .rvd-empty p { font-size:14px; color:var(--d-muted); margin:12px auto 20px; max-width:340px; }
+/* 5. Conclusion et micro-animations. */
+.rv-dons .rvd-community { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; margin-top:45px; padding:clamp(25px,4vw,46px); border-radius:15px; background:var(--d-ink); color:#fff; }
+.rv-dons .rvd-community h2 { color:#fff; }
+.rv-dons .rvd-community p { margin-top:12px; color:#dce5d6; max-width:580px; font-size:14px; }
+.rv-dons :is(a,button,input,textarea,select):focus-visible { outline:3px solid var(--d-clay); outline-offset:3px; }
+@keyframes rvd-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@media (hover:hover) { .rv-dons .rvd-don-card { transition:box-shadow .25s,border-color .25s; } .rv-dons .rvd-don-card:hover { border-color:#9bb39f; box-shadow:0 10px 28px #24382e13; } }
+/* 6. Adaptation aux écrans étroits et préférences d'accessibilité. */
+@media (max-width:900px) { .rv-dons .rvd-hero { grid-template-columns:1fr; } .rv-dons .rvd-art { max-width:530px; width:100%; } .rv-dons .rvd-layout { grid-template-columns:1fr; } }
+@media (max-width:600px) { .rv-dons .rvd-hero { padding:24px 19px; } .rv-dons .rvd-hero h1 { font-size:clamp(34px,10vw,47px); } .rv-dons .rvd-actions { flex-direction:column; } .rv-dons .rvd-actions a { width:100%; } .rv-dons .rvd-stats,.rv-dons .rvd-process { grid-template-columns:1fr; gap:8px; } .rv-dons .rvd-stats article { padding:15px; } .rv-dons .rvd-process article,.rv-dons .rvd-process article:first-child { border-right:0; border-bottom:1px solid #d5dfd3; padding:15px 0; } .rv-dons .rvd-process article:last-child { border-bottom:0; } .rv-dons .rvd-process { margin-bottom:28px; } .rv-dons .rvd-community .rvd-btn { width:100%; } }
+@media (prefers-reduced-motion:reduce) { .rv-dons *, .rv-dons *::before,.rv-dons *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* 7. Choix du parcours : deux cartes éditoriales et des actions explicites. */
+.rv-dons .rvd-choices { margin:clamp(35px,6vw,75px) 0; scroll-margin-top:135px; }
+.rv-dons .rvd-choice-heading { text-align:center; margin-bottom:30px; }
+.rv-dons .rvd-choice-heading p { color:var(--d-muted); margin-top:12px; }
+.rv-dons .rvd-choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,30px); }
+.rv-dons .rvd-choice { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:clamp(22px,3.8vw,42px); background:#fff; border:1px solid var(--d-line); border-radius:16px; box-shadow:0 10px 28px #24382e09; }
+.rv-dons .rvd-choice-member { background:#e9efe6; border-color:#cddccf; }
+.rv-dons .rvd-choice-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; width:100%; margin-bottom:25px; }
+.rv-dons .rvd-choice-icon { width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:var(--d-sage); color:var(--d-green); }
+.rv-dons .rvd-choice-member .rvd-choice-icon { background:#fff; }
+.rv-dons .rvd-choice-icon svg { width:29px; height:29px; }
+.rv-dons .rvd-choice-tag { padding:7px 12px; border-radius:50px; border:1px solid #c1d1c3; color:var(--d-green); font-size:10px; font-weight:700; letter-spacing:.08em; }
+.rv-dons .rvd-choice h3 { font-size:clamp(27px,3vw,37px); margin-bottom:15px; }
+.rv-dons .rvd-choice p { color:var(--d-muted); font-size:14px; }
+.rv-dons .rvd-choice ul { list-style:none; padding:0; margin:23px 0 30px; display:grid; gap:12px; flex:1; }
+.rv-dons .rvd-choice li { position:relative; padding-left:25px; font-size:14px; line-height:1.55; }
+.rv-dons .rvd-choice li::before { content:'✓'; position:absolute; left:0; color:var(--d-green); font-weight:700; }
+.rv-dons .rvd-choice .rvd-btn { max-width:100%; white-space:normal; }
+.rv-dons .rvd-public-note { margin:18px 0 0; font-size:12px; color:var(--d-muted); text-align:center; }
+.rv-dons .rvd-public-info { margin:45px 0; }
+.rv-dons .rvd-role-note { margin-bottom:12px; }
+@media (hover:hover) { .rv-dons .rvd-choice { transition:box-shadow .25s,border-color .25s; } .rv-dons .rvd-choice:hover { border-color:#9bb39f; box-shadow:0 14px 34px #24382e13; } }
+@media(max-width:750px) { .rv-dons .rvd-choice-grid { grid-template-columns:1fr; } }
+@media(max-width:420px) { .rv-dons .rvd-choice .rvd-btn { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .rv-dons .rvd-choice { transition:none; } }

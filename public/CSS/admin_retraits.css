@@ -1,0 +1,21 @@
+/* Revogue : styles limités à la gestion des dons. */
+.ra-dashboard .ra-dons [hidden]{display:none!important}
+.ra-dashboard .ra-don-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.ra-dashboard .ra-don-stats button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;color:#23372d;border:1px solid #dce5d6;border-radius:16px;padding:20px;text-align:left;cursor:pointer}
+.ra-dashboard .ra-don-stats button[aria-pressed=true]{background:#315e4d;color:white}
+.ra-dashboard .ra-don-stats strong{font-size:32px;line-height:1}
+.ra-dashboard .ra-don-filtres{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:14px;background:#fff;padding:18px;border:1px solid #dce5d6;border-radius:16px}
+.ra-dashboard .ra-don-filtres input,.ra-dashboard .ra-don-filtres select{width:100%;margin-bottom:0}
+.ra-dashboard .ra-don-entete{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.ra-dashboard .ra-don-entete img{width:80px;height:80px;object-fit:contain;background:#f5f2eb;border-radius:14px;padding:8px;flex-shrink:0}
+.ra-dashboard .ra-don-entete h3{margin:5px 0 10px}
+.ra-dashboard .ra-don-infos{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;background:#f5f2eb;padding:16px;border-radius:12px}
+.ra-dashboard .ra-don-infos dt{color:#53675b;font-size:13px}.ra-dashboard .ra-don-infos dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.ra-dashboard .ra-don-historique{padding:12px 0;border-bottom:1px solid #dce5d6;margin-bottom:16px}
+.ra-dashboard .ra-verification-retrait{background:#f5f2eb;border:1px solid #dce5d6;border-radius:16px;padding:20px;margin:18px 0}
+.ra-dashboard .ra-verification-retrait small{display:block;color:#53675b;font-size:12px;margin:8px 0}
+.ra-dashboard .ra-verification-retrait input{width:100%;background:#fff;font-family:monospace;text-transform:uppercase;letter-spacing:1px}
+.ra-dashboard .ra-verification-retrait button{width:100%}
+.ra-dashboard .ra-don-remis{background:#e7f0eb;color:#23372d;padding:12px;border-radius:10px}
+@media(max-width:850px){.ra-dashboard .ra-don-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ra-dashboard .ra-don-filtres{grid-template-columns:1fr}}
+@media(max-width:480px){.ra-dashboard .ra-don-stats button{padding:12px}.ra-dashboard .ra-don-entete img{width:56px;height:56px}.ra-dashboard .ra-verification-retrait{padding:12px}}

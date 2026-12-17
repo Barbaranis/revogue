@@ -1,7 +1,506 @@
-/* Panier : articles et total */
-.panel.line:has(> img) { display:flex; align-items:center; gap:20px; }
-.panel.line > img { width:110px; height:130px; object-fit:contain; background:var(--paper); border-radius:8px; }
-.panel.line h3 { margin:0 0 8px; }
-.panel.line form { margin:0 0 0 auto; }
-.panel.line input[type=number] { max-width:110px; }
-@media(max-width:600px){.panel.line:has(> img){gap:12px}.panel.line > img{width:76px;height:95px}.panel.line form{margin:0;width:100%}}
+/* =====================================================
+   REVOGUE - PANIER
+   Identité visuelle officielle
+===================================================== */
+
+.rv-panier {
+    --foret: #23372d;
+    --vert: #315e4d;
+    --creme: #f5f2eb;
+    --sauge: #e7f0eb;
+    --blanc: #ffffff;
+    --gris: #758078;
+    --bordure: #e1e6df;
+    --terre: #ad654b;
+
+    width: 92%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 45px 0 100px;
+
+    color: var(--foret);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.rv-panier * {
+    box-sizing: border-box;
+}
+
+.rv-panier a {
+    text-decoration: none;
+}
+
+/* FIL D'ARIANE */
+
+.rp-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.rp-breadcrumb a {
+    color: var(--vert);
+}
+
+/* INTRODUCTION */
+
+.rp-header {
+    margin-bottom: 45px;
+}
+
+.rp-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    color: var(--vert);
+}
+
+.rp-header h1 {
+    margin: 12px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.rp-header p {
+    color: var(--gris);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ORGANISATION DU PANIER */
+
+.rp-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    align-items: start;
+    gap: 32px;
+}
+
+.rp-articles {
+    min-width: 0;
+}
+
+.rp-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.rp-section-title h2 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+}
+
+.rp-section-title span {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+/* CARTE PRODUIT */
+
+.rp-produit {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 24px;
+
+    padding: 24px;
+    margin-bottom: 18px;
+
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+
+    transition: box-shadow 0.3s ease;
+}
+
+.rp-produit:hover {
+    box-shadow: 0 8px 25px rgba(35, 55, 45, 0.07);
+}
+
+/* IMAGE DU PRODUIT
+   Empêche les images géantes. */
+
+.rv-panier .rp-image {
+    display: block;
+    width: 150px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--creme);
+}
+
+.rv-panier .rp-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    margin: 0;
+}
+
+/* INFORMATIONS */
+
+.rp-informations {
+    min-width: 0;
+}
+
+.rp-etiquette {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--sauge);
+    color: var(--vert);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 5px;
+}
+
+.rp-informations h3 {
+    margin: 12px 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rp-prix {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.rp-stock {
+    color: var(--vert);
+    font-size: 12px;
+}
+
+.rp-alerte {
+    padding: 10px;
+    color: #a33b2d;
+    background: #fcece8;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+/* FORMULAIRES */
+
+.rv-panier form {
+    display: block;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.rp-quantite {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.rp-quantite label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rv-panier .rp-quantite input {
+    width: 75px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid var(--bordure);
+    border-radius: 7px;
+    background: var(--creme);
+    color: var(--foret);
+}
+
+.rv-panier .rp-actualiser {
+    height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--vert);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rv-panier .rp-actualiser:hover {
+    background: var(--sauge);
+}
+
+/* SUPPRESSION */
+
+.rv-panier .rp-supprimer {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--terre);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.rv-panier .rp-supprimer:hover {
+    color: #8d4030;
+}
+
+/* SOUS-TOTAL */
+
+.rp-sous-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.rp-sous-total small {
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.rp-sous-total strong {
+    color: var(--foret);
+    font-size: 21px;
+}
+
+/* RÉCAPITULATIF */
+
+.rp-resume {
+    position: sticky;
+    top: 110px;
+    padding: 30px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(35, 55, 45, 0.05);
+}
+
+.rp-resume h2 {
+    margin: 12px 0 28px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.rp-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--bordure);
+    font-size: 14px;
+}
+
+.rp-ligne small {
+    max-width: 130px;
+    color: var(--gris);
+    text-align: right;
+    font-size: 11px;
+}
+
+.rp-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.rp-total strong {
+    font-size: 26px;
+    white-space: nowrap;
+}
+
+/* BOUTON DE COMMANDE */
+
+.rv-panier .rp-commande {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 19px 22px;
+    background: var(--vert);
+    color: white;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.25s ease;
+}
+
+.rv-panier .rp-commande:hover {
+    background: var(--foret);
+}
+
+.rp-securite {
+    margin: 18px 0;
+    color: var(--gris);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ENGAGEMENT ÉCOLOGIQUE */
+
+.rp-engagement {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: var(--sauge);
+    border-radius: 10px;
+}
+
+.rp-engagement > span {
+    font-size: 32px;
+    color: var(--vert);
+}
+
+.rp-engagement strong {
+    font-size: 14px;
+}
+
+.rp-engagement p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--vert);
+}
+
+/* CONTINUER LES ACHATS */
+
+.rp-continuer {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--vert);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* PANIER VIDE */
+
+.rp-vide {
+    padding: 75px 25px;
+    text-align: center;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+}
+
+.rp-vide-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    background: var(--sauge);
+    color: var(--vert);
+}
+
+.rv-panier .rp-vide-icone svg {
+    display: block;
+    width: 45px;
+    height: 45px;
+    max-width: 45px;
+}
+
+.rp-vide h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.rp-vide p {
+    max-width: 450px;
+    margin: 0 auto 28px;
+    color: var(--gris);
+    line-height: 1.7;
+}
+
+.rp-vide .rp-commande {
+    display: inline-flex;
+}
+
+/* RESPONSIVE - TABLETTE */
+
+@media (max-width: 1050px) {
+
+    .rp-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .rp-resume {
+        position: static;
+    }
+}
+
+/* RESPONSIVE - MOBILE */
+
+@media (max-width: 600px) {
+
+    .rv-panier {
+        width: 92%;
+        padding: 25px 0 60px;
+    }
+
+    .rp-produit {
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .rv-panier .rp-image {
+        width: 95px;
+        height: 125px;
+    }
+
+    .rv-panier .rp-image img {
+        max-height: 125px;
+    }
+
+    .rp-sous-total {
+        grid-column: 2;
+        align-items: flex-start;
+    }
+
+    .rp-informations h3 {
+        font-size: 16px;
+    }
+
+    .rp-resume {
+        padding: 22px;
+    }
+
+    .rp-vide {
+        padding: 45px 20px;
+    }
+
+    .rp-vide h2 {
+        font-size: 28px;
+    }
+}
