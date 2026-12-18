@@ -1,0 +1,146 @@
+/* REVOGUE — Les privilèges | Forêt & Crème
+   Styles isolés du bandeau promotionnel. Aucun effet sur le menu. */
+   .rv-announcement.rv-offres {
+    --promo-forest: #203b2e;
+    --promo-cream: #fffaf0;
+    --promo-clay: #edc3a5;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 22px;
+    width: 100%;
+    min-height: 48px;
+    height: auto;
+    max-height: none;
+    padding: 11px clamp(14px, 3vw, 48px);
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #ffffff24;
+    background: linear-gradient(110deg, #172f24, var(--promo-forest) 55%, #325741);
+    color: var(--promo-cream);
+    font: 500 13px/1.5 'DM Sans', Arial, sans-serif;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow: visible;
+}
+.rv-announcement.rv-offres *,
+.rv-announcement.rv-offres *::before,
+.rv-announcement.rv-offres *::after { box-sizing: border-box; }
+.rv-announcement.rv-offres .rv-offres-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--promo-clay);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.rv-announcement.rv-offres .rv-offres-label::before {
+    content: '✦';
+    font-size: 14px;
+    line-height: 1;
+}
+.rv-announcement.rv-offres .rv-offres-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 20px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.rv-announcement.rv-offres .rv-offre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: 4px 8px;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.rv-announcement.rv-offres .rv-offre strong {
+    color: var(--promo-cream);
+    font-weight: 700;
+    font-size: 14px;
+}
+.rv-announcement.rv-offres .rv-offre-code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 12px;
+    border: 1px dashed #bb9473;
+    border-radius: 6px;
+    background: var(--promo-cream);
+    color: #203b2e;
+    font: 700 12px/1.4 'DM Sans', Arial, sans-serif;
+    letter-spacing: .07em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
+    cursor: text;
+    transition: background .2s ease, box-shadow .2s ease;
+}
+.rv-announcement.rv-offres .rv-offres-note {
+    color: #dce8dd;
+    font-size: 11px;
+    font-weight: 400;
+}
+.rv-announcement.rv-offres .rv-offres-lien {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border: 1px solid #ffffff55;
+    border-radius: 6px;
+    background: #ffffff0d;
+    color: var(--promo-cream);
+    font: 600 12px/1.4 'DM Sans', Arial, sans-serif;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.rv-announcement.rv-offres .rv-offres-lien:focus-visible {
+    outline: 2px solid var(--promo-clay);
+    outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .rv-announcement.rv-offres .rv-offre-code:hover {
+        background: #f3e5d2;
+        box-shadow: 0 0 0 3px #ffffff18;
+    }
+    .rv-announcement.rv-offres .rv-offres-lien:hover {
+        color: #203b2e;
+        background: var(--promo-cream);
+        border-color: var(--promo-cream);
+    }
+}
+@media (max-width: 900px) {
+    .rv-announcement.rv-offres { gap: 8px 14px; }
+    .rv-announcement.rv-offres .rv-offres-note { flex-basis: 100%; order: 4; }
+}
+@media (max-width: 600px) {
+    .rv-announcement.rv-offres { padding: 10px 12px; gap: 7px; font-size: 12px; }
+    .rv-announcement.rv-offres .rv-offres-label,
+    .rv-announcement.rv-offres .rv-offres-list { width: 100%; justify-content: center; }
+    .rv-announcement.rv-offres .rv-offres-list { gap: 9px; }
+    .rv-announcement.rv-offres .rv-offre { width: 100%; }
+    .rv-announcement.rv-offres .rv-offre strong { font-size: 13px; }
+    .rv-announcement.rv-offres .rv-offres-lien { min-height: 44px; }
+    .rv-announcement.rv-offres .rv-offres-note { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rv-announcement.rv-offres .rv-offre-code,
+    .rv-announcement.rv-offres .rv-offres-lien { transition: none; }
+}

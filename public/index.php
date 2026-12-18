@@ -43,8 +43,8 @@ define('REVOGUE_ENTRY', true);
 //
 // Les erreurs techniques ne doivent pas révéler
 // des informations sensibles sur le serveur.
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
 error_reporting(E_ALL);
 
 
@@ -574,6 +574,8 @@ if (
 
             'publier',
             'produit',
+            'supprimer_produit',
+            'supprimer_creation',
             'commande_statut',
             'compte_etat',
             'categorie',

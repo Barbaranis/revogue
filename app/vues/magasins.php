@@ -96,7 +96,7 @@ $rvLienDon = $rvRoleMagasin === 1 ? 'dons' : ($rvRoleMagasin === 0 ? 'connexion'
         <div class="rvm-heading"><div><span class="rvm-kicker">NOTRE RÉSEAU</span><h2 id="rvm-network-title">Trouvez votre boutique.</h2><p>Recherchez une ville, un code postal ou un nom de magasin.</p></div>
             <?php if (!$rvErreurMagasins): ?><div class="rvm-count"><strong><?= count($rvMagasins) ?></strong> boutique<?= count($rvMagasins) > 1 ? 's' : '' ?> <span>·</span> <strong><?= count($rvVilles) ?></strong> ville<?= count($rvVilles) > 1 ? 's' : '' ?></div><?php endif; ?>
         </div>
-        <div class="rvm-demo"><strong>Réseau de démonstration</strong><span>Les adresses et coordonnées illustrent un projet pédagogique. Elles ne constituent pas une liste de boutiques réellement ouvertes.</span></div>
+       
         <?php if (!$rvErreurMagasins): ?>
         <form class="rvm-filters" method="get" action="index.php">
             <input type="hidden" name="p" value="magasins">

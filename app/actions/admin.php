@@ -42,6 +42,91 @@ function action_admin(string $a): void
 
             switch ($a) {
 
+
+                case 'supprimer_creation':
+
+                    $id = entier('id');
+
+                    // Vérification de l'existence de la création.
+                    $creation = q(
+                        'SELECT * FROM creations
+                         WHERE id = ? FOR UPDATE',
+                        [$id]
+                    )->fetch();
+
+                    verifier(
+                        (bool) $creation,
+                        'Création introuvable.'
+                    );
+
+                    verifier(
+                        $creation['statut'] !== 'brouillon',
+                        'Ce brouillon est privé.'
+                    );
+
+                    // Recherche du produit associé.
+                    $produit = q(
+                        'SELECT * FROM produits
+                         WHERE creation_id = ? FOR UPDATE',
+                        [$id]
+                    )->fetch();
+
+                    if ($produit) {
+
+                        $produitId = (int) $produit['id'];
+
+                        // Retrait du produit des paniers.
+                        q(
+                            'DELETE FROM lignes_panier
+                             WHERE produit_id = ?',
+                            [$produitId]
+                        );
+
+                        // Vérification de l'historique des commandes.
+                        $commande = q(
+                            'SELECT 1 FROM lignes_commande
+                             WHERE produit_id = ? LIMIT 1 FOR UPDATE',
+                            [$produitId]
+                        )->fetch();
+
+                        if ($commande) {
+
+                            // Conservation du produit pour les
+                            // anciennes commandes, mais retrait de la vente.
+                            q(
+                                'UPDATE produits SET
+                                    actif = 0,
+                                    stock = 0,
+                                    creation_id = NULL,
+                                    image = COALESCE(NULLIF(image, \'\'), ?)
+                                 WHERE id = ?',
+                                [
+                                    $creation['photo_apres'],
+                                    $produitId
+                                ]
+                            );
+
+                        } else {
+
+                            // Suppression définitive du produit
+                            // si aucune commande ne lui est associée.
+                            q(
+                                'DELETE FROM produits WHERE id = ?',
+                                [$produitId]
+                            );
+                        }
+                    }
+
+                    // Suppression définitive de la création.
+                    q(
+                        'DELETE FROM creations WHERE id = ?',
+                        [$id]
+                    );
+
+                    // Enregistrement dans le journal.
+                    audit('Suppression création #' . $id);
+
+                    break;
                 // ==========================================
                 // 1. PUBLICATION D'UNE CREATION
                 // ==========================================
@@ -104,115 +189,77 @@ function action_admin(string $a): void
                 case 'produit':
 
                     $id = entier('id', 0);
-
                     $p = $id
-                        ? q(
-                            'SELECT * FROM produits
-                             WHERE id = ? FOR UPDATE',
-                            [$id]
-                        )->fetch()
+                        ? q('SELECT * FROM produits WHERE id = ? FOR UPDATE', [$id])->fetch()
                         : null;
 
+                    verifier(!$id || (bool) $p, 'Produit introuvable.');
+
+                    // Toutes les pièces peuvent être réapprovisionnées.
+                    // La quantité doit correspondre au stock réel.
+                    $stock = entier('stock', 0, 10000);
+                    $actif = post('actif') === '1' ? 1 : 0;
+
+                    $categorie = entier('categorie');
                     verifier(
-                        !$id || (bool) $p,
-                        'Produit introuvable.'
+                        (bool) q('SELECT id FROM categories WHERE id = ?', [$categorie])->fetch(),
+                        'Catégorie introuvable.'
                     );
+                    $nom = champ('nom');
+                    $description = champ('description', 2000);
+                    $prix = prix(post('prix'));
+                    $etat = champ('etat', 60);
 
-                    $n = entier('stock', 0, 10000);
+                    // En l'absence de nouvelle photo, conserver l'ancienne.
+                    $nouvellePhoto = photo_upload('photo_produit');
+                    $anciennePhoto = $nouvellePhoto ? ($p['image'] ?? null) : null;
 
-                    $actif = post('actif') === '1'
-                        ? 1
-                        : 0;
+                    $values = [
+                        $categorie,
+                        $nom,
+                        $description,
+                        $prix,
+                        $stock,
+                        $etat,
+                        $actif,
+                        $nouvellePhoto ?? ($p['image'] ?? null)
+                    ];
 
-
-                    // Une création unique ne peut pas
-                    // être reproduite artificiellement.
-
-                    if ($p && $p['creation_id']) {
-
-                        verifier(
-                            $n <= (int) $p['stock'],
-                            'Impossible de recréer le stock
-                             d’une pièce unique.'
-                        );
-
+                    if ($id) {
                         q(
-                            'UPDATE produits
-                             SET prix_centimes = ?,
-                                 stock = ?,
-                                 actif = ?
+                            'UPDATE produits SET
+                                categorie_id = ?, nom = ?, description = ?,
+                                prix_centimes = ?, stock = ?, etat = ?,
+                                actif = ?, image = ?
                              WHERE id = ?',
-                            [
-                                prix(post('prix')),
-                                $n,
-                                $actif,
-                                $id
-                            ]
+                            [...$values, $id]
                         );
-
+                        audit('Modification produit #' . $id);
                     } else {
-
-                        $nouvellePhoto =
-                            photo_upload('photo_produit');
-
-                        $anciennePhoto = $nouvellePhoto
-                            ? ($p['image'] ?? null)
-                            : null;
-
-                        $values = [
-                            entier('categorie'),
-                            champ('nom'),
-                            champ('description', 2000),
-                            prix(post('prix')),
-                            $n,
-                            champ('etat', 60),
-                            $actif,
-                            $nouvellePhoto
-                                ?? ($p['image'] ?? null)
-                        ];
-
-
-                        // Modification d'un produit.
-
-                        if ($id) {
-
-                            q(
-                                'UPDATE produits SET
-                                    categorie_id = ?,
-                                    nom = ?,
-                                    description = ?,
-                                    prix_centimes = ?,
-                                    stock = ?,
-                                    etat = ?,
-                                    actif = ?,
-                                    image = ?
-                                 WHERE id = ?',
-                                [...$values, $id]
-                            );
-
-                        } else {
-
-                            // Création d'un produit.
-
-                            q(
-                                'INSERT INTO produits
-                                (
-                                    categorie_id,
-                                    nom,
-                                    description,
-                                    prix_centimes,
-                                    stock,
-                                    etat,
-                                    actif,
-                                    image
-                                )
-                                VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-                                $values
-                            );
-                        }
+                        q(
+                            'INSERT INTO produits
+                             (categorie_id, nom, description, prix_centimes,
+                              stock, etat, actif, image)
+                             VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                            $values
+                        );
+                        audit('Ajout produit #' . $pdo->lastInsertId());
                     }
 
-                    audit('Gestion produit #' . $id);
+                    break;
+
+
+                // Retrait réversible du catalogue.
+                // Le produit reste référencé dans les anciennes commandes.
+                case 'supprimer_produit':
+
+                    $id = entier('id');
+                    $p = q('SELECT id FROM produits WHERE id = ? FOR UPDATE', [$id])->fetch();
+                    verifier((bool) $p, 'Produit introuvable.');
+
+                    q('UPDATE produits SET actif = 0 WHERE id = ?', [$id]);
+                    q('DELETE FROM lignes_panier WHERE produit_id = ?', [$id]);
+                    audit('Retrait produit #' . $id);
 
                     break;
 
@@ -585,11 +632,23 @@ function action_admin(string $a): void
         )
     ) {
 
-        @unlink(
-            dossier_photos()
-            . '/'
-            . $anciennePhoto
-        );
+        // Ne pas effacer une photo encore utilisée ailleurs.
+        try {
+            $photoUtilisee = q(
+                'SELECT id FROM produits WHERE image = ? LIMIT 1',
+                [$anciennePhoto]
+            )->fetch() || q(
+                'SELECT id FROM creations WHERE photo_avant = ? OR photo_apres = ? LIMIT 1',
+                [$anciennePhoto, $anciennePhoto]
+            )->fetch();
+
+            if (!$photoUtilisee) {
+                @unlink(dossier_photos() . '/' . $anciennePhoto);
+            }
+        } catch (Throwable $x) {
+            // La transaction est déjà validée : garder la photo en cas de doute.
+            error_log('[REVOGUE PHOTO] ' . $x->getMessage());
+        }
     }
 
 
